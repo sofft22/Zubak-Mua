@@ -12,6 +12,13 @@
     --font-bricolage: 'Bricolage Grotesque', sans-serif;
     /* keep old var alive so nothing breaks if some file still uses it */
     --font-dm-serif: 'Cormorant Garamond', serif;
+
+    /* ---- New warm palette as CSS vars ---- */
+    --background: #F7F3EA;  /* khaki cream */
+    --foreground: #3A2214;  /* deep maple */
+    --rust: #B5502F;
+    --khaki: #C3B091;
+    --maple: #6B4226;
   }
 
   * {
@@ -24,8 +31,8 @@
   body {
     max-width: 100vw;
     overflow-x: hidden;
-    background-color: #FAF7FE;
-    color: #1F1235;
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   body {
@@ -41,11 +48,11 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(109, 40, 217, 0.2);
+    background: rgba(181, 80, 47, 0.25); /* rust */
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(109, 40, 217, 0.4);
+    background: rgba(181, 80, 47, 0.5);
   }
 
   /* Remove arrows from number inputs */
