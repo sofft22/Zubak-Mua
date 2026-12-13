@@ -11,6 +11,8 @@ const HERO_IMAGES = [
   "/hero-4.jpg",
 ];
 
+const EYEBROW = "Bridal • Editorial • Everyday Glam";
+
 export function Hero() {
   const [currentImage, setCurrentImage] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -37,17 +39,21 @@ export function Hero() {
     if (distance > 50) {
       setCurrentImage((prev) => (prev + 1) % HERO_IMAGES.length);
     } else if (distance < -50) {
-      setCurrentImage((prev) => (prev - 1 + HERO_IMAGES.length) % HERO_IMAGES.length);
+      setCurrentImage(
+        (prev) => (prev - 1 + HERO_IMAGES.length) % HERO_IMAGES.length
+      );
     }
     touchStartX.current = null;
     touchEndX.current = null;
   };
 
   return (
-    <section id="hero" className="relative w-full h-[80vh] md:h-[95vh] min-h-[550px] bg-ink">
-      
-      {/* FULL BLEED IMAGES */}
-      <div 
+    <section
+      id="hero"
+      className="relative w-full h-[85vh] md:h-[95vh] min-h-[600px] bg-maple-900 overflow-hidden"
+    >
+      {/* FULL BLEED IMAGE SLIDER */}
+      <div
         className="absolute inset-0 overflow-hidden"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
@@ -57,58 +63,79 @@ export function Hero() {
           <Image
             key={src}
             src={src}
-            alt={`M.a Luxury Hair ${index + 1}`}
+            alt={`Glam by ${index + 1}`}
             fill
             priority={index === 0}
-            className={`object-cover object-[center_20%] absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              index === currentImage ? "opacity-100 z-10" : "opacity-0 z-0"
+            className={`absolute inset-0 object-cover object-[center_20%] transition-all duration-[1200ms] ease-out ${
+              index === currentImage
+                ? "opacity-100 scale-100 z-10"
+                : "opacity-0 scale-105 z-0"
             }`}
           />
         ))}
-        
-        {/* DARK OVERLAY FOR READABILITY */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/90 via-black/50 to-black/30" />
+
+        {/* WARM GRADIENT OVERLAY — tuned to palette, not pure black */}
+        <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900 via-maple-900/70 to-maple-900/20" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-r from-maple-900/60 via-transparent to-transparent" />
       </div>
 
-      {/* TEXT LAYOUT - PUSHED TO THE BOTTOM */}
-      <div className="relative z-30 flex h-full items-end pb-16 md:pb-24">
-        <div className="mx-auto w-full max-w-7xl px-5 md:px-12">
-          
+      {/* CONTENT — BOTTOM-ALIGNED, LEFT-ANCHORED */}
+      <div className="relative z-30 flex h-full items-end pb-20 md:pb-28">
+        <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
           <div className="max-w-xl md:max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
-            
-            <h1
-              className="text-white font-normal leading-[1.05] tracking-tight text-[52px] sm:text-[68px] md:text-[84px]"
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
-            >
-              Hair &
+            {/* EYEBROW */}
+            <p className="mb-5 md:mb-6 font-brand text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-khaki-500">
+              {EYEBROW}
+            </p>
+
+            {/* HEADLINE — glam serif, rust accent */}
+            <h1 className="font-serif font-normal leading-[1.02] tracking-tight text-cream text-[54px] sm:text-[70px] md:text-[88px]">
+              Your Glam,
               <br />
-              <span className="italic text-brand-500">Beauty.</span>
+              <span className="italic text-rust-500">Perfected.</span>
             </h1>
 
+            {/* SUBHEAD */}
+            <p className="mt-6 md:mt-7 max-w-md mx-auto sm:mx-0 font-sans text-sm sm:text-base leading-relaxed text-khaki-100/80">
+              Soft, warm, camera-ready looks for bridal, editorial and
+              everyday moments — booked in minutes.
+            </p>
+
             {/* CTAs */}
-            <div className="mt-8 md:mt-10 flex flex-row justify-center sm:justify-start gap-3 sm:gap-4">
+            <div className="mt-9 md:mt-11 flex flex-row justify-center sm:justify-start gap-3 sm:gap-4">
               <Link
                 href="/services"
-                className="group flex items-center justify-center rounded-full bg-white px-8 py-3.5 sm:px-10 sm:py-4 text-center text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.15em] text-ink transition-all hover:bg-gray-100 hover:scale-105"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="group inline-flex items-center justify-center rounded-full bg-rust-500 px-8 py-3.5 sm:px-10 sm:py-4 font-brand text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-cream transition-all hover:bg-rust-700 hover:scale-[1.03]"
               >
                 Book Now
               </Link>
 
               <Link
                 href="/shop"
-                className="flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 sm:px-10 sm:py-4 text-center text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.15em] text-white transition-all hover:bg-white/10 hover:scale-105"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="inline-flex items-center justify-center rounded-full border border-khaki-500/50 px-8 py-3.5 sm:px-10 sm:py-4 font-brand text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-cream transition-all hover:bg-cream/10 hover:border-khaki-500 hover:scale-[1.03]"
               >
-                Shop Hair
+                Explore Services
               </Link>
             </div>
-            
           </div>
-
         </div>
       </div>
 
+      {/* SLIDE INDICATORS */}
+      <div className="absolute bottom-6 right-6 md:bottom-8 md:right-12 z-30 flex items-center gap-2">
+        {HERO_IMAGES.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`Go to slide ${i + 1}`}
+            onClick={() => setCurrentImage(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === currentImage
+                ? "w-8 bg-rust-500"
+                : "w-1.5 bg-khaki-500/50 hover:bg-khaki-500"
+            }`}
+          />
+        ))}
+      </div>
     </section>
   );
 }
