@@ -1,4 +1,4 @@
-name = "luxury" # <-- UPDATED TO MATCH HER ACCOUNT
+name = "zubak" # <-- UPDATED TO MATCH HER ACCOUNT
 compatibility_date = "2025-05-10"
 compatibility_flags = ["nodejs_compat"]
 keep_names = false
@@ -9,4 +9,4 @@ assets = { directory = ".open-next/assets", binding = "ASSETS" }
 [[d1_databases]]
 binding = "DB"
 database_name = "mocktopia-db" # Make sure this matches her exact DB name
-database_id = "2afdda3d-d243-4a37-b491-e06e3b057c7e" # <-- MAKE SURE THIS IS HER NEW ID
+database_id = "5eb9cf52-d357-449d-a00d-dbc67a3ef9c0" # <-- MAKE SURE THIS IS HER NEW ID
