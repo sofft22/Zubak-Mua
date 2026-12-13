@@ -24,7 +24,9 @@ export default function AdminAvailabilityPage() {
     }
     try {
       const res = await fetch("/api/availability");
-      const data = await res.json();
+      // FIX: Tell TypeScript what the data looks like
+      const data = (await res.json()) as { schedule?: any[]; exceptions?: any[] };
+      
       if (data.schedule) setSchedule(data.schedule);
       if (data.exceptions) setExceptions(data.exceptions);
     } catch (error) {
@@ -79,7 +81,7 @@ export default function AdminAvailabilityPage() {
   if (loading) return <div className="flex justify-center py-24"><div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-200 border-t-brand-700" /></div>;
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-10 min-h-screen bg-[#FAF7FE]">
+    <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-10 min-h-screen bg-background">
       
       <div className="mb-10 border-b border-ink/10 pb-6">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-700/60">Schedule</p>
@@ -112,10 +114,10 @@ export default function AdminAvailabilityPage() {
 
               {day.isOpen ? (
                 <div className="flex items-center gap-2">
-                  <input type="time" value={day.startTime} onChange={(e) => handleWeeklyChange(day.id, "startTime", e.target.value)} className="rounded-md border border-ink/20 bg-[#FAF7FE] px-3 py-1.5 text-[13px] outline-none focus:border-brand-700" />
+                  <input type="time" value={day.startTime} onChange={(e) => handleWeeklyChange(day.id, "startTime", e.target.value)} className="rounded-md border border-ink/20 bg-cream px-3 py-1.5 text-[13px] outline-none focus:border-brand-700" />
                   <span className="text-[13px] text-muted">to</span>
                   {/* ALLOW NEXT DAY END TIME */}
-                  <input type="time" value={day.endTime} onChange={(e) => handleWeeklyChange(day.id, "endTime", e.target.value)} className="rounded-md border border-ink/20 bg-[#FAF7FE] px-3 py-1.5 text-[13px] outline-none focus:border-brand-700" />
+                  <input type="time" value={day.endTime} onChange={(e) => handleWeeklyChange(day.id, "endTime", e.target.value)} className="rounded-md border border-ink/20 bg-cream px-3 py-1.5 text-[13px] outline-none focus:border-brand-700" />
                   <span className="text-[11px] text-muted ml-1">(Next day if past midnight)</span>
                 </div>
               ) : (
@@ -131,7 +133,7 @@ export default function AdminAvailabilityPage() {
         <h2 className="text-[24px] text-ink mb-6" style={{ fontFamily: "var(--font-cormorant), serif" }}>Time Off & Exceptions</h2>
         
         {/* ADD EXCEPTION FORM */}
-        <div className="bg-[#FAF7FE] p-4 rounded-xl border border-ink/5 mb-6 flex flex-col md:flex-row gap-4 items-end">
+        <div className="bg-cream p-4 rounded-xl border border-ink/5 mb-6 flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1">
             <label className="block text-[10px] font-bold uppercase tracking-[0.15em] text-ink/60 mb-1">Date</label>
             <input type="date" value={exDate} onChange={e => setExDate(e.target.value)} className="w-full rounded-md border border-ink/20 bg-white px-4 py-2.5 text-[13px] outline-none focus:border-brand-700" />
@@ -161,7 +163,7 @@ export default function AdminAvailabilityPage() {
         ) : (
           <ul className="flex flex-col gap-2">
             {exceptions.map(ex => (
-              <li key={ex.id} className="flex items-center justify-between bg-[#FAF7FE] p-3 rounded-lg border border-ink/5">
+              <li key={ex.id} className="flex items-center justify-between bg-cream p-3 rounded-lg border border-ink/5">
                 <div>
                   <p className="text-[14px] font-medium text-ink">{new Date(ex.date).toLocaleDateString("en-GB", { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
                   <p className="text-[12px] text-muted mt-0.5">
