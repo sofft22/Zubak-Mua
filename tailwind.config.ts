@@ -12,7 +12,7 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
 
-        // ---- Your new brand palette ----
+        // ---- Warm brand palette ----
         rust: {
           50: "#FBF1EC",
           100: "#F4DED3",
@@ -35,31 +35,31 @@ const config: Config = {
           900: "#3A2214",
         },
 
-        // ---- Kept your old keys, remapped to new palette ----
+        // ---- Legacy keys remapped to warm palette (keeps old classes working) ----
         brand: {
-          50: "#FBF1EC",   // soft rust tint
-          100: "#F4DED3",  // light rust
-          500: "#B5502F",  // rust (primary accent)
-          700: "#8F3D22",  // deeper rust
-          900: "#3A2214",  // maple deep
+          50: "#FBF1EC",
+          100: "#F4DED3",
+          500: "#B5502F",
+          700: "#8F3D22",
+          900: "#3A2214",
         },
-        gold: "#C9A24A",      // keep — works great with this palette
-        ink: "#3A2214",       // was purple ink → now deep maple brown
-        muted: "#6E5F47",     // warm muted (khaki-dark)
-        whatsapp: "#25D366",  // leave (brand color)
-        pink: "#B5502F",      // was purple → now rust
-        chocolate: "#3A2214", // deep maple
-        cream: "#F7F3EA",     // warm khaki-tinted cream (was #FAF7FE)
+        gold: "#C9A24A",
+        ink: "#3A2214",
+        muted: "#6E5F47",
+        whatsapp: "#25D366",
+        pink: "#B5502F",
+        chocolate: "#3A2214",
+        cream: "#F7F3EA",
 
-        // extra neutral to give breathing room
         neutral: {
           cream: "#F5EFE6",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        serif: ["var(--font-cormorant)", "serif"],
-        brand: ["var(--font-montserrat)", "sans-serif"],
+        sans: ["var(--font-inter)", "sans-serif"],          // body
+        serif: ["var(--font-cormorant)", "serif"],          // headings
+        brand: ["var(--font-montserrat)", "sans-serif"],    // buttons/labels
+        display: ["var(--font-bricolage)", "sans-serif"],   // optional hero text
       },
       keyframes: {
         marquee: {
