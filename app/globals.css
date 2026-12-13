@@ -10,12 +10,10 @@
     --font-montserrat: 'Montserrat', sans-serif;
     --font-cormorant: 'Cormorant Garamond', serif;
     --font-bricolage: 'Bricolage Grotesque', sans-serif;
-    /* keep old var alive so nothing breaks if some file still uses it */
     --font-dm-serif: 'Cormorant Garamond', serif;
 
-    /* ---- New warm palette as CSS vars ---- */
-    --background: #F7F3EA;  /* khaki cream */
-    --foreground: #3A2214;  /* deep maple */
+    --background: #F7F3EA;
+    --foreground: #3A2214;
     --rust: #B5502F;
     --khaki: #C3B091;
     --maple: #6B4226;
@@ -35,8 +33,34 @@
     color: var(--foreground);
   }
 
+  /* GLOBAL FONT DEFAULTS */
   body {
     font-family: var(--font-inter);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Headings default to glam serif */
+  h1, h2, h3, h4 {
+    font-family: var(--font-cormorant);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h5, h6 {
+    font-family: var(--font-montserrat);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Buttons + labels default to clean sans */
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-montserrat);
+    font-size: inherit;
   }
 
   /* Custom Scrollbar */
@@ -48,7 +72,7 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(181, 80, 47, 0.25); /* rust */
+    background: rgba(181, 80, 47, 0.25);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
