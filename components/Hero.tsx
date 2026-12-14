@@ -11,8 +11,6 @@ const HERO_IMAGES = [
   "/hero-4.jpg",
 ];
 
-const EYEBROW = "Bridal • Editorial • Everyday Glam";
-
 export function Hero() {
   const [currentImage, setCurrentImage] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -39,9 +37,7 @@ export function Hero() {
     if (distance > 50) {
       setCurrentImage((prev) => (prev + 1) % HERO_IMAGES.length);
     } else if (distance < -50) {
-      setCurrentImage(
-        (prev) => (prev - 1 + HERO_IMAGES.length) % HERO_IMAGES.length
-      );
+      setCurrentImage((prev) => (prev - 1 + HERO_IMAGES.length) % HERO_IMAGES.length);
     }
     touchStartX.current = null;
     touchEndX.current = null;
@@ -63,7 +59,7 @@ export function Hero() {
           <Image
             key={src}
             src={src}
-            alt={`Glam by ${index + 1}`}
+            alt={`Zubak Mua Glam ${index + 1}`}
             fill
             priority={index === 0}
             className={`absolute inset-0 object-cover object-[center_20%] transition-all duration-[1200ms] ease-out ${
@@ -74,55 +70,56 @@ export function Hero() {
           />
         ))}
 
-        {/* WARM GRADIENT OVERLAY — tuned to palette, not pure black */}
+        {/* WARM GRADIENT OVERLAY */}
         <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900 via-maple-900/70 to-maple-900/20" />
-        <div className="absolute inset-0 z-20 bg-gradient-to-r from-maple-900/60 via-transparent to-transparent" />
       </div>
 
-      {/* CONTENT — BOTTOM-ALIGNED, LEFT-ANCHORED */}
-      <div className="relative z-30 flex h-full items-end pb-20 md:pb-28">
-        <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
-          <div className="max-w-xl md:max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
-            {/* EYEBROW */}
-            <p className="mb-5 md:mb-6 font-brand text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-khaki-500">
-              {EYEBROW}
-            </p>
+      {/* CONTENT — CENTERED */}
+      <div className="relative z-30 flex h-full items-center justify-center pb-10">
+        <div className="mx-auto w-full max-w-4xl px-6 md:px-12 text-center">
+          
+          {/* EYEBROW */}
+          <p 
+            className="mb-6 text-[10px] sm:text-[12px] font-brand uppercase tracking-[0.3em] text-khaki-500"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Bridal • Editorial • Everyday Glam
+          </p>
 
-            {/* HEADLINE — glam serif, rust accent */}
-            <h1 className="font-serif font-normal leading-[1.02] tracking-tight text-cream text-[54px] sm:text-[70px] md:text-[88px]">
-              Your Glam,
-              <br />
-              <span className="italic text-rust-500">Perfected.</span>
-            </h1>
+          {/* HEADLINE */}
+          <h1 
+            className="text-cream leading-[1.02] tracking-tight text-[54px] sm:text-[70px] md:text-[88px]"
+            style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
+          >
+            Your Glam,
+            <br />
+            <span className="italic text-rust-500">Perfected.</span>
+          </h1>
 
-            {/* SUBHEAD */}
-            <p className="mt-6 md:mt-7 max-w-md mx-auto sm:mx-0 font-sans text-sm sm:text-base leading-relaxed text-khaki-100/80">
-              Soft, warm, camera-ready looks for bridal, editorial and
-              everyday moments — booked in minutes.
-            </p>
+          {/* CTAs */}
+          <div className="mt-10 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center rounded-full bg-rust-500 px-10 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-cream transition-all hover:bg-rust-700 hover:scale-[1.03] w-full sm:w-auto"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Book Now
+            </Link>
 
-            {/* CTAs */}
-            <div className="mt-9 md:mt-11 flex flex-row justify-center sm:justify-start gap-3 sm:gap-4">
-              <Link
-                href="/services"
-                className="group inline-flex items-center justify-center rounded-full bg-rust-500 px-8 py-3.5 sm:px-10 sm:py-4 font-brand text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-cream transition-all hover:bg-rust-700 hover:scale-[1.03]"
-              >
-                Book Now
-              </Link>
-
-              <Link
-                href="/shop"
-                className="inline-flex items-center justify-center rounded-full border border-khaki-500/50 px-8 py-3.5 sm:px-10 sm:py-4 font-brand text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-cream transition-all hover:bg-cream/10 hover:border-khaki-500 hover:scale-[1.03]"
-              >
-                Explore Services
-              </Link>
-            </div>
+            <Link
+              href="/shop"
+              className="inline-flex items-center justify-center rounded-full border border-khaki-500/50 px-10 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-cream transition-all hover:bg-cream/10 hover:border-khaki-500 hover:scale-[1.03] w-full sm:w-auto"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Explore Services
+            </Link>
           </div>
+          
         </div>
       </div>
 
       {/* SLIDE INDICATORS */}
-      <div className="absolute bottom-6 right-6 md:bottom-8 md:right-12 z-30 flex items-center gap-2">
+      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-2">
         {HERO_IMAGES.map((_, i) => (
           <button
             key={i}
