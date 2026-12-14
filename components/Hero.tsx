@@ -71,21 +71,13 @@ export function Hero() {
         ))}
 
         {/* WARM GRADIENT OVERLAY */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900 via-maple-900/70 to-maple-900/20" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900 via-maple-900/60 to-maple-900/20" />
       </div>
 
-      {/* CONTENT — CENTERED */}
-      <div className="relative z-30 flex h-full items-center justify-center pb-10">
+      {/* CONTENT — CENTERED & ANCHORED TO BOTTOM */}
+      <div className="relative z-30 flex h-full items-end pb-24 md:pb-32">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-12 text-center">
           
-          {/* EYEBROW */}
-          <p 
-            className="mb-6 text-[10px] sm:text-[12px] font-brand uppercase tracking-[0.3em] text-khaki-500"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            Bridal • Editorial • Everyday Glam
-          </p>
-
           {/* HEADLINE */}
           <h1 
             className="text-cream leading-[1.02] tracking-tight text-[54px] sm:text-[70px] md:text-[88px]"
