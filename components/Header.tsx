@@ -8,7 +8,7 @@ import { useCart } from "@/app/CartContext";
 const WHATSAPP_NUMBER = "447393157901"; 
 
 function whatsappLink() {
-  const text = "Hi M.a Luxury! I have a question 💜";
+  const text = "Hi Zubak Mua! I'd love to ask a question about booking a glam session.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
@@ -83,35 +83,23 @@ export function Header() {
   }, []);
 
   const overHero = heroHeight > 0 && scrolled < heroHeight - 40;
-  const textClass = overHero ? "text-white" : "text-ink";
-  const logoClass = overHero ? "text-white" : "text-brand-700";
+  const textClass = overHero ? "text-cream" : "text-maple-900";
+  const logoClass = overHero ? "text-cream" : "text-rust-500";
 
-  // UPDATED SHOP DROPDOWN
   const NAV = [
     { 
-      label: "Shop", 
-      href: "/shop",
-      dropdown: [
-        { label: "Bonestraight", href: "/shop?category=bonestraight" },
-        { label: "French Curls", href: "/shop?category=french-curls" },
-        { label: "Italian Curls", href: "/shop?category=italian-curls" },
-        { label: "Deep Wave", href: "/shop?category=deep-wave" },
-        { label: "Remy Curls", href: "/shop?category=remy-curls" },
-        { label: "Expression", href: "/shop?category=expression" },
-        { label: "Locs Extensions", href: "/shop?category=locs" },
-      ]
-    },
-    {
-      label: "Services",
+      label: "Services", 
       href: "/services",
       dropdown: [
-        { label: "Braids & Twists", href: "/services/braids" },
-        { label: "Locs & Maintenance", href: "/services/locs-twists" },
-        { label: "Installs & Styling", href: "/services/installs" },
-        { label: "Beauty", href: "/services/beauty" },
-      ],
+        { label: "Bridal Glam", href: "/services?category=bridal" },
+        { label: "Editorial & Photoshoot", href: "/services?category=editorial" },
+        { label: "Soft Glam / Everyday", href: "/services?category=soft-glam" },
+        { label: "Lashes & Brows", href: "/services?category=lashes" },
+      ]
     },
-    { label: "Book", href: "/book" },
+    { label: "Gallery", href: "/gallery" },
+    { label: "About", href: "/about" },
+    { label: "Book Now", href: "/book" },
   ];
 
   const showBanner =
@@ -122,29 +110,29 @@ export function Header() {
       <header
         className="fixed left-0 right-0 top-0 z-40 transition-colors duration-300 ease-out flex flex-col"
         style={{
-          backgroundColor: overHero ? "transparent" : "#FAF7FE",
-          borderBottom: overHero ? "1px solid transparent" : "1px solid rgba(31, 18, 53, 0.08)",
+          backgroundColor: overHero ? "transparent" : "var(--background)",
+          borderBottom: overHero ? "1px solid transparent" : "1px solid rgba(107, 66, 38, 0.1)",
         }}
       >
         {/* ANNOUNCEMENT BANNER */}
         {showBanner && (
           <div
             className={`w-full flex h-[32px] items-center justify-center relative overflow-hidden transition-colors duration-300 ${
-              overHero ? "text-white" : "text-ink"
+              overHero ? "text-cream" : "text-maple-900"
             }`}
           >
             <div className="flex-1 overflow-hidden relative h-full flex items-center">
               <div className="animate-marquee whitespace-nowrap absolute flex">
-                <span className="mx-4 text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
-                <span className="mx-4 text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
-                <span className="mx-4 text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
-                <span className="mx-4 text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
+                <span className="mx-4 font-brand text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
+                <span className="mx-4 font-brand text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
+                <span className="mx-4 font-brand text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
+                <span className="mx-4 font-brand text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
               </div>
             </div>
             <button onClick={() => setIsBannerClosed(true)} className="flex-shrink-0 px-4 opacity-50 hover:opacity-100 z-10 transition-opacity">
               <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
-            {!overHero && <div className="absolute bottom-0 left-0 w-full h-[1px] bg-ink/10" />}
+            {!overHero && <div className="absolute bottom-0 left-0 w-full h-[1px] bg-maple-900/10" />}
           </div>
         )}
 
@@ -153,22 +141,20 @@ export function Header() {
           <div className="flex justify-start">
             <Link href="/" className="flex items-center">
               <span
-                className={`uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[22px] ${logoClass}`}
-                style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
+                className={`font-serif uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[22px] font-semibold ${logoClass}`}
               >
-                M.a Luxury
+                Zubak Mua
               </span>
             </Link>
           </div>
 
           <nav className="flex items-center justify-center gap-7">
             {NAV.map((item) => {
-              const isShop = item.label === "Shop";
+              const isDropdown = !!item.dropdown;
               const isServices = item.label === "Services";
-              const isDropdownOpen = isShop ? desktopShopOpen : desktopServicesOpen;
+              const isDropdownOpen = isServices ? desktopServicesOpen : false;
               
               const setDropdownOpen = (val: boolean) => {
-                if (isShop) setDesktopShopOpen(val);
                 if (isServices) setDesktopServicesOpen(val);
               };
 
@@ -176,13 +162,12 @@ export function Header() {
                 <div
                   key={item.label}
                   className="relative group h-full py-6 flex items-center"
-                  onMouseEnter={() => item.dropdown && setDropdownOpen(true)}
-                  onMouseLeave={() => item.dropdown && setDropdownOpen(false)}
+                  onMouseEnter={() => isDropdown && setDropdownOpen(true)}
+                  onMouseLeave={() => isDropdown && setDropdownOpen(false)}
                 >
                   <Link
                     href={item.href}
-                    className={`whitespace-nowrap text-[10px] font-normal tracking-[0.15em] uppercase transition-colors duration-300 hover:opacity-60 flex items-center gap-1 ${textClass}`}
-                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                    className={`whitespace-nowrap font-sans text-[11px] font-medium tracking-[0.15em] uppercase transition-colors duration-300 hover:text-rust-500 flex items-center gap-1 ${textClass}`}
                   >
                     {item.label}
                     {item.dropdown && (
@@ -199,13 +184,12 @@ export function Header() {
 
                   {/* DESKTOP DROPDOWN */}
                   {item.dropdown && isDropdownOpen && (
-                    <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-56 flex flex-col gap-1 rounded-xl bg-white p-2 shadow-xl border border-ink/10 transition-all duration-200">
+                    <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-56 flex flex-col gap-1 rounded-xl bg-cream p-2 shadow-xl border border-maple-900/10 transition-all duration-200">
                       {item.dropdown.map((sub) => (
                         <Link
                           key={sub.label}
                           href={sub.href}
-                          className="rounded-lg px-4 py-2.5 text-[11px] font-medium text-ink hover:bg-brand-50 transition-colors"
-                          style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                          className="rounded-lg px-4 py-2.5 font-sans text-[12px] font-medium text-maple-900 hover:bg-khaki-100 transition-colors"
                         >
                           {sub.label}
                         </Link>
@@ -222,10 +206,9 @@ export function Header() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] transition-all ${
-                overHero ? "bg-white text-brand-700 hover:bg-brand-50" : "bg-brand-700 text-white hover:bg-brand-900"
+              className={`hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 font-brand text-[10px] font-bold uppercase tracking-[0.15em] transition-all ${
+                overHero ? "bg-cream text-rust-500 hover:bg-khaki-50" : "bg-rust-500 text-cream hover:bg-rust-700"
               }`}
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               <WhatsAppIcon />
               Ask a Question
@@ -241,7 +224,7 @@ export function Header() {
                 <path d="M9 8V6a3 3 0 016 0v2" />
               </svg>
               {cartCount > 0 && (
-                <span className={`absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none transition-colors duration-300 ${overHero ? "bg-white text-ink" : "bg-brand-700 text-white"}`}>
+                <span className={`absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none transition-colors duration-300 ${overHero ? "bg-cream text-maple-900" : "bg-rust-500 text-cream"}`}>
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
@@ -272,10 +255,9 @@ export function Header() {
           <div className="flex flex-1 items-center justify-center">
             <Link href="/" className="flex items-center">
               <span
-                className={`uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[18px] ${logoClass}`}
-                style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
+                className={`font-serif uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[18px] font-semibold ${logoClass}`}
               >
-                M.a Luxury
+                Zubak Mua
               </span>
             </Link>
           </div>
@@ -300,7 +282,7 @@ export function Header() {
                 <path d="M9 8V6a3 3 0 016 0v2" />
               </svg>
               {cartCount > 0 && (
-                <span className={`absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none transition-colors duration-300 ${overHero ? "bg-white text-ink" : "bg-brand-700 text-white"}`}>
+                <span className={`absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none transition-colors duration-300 ${overHero ? "bg-cream text-maple-900" : "bg-rust-500 text-cream"}`}>
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
@@ -310,7 +292,7 @@ export function Header() {
 
         {/* MOBILE DROPDOWN MENU */}
         <div
-          className={`absolute left-4 right-4 z-50 overflow-hidden rounded-2xl bg-brand-50 shadow-2xl transition-all duration-300 ease-in-out lg:hidden border border-ink/10 ${
+          className={`absolute left-4 right-4 z-50 overflow-hidden rounded-2xl bg-cream shadow-2xl transition-all duration-300 ease-in-out lg:hidden border border-maple-900/10 ${
             mobileMenuOpen
               ? "max-h-[85vh] opacity-100 translate-y-0"
               : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
@@ -318,12 +300,10 @@ export function Header() {
         >
           <nav className="flex flex-col p-2">
             {NAV.map((item) => {
-              const isShop = item.label === "Shop";
               const isServices = item.label === "Services";
-              const isDropdownOpen = isShop ? mobileShopOpen : mobileServicesOpen;
+              const isDropdownOpen = isServices ? mobileServicesOpen : false;
               
               const setDropdownOpen = (val: boolean) => {
-                if (isShop) setMobileShopOpen(val);
                 if (isServices) setMobileServicesOpen(val);
               };
 
@@ -333,8 +313,7 @@ export function Header() {
                     <>
                       <button
                         onClick={() => setDropdownOpen(!isDropdownOpen)}
-                        className="flex items-center justify-between rounded-xl px-4 py-4 text-[13px] uppercase tracking-[0.1em] text-ink transition-colors hover:bg-brand-100 w-full text-left"
-                        style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                        className="flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100 w-full text-left"
                       >
                         {item.label}
                         <svg
@@ -350,14 +329,13 @@ export function Header() {
                       <div
                         className={`overflow-hidden transition-all duration-300 ${isDropdownOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}
                       >
-                        <div className="flex flex-col ml-4 pl-4 border-l border-ink/10 mb-2">
+                        <div className="flex flex-col ml-4 pl-4 border-l border-maple-900/10 mb-2">
                           {item.dropdown.map((sub) => (
                             <Link
                               key={sub.label}
                               href={sub.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="rounded-lg px-4 py-3 text-[12px] font-medium text-ink/70 transition-colors hover:text-ink hover:bg-brand-100"
-                              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                              className="rounded-lg px-4 py-3 font-sans text-[12px] font-medium text-maple-900/70 transition-colors hover:text-maple-900 hover:bg-khaki-100"
                             >
                               {sub.label}
                             </Link>
@@ -369,8 +347,7 @@ export function Header() {
                     <Link
                       href={item.href || "#"}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-4 py-4 text-[13px] uppercase tracking-[0.1em] text-ink transition-colors hover:bg-brand-100"
-                      style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                      className="flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100"
                     >
                       {item.label}
                     </Link>
@@ -385,8 +362,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-4 text-[12px] font-bold uppercase tracking-[0.15em] text-white"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-rust-500 px-4 py-4 font-brand text-[12px] font-bold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-rust-700"
             >
               <WhatsAppIcon />
               Ask a Question
