@@ -46,7 +46,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full h-[85vh] md:h-[95vh] min-h-[600px] bg-maple-900 overflow-hidden"
+      className="relative w-full h-[95vh] md:h-[110vh] min-h-[650px] bg-maple-900 overflow-hidden"
     >
       {/* FULL BLEED IMAGE SLIDER */}
       <div
@@ -70,12 +70,12 @@ export function Hero() {
           />
         ))}
 
-        {/* WARM GRADIENT OVERLAY */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900 via-maple-900/60 to-maple-900/20" />
+        {/* CLEARER OVERLAY FOR IMAGE FOCUS */}
+        <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900/90 via-maple-900/30 to-transparent" />
       </div>
 
       {/* CONTENT — CENTERED & ANCHORED TO BOTTOM */}
-      <div className="relative z-30 flex h-full items-end pb-12 md:pb-20">
+      <div className="relative z-30 flex h-full items-end pb-16 md:pb-24">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-12 text-center">
           
           {/* HEADLINE */}
@@ -100,22 +100,6 @@ export function Hero() {
           </div>
           
         </div>
-      </div>
-
-      {/* SLIDE INDICATORS */}
-      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-2">
-        {HERO_IMAGES.map((_, i) => (
-          <button
-            key={i}
-            aria-label={`Go to slide ${i + 1}`}
-            onClick={() => setCurrentImage(i)}
-            className={`h-1.5 rounded-none transition-all duration-300 ${
-              i === currentImage
-                ? "w-8 bg-rust-500"
-                : "w-1.5 bg-khaki-500/50 hover:bg-khaki-500"
-            }`}
-          />
-        ))}
       </div>
     </section>
   );
