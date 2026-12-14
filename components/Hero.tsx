@@ -46,8 +46,8 @@ export function Hero() {
   return (
     <section
       id="hero"
-      // MOBILE is now h-[80vh], DESKTOP is md:h-[110vh]
-      className="relative w-full h-[80vh] md:h-[110vh] min-h-[550px] bg-maple-900 overflow-hidden"
+      // MOBILE is 80vh, DESKTOP is now taller at 130vh
+      className="relative w-full h-[80vh] md:h-[130vh] min-h-[550px] bg-maple-900 overflow-hidden"
     >
       {/* FULL BLEED IMAGE SLIDER */}
       <div
