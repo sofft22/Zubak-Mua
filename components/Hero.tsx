@@ -75,12 +75,12 @@ export function Hero() {
       </div>
 
       {/* CONTENT — CENTERED & ANCHORED TO BOTTOM */}
-      <div className="relative z-30 flex h-full items-end pb-24 md:pb-32">
+      <div className="relative z-30 flex h-full items-end pb-12 md:pb-20">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-12 text-center">
           
           {/* HEADLINE */}
           <h1 
-            className="text-cream leading-[1.02] tracking-tight text-[54px] sm:text-[70px] md:text-[88px]"
+            className="text-cream leading-[1.02] tracking-tight text-[54px] sm:text-[70px] md:text-[88px] mb-8"
             style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
           >
             Your Glam,
@@ -88,22 +88,14 @@ export function Hero() {
             <span className="italic text-rust-500">Perfected.</span>
           </h1>
 
-          {/* CTAs */}
-          <div className="mt-10 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* SINGLE SHARP CTA */}
+          <div className="flex items-center justify-center">
             <Link
-              href="/services"
-              className="inline-flex items-center justify-center rounded-full bg-rust-500 px-10 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-cream transition-all hover:bg-rust-700 hover:scale-[1.03] w-full sm:w-auto"
+              href="/book"
+              className="inline-flex items-center justify-center rounded-none bg-rust-500 px-16 py-4 text-[12px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 hover:scale-[1.02]"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Book Now
-            </Link>
-
-            <Link
-              href="/shop"
-              className="inline-flex items-center justify-center rounded-full border border-khaki-500/50 px-10 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-cream transition-all hover:bg-cream/10 hover:border-khaki-500 hover:scale-[1.03] w-full sm:w-auto"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Explore Services
             </Link>
           </div>
           
@@ -117,7 +109,7 @@ export function Hero() {
             key={i}
             aria-label={`Go to slide ${i + 1}`}
             onClick={() => setCurrentImage(i)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
+            className={`h-1.5 rounded-none transition-all duration-300 ${
               i === currentImage
                 ? "w-8 bg-rust-500"
                 : "w-1.5 bg-khaki-500/50 hover:bg-khaki-500"
