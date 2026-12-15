@@ -12,7 +12,7 @@ export function Hero() {
       {/* SINGLE FULL BLEED IMAGE */}
       <div className="absolute inset-0 overflow-hidden">
         <Image
-          src="/hero-1.jpg"
+          src="/hero.jpeg"
           alt="Zubak Mua Glam"
           fill
           priority
@@ -20,7 +20,7 @@ export function Hero() {
         />
       </div>
 
-      {/* WARM GRADIENT OVERLAY — keeps image clear, text readable */}
+      {/* WARM GRADIENT OVERLAY */}
       <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900/90 via-maple-900/25 to-transparent" />
 
       {/* CONTENT — CENTERED & ANCHORED TO BOTTOM */}
