@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useCart } from "@/app/CartContext";
 
-const WHATSAPP_NUMBER = "447393157901"; 
+const WHATSAPP_NUMBER = "447393157901";
 
 function whatsappLink() {
   const text = "Hi Zabak Mua! I'd love to ask a question about booking a glam session.";
@@ -14,7 +14,6 @@ function whatsappLink() {
 
 export function Header() {
   const { cartCount, setIsCartOpen } = useCart();
-  const router = useRouter();
   const pathname = usePathname();
 
   if (pathname?.startsWith("/admin")) {
@@ -22,25 +21,17 @@ export function Header() {
   }
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
-  // Mobile states for dropdowns
-  const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  
-  // Desktop states for hover
-  const [desktopShopOpen, setDesktopShopOpen] = useState(false);
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
-
-  const [scrolled, setScrolled] = useState(0);
-  const [heroHeight, setHeroHeight] = useState(0);
 
   const [bannerText, setBannerText] = useState("");
   const [bannerActive, setBannerActive] = useState(false);
   const [isBannerClosed, setIsBannerClosed] = useState(false);
 
+  const [showHeader, setShowHeader] = useState(false);
+
   useEffect(() => {
     setMobileMenuOpen(false);
-    setMobileShopOpen(false);
     setMobileServicesOpen(false);
   }, [pathname]);
 
@@ -63,42 +54,46 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
+  // Show header immediately after scrolling past the Hero
   useEffect(() => {
-    const measure = () => {
-      const el = document.getElementById("hero");
-      if (el) setHeroHeight(el.offsetHeight);
-      else setHeroHeight(0);
+    const isHome = pathname === "/";
+    if (!isHome) {
+      setShowHeader(true);
+      return;
+    }
+
+    const handleScroll = () => {
+      const hero = document.getElementById("hero");
+      if (!hero) {
+        setShowHeader(window.scrollY > 80);
+        return;
+      }
+      const heroBottom = hero.offsetHeight;
+      setShowHeader(window.scrollY >= heroBottom - 80);
     };
-    setTimeout(measure, 100);
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [pathname]);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const overHero = heroHeight > 0 && scrolled < heroHeight - 40;
-  const textClass = overHero ? "text-cream" : "text-maple-900";
-  const logoClass = overHero ? "text-cream" : "text-rust-500";
-
   const NAV = [
-    { 
-      label: "Services", 
+    {
+      label: "Services",
       href: "/services",
       dropdown: [
         { label: "Bridal Glam", href: "/services?category=bridal" },
         { label: "Editorial & Photoshoot", href: "/services?category=editorial" },
         { label: "Soft Glam / Everyday", href: "/services?category=soft-glam" },
         { label: "Lashes & Brows", href: "/services?category=lashes" },
-      ]
+      ],
     },
-    { label: "Gallery", href: "/gallery" },
-    { label: "About", href: "/about" },
+    { label: "Gallery", href: "/#gallery" },
+    { label: "About", href: "/#about" },
     { label: "Book Now", href: "/book" },
   ];
 
@@ -108,19 +103,13 @@ export function Header() {
   return (
     <>
       <header
-        className="fixed left-0 right-0 top-0 z-40 transition-colors duration-300 ease-out flex flex-col"
-        style={{
-          backgroundColor: overHero ? "transparent" : "var(--background)",
-          borderBottom: overHero ? "1px solid transparent" : "1px solid rgba(107, 66, 38, 0.1)",
-        }}
+        className={`fixed top-0 left-0 right-0 z-40 bg-background border-b border-maple-900/10 transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+          showHeader ? "translate-y-0" : "-translate-y-full"
+        }`}
       >
         {/* ANNOUNCEMENT BANNER */}
         {showBanner && (
-          <div
-            className={`w-full flex h-[32px] items-center justify-center relative overflow-hidden transition-colors duration-300 ${
-              overHero ? "text-cream" : "text-maple-900"
-            }`}
-          >
+          <div className="w-full flex h-[32px] items-center justify-center relative overflow-hidden text-maple-900">
             <div className="flex-1 overflow-hidden relative h-full flex items-center">
               <div className="animate-marquee whitespace-nowrap absolute flex">
                 <span className="mx-4 font-brand text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
@@ -129,10 +118,15 @@ export function Header() {
                 <span className="mx-4 font-brand text-[10px] font-bold uppercase tracking-[0.15em]">{bannerText}</span>
               </div>
             </div>
-            <button onClick={() => setIsBannerClosed(true)} className="flex-shrink-0 px-4 opacity-50 hover:opacity-100 z-10 transition-opacity">
-              <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" /></svg>
+            <button
+              onClick={() => setIsBannerClosed(true)}
+              className="flex-shrink-0 px-4 opacity-50 hover:opacity-100 z-10 transition-opacity"
+            >
+              <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
-            {!overHero && <div className="absolute bottom-0 left-0 w-full h-[1px] bg-maple-900/10" />}
+            <div className="absolute bottom-0 left-0 w-full h-[1px] bg-maple-900/10" />
           </div>
         )}
 
@@ -140,9 +134,7 @@ export function Header() {
         <div className="mx-auto hidden h-[72px] w-full max-w-7xl grid-cols-3 items-center px-8 lg:grid">
           <div className="flex justify-start">
             <Link href="/" className="flex items-center">
-              <span
-                className={`font-serif uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[22px] font-semibold ${logoClass}`}
-              >
+              <span className="font-serif uppercase leading-none tracking-[0.15em] text-[22px] font-semibold text-rust-500">
                 Zabak Mua
               </span>
             </Link>
@@ -150,24 +142,19 @@ export function Header() {
 
           <nav className="flex items-center justify-center gap-7">
             {NAV.map((item) => {
-              const isDropdown = !!item.dropdown;
               const isServices = item.label === "Services";
               const isDropdownOpen = isServices ? desktopServicesOpen : false;
-              
-              const setDropdownOpen = (val: boolean) => {
-                if (isServices) setDesktopServicesOpen(val);
-              };
 
               return (
                 <div
                   key={item.label}
                   className="relative group h-full py-6 flex items-center"
-                  onMouseEnter={() => isDropdown && setDropdownOpen(true)}
-                  onMouseLeave={() => isDropdown && setDropdownOpen(false)}
+                  onMouseEnter={() => isServices && setDesktopServicesOpen(true)}
+                  onMouseLeave={() => isServices && setDesktopServicesOpen(false)}
                 >
                   <Link
                     href={item.href}
-                    className={`whitespace-nowrap font-sans text-[11px] font-medium tracking-[0.15em] uppercase transition-colors duration-300 hover:text-rust-500 flex items-center gap-1 ${textClass}`}
+                    className="whitespace-nowrap font-sans text-[11px] font-medium tracking-[0.15em] uppercase transition-colors duration-300 text-maple-900 hover:text-rust-500 flex items-center gap-1"
                   >
                     {item.label}
                     {item.dropdown && (
@@ -182,7 +169,6 @@ export function Header() {
                     )}
                   </Link>
 
-                  {/* DESKTOP DROPDOWN */}
                   {item.dropdown && isDropdownOpen && (
                     <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-56 flex flex-col gap-1 rounded-xl bg-cream p-2 shadow-xl border border-maple-900/10 transition-all duration-200">
                       {item.dropdown.map((sub) => (
@@ -206,9 +192,7 @@ export function Header() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 font-brand text-[10px] font-bold uppercase tracking-[0.15em] transition-all ${
-                overHero ? "bg-cream text-rust-500 hover:bg-khaki-50" : "bg-rust-500 text-cream hover:bg-rust-700"
-              }`}
+              className="hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 font-brand text-[10px] font-bold uppercase tracking-[0.15em] transition-all bg-rust-500 text-cream hover:bg-rust-700"
             >
               <WhatsAppIcon />
               Ask a Question
@@ -217,14 +201,14 @@ export function Header() {
             <button
               onClick={() => setIsCartOpen(true)}
               aria-label="Cart"
-              className={`relative flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 ${textClass}`}
+              className="relative flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 text-maple-900"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
                 <path d="M6 8h12l-1 12H7L6 8z" />
                 <path d="M9 8V6a3 3 0 016 0v2" />
               </svg>
               {cartCount > 0 && (
-                <span className={`absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none transition-colors duration-300 ${overHero ? "bg-cream text-maple-900" : "bg-rust-500 text-cream"}`}>
+                <span className="absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none bg-rust-500 text-cream">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
@@ -238,7 +222,7 @@ export function Header() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
-              className={`-ml-2 flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 ${textClass}`}
+              className="-ml-2 flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 text-maple-900"
             >
               {mobileMenuOpen ? (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="h-[18px] w-[18px]">
@@ -254,9 +238,7 @@ export function Header() {
 
           <div className="flex flex-1 items-center justify-center">
             <Link href="/" className="flex items-center">
-              <span
-                className={`font-serif uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[18px] font-semibold ${logoClass}`}
-              >
+              <span className="font-serif uppercase leading-none tracking-[0.15em] text-[18px] font-semibold text-rust-500">
                 Zabak Mua
               </span>
             </Link>
@@ -268,21 +250,21 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ask a Question on WhatsApp"
-              className={`flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 ${textClass}`}
+              className="flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 text-maple-900"
             >
               <WhatsAppIcon />
             </a>
             <button
               onClick={() => setIsCartOpen(true)}
               aria-label="Cart"
-              className={`relative flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 ${textClass}`}
+              className="relative flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 text-maple-900"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
                 <path d="M6 8h12l-1 12H7L6 8z" />
                 <path d="M9 8V6a3 3 0 016 0v2" />
               </svg>
               {cartCount > 0 && (
-                <span className={`absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none transition-colors duration-300 ${overHero ? "bg-cream text-maple-900" : "bg-rust-500 text-cream"}`}>
+                <span className="absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none bg-rust-500 text-cream">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
@@ -302,17 +284,13 @@ export function Header() {
             {NAV.map((item) => {
               const isServices = item.label === "Services";
               const isDropdownOpen = isServices ? mobileServicesOpen : false;
-              
-              const setDropdownOpen = (val: boolean) => {
-                if (isServices) setMobileServicesOpen(val);
-              };
 
               return (
                 <div key={item.label} className="flex flex-col">
                   {item.dropdown ? (
                     <>
                       <button
-                        onClick={() => setDropdownOpen(!isDropdownOpen)}
+                        onClick={() => setMobileServicesOpen(!isDropdownOpen)}
                         className="flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100 w-full text-left"
                       >
                         {item.label}
@@ -327,7 +305,9 @@ export function Header() {
                       </button>
 
                       <div
-                        className={`overflow-hidden transition-all duration-300 ${isDropdownOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}
+                        className={`overflow-hidden transition-all duration-300 ${
+                          isDropdownOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+                        }`}
                       >
                         <div className="flex flex-col ml-4 pl-4 border-l border-maple-900/10 mb-2">
                           {item.dropdown.map((sub) => (
@@ -356,7 +336,6 @@ export function Header() {
               );
             })}
 
-            {/* MOBILE WHATSAPP CTA */}
             <a
               href={whatsappLink()}
               target="_blank"
