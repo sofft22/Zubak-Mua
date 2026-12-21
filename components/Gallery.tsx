@@ -2,14 +2,15 @@
 
 import Image from "next/image";
 
-// 6 images total — ONLY hero-1, hero-2, hero-3 reused twice
+// 6 images — only hero-1, hero-2, hero-3 reused twice
+// All square so the grid stays perfectly aligned with zero gaps
 const GALLERY_IMAGES = [
-  { src: "/hero-1.jpg", title: "Signature Glam", size: "tall", fit: "object-cover object-[center_20%]" },
-  { src: "/hero-2.jpg", title: "Soft Glam", size: "square", fit: "object-cover object-[center_20%]" },
-  { src: "/hero-3.jpg", title: "Editorial Look", size: "tall", fit: "object-cover object-[center_20%]" },
-  { src: "/hero-1.jpg", title: "Bridal Perfection", size: "square", fit: "object-cover object-[center_30%]" },
-  { src: "/hero-2.jpg", title: "Everyday Radiance", size: "tall", fit: "object-cover object-[center_30%]" },
-  { src: "/hero-3.jpg", title: "Timeless Beauty", size: "square", fit: "object-cover object-[center_30%]" },
+  { src: "/hero-1.jpg", title: "Signature Glam", fit: "object-cover object-[center_20%]" },
+  { src: "/hero-2.jpg", title: "Soft Glam", fit: "object-cover object-[center_20%]" },
+  { src: "/hero-3.jpg", title: "Editorial Look", fit: "object-cover object-[center_20%]" },
+  { src: "/hero-1.jpg", title: "Bridal Perfection", fit: "object-cover object-[center_30%]" },
+  { src: "/hero-2.jpg", title: "Everyday Radiance", fit: "object-cover object-[center_30%]" },
+  { src: "/hero-3.jpg", title: "Timeless Beauty", fit: "object-cover object-[center_30%]" },
 ];
 
 export function Gallery() {
@@ -27,32 +28,26 @@ export function Gallery() {
           </h2>
         </div>
 
-        {/* MASONRY GRID — tight spacing, 6 images */}
-        <div className="columns-2 md:columns-3 gap-1.5 md:gap-2 space-y-1.5 md:space-y-2">
+        {/* BALANCED 2-COL MOBILE / 3-COL DESKTOP GRID */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5 md:gap-2">
           {GALLERY_IMAGES.map((img, idx) => (
             <div
               key={idx}
-              className="group relative block w-full overflow-hidden rounded-lg break-inside-avoid border border-maple-900/5"
+              className="group relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-maple-900/5"
             >
-              <div
-                className={`relative w-full ${
-                  img.size === "tall" ? "aspect-[3/4]" : "aspect-square"
-                }`}
-              >
-                <Image
-                  src={img.src}
-                  alt={img.title}
-                  fill
-                  unoptimized={true}
-                  className={`${img.fit} transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.06]`}
-                />
+              <Image
+                src={img.src}
+                alt={img.title}
+                fill
+                unoptimized={true}
+                className={`${img.fit} transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.06]`}
+              />
 
-                {/* CLEAN WARM HOVER OVERLAY */}
-                <div className="absolute inset-0 bg-gradient-to-t from-maple-900/80 via-maple-900/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 hidden md:flex items-end justify-start p-4">
-                  <span className="font-serif text-cream text-[18px] italic translate-y-2 group-hover:translate-y-0 transition-transform duration-400">
-                    {img.title}
-                  </span>
-                </div>
+              {/* CLEAN WARM HOVER OVERLAY */}
+              <div className="absolute inset-0 bg-gradient-to-t from-maple-900/80 via-maple-900/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 hidden md:flex items-end justify-start p-4">
+                <span className="font-serif text-cream text-[18px] italic translate-y-2 group-hover:translate-y-0 transition-transform duration-400">
+                  {img.title}
+                </span>
               </div>
             </div>
           ))}
