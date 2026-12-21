@@ -9,35 +9,33 @@ export function Hero() {
       id="hero"
       className="relative w-full h-[80vh] md:h-[125vh] min-h-[550px] bg-maple-900 overflow-hidden"
     >
-      {/* SINGLE FULL BLEED IMAGE */}
+      {/* IMAGE */}
       <div className="absolute inset-0 overflow-hidden">
         <Image
           src="/hero.jpeg"
-          alt="Zubak Mua Glam"
+          alt="Zabak Mua Glam"
           fill
           priority
           className="object-cover object-[center_20%]"
         />
       </div>
 
-      {/* WARM GRADIENT OVERLAY */}
-      <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900/90 via-maple-900/25 to-transparent" />
+      {/* OVERLAY — slightly deeper at bottom so text is crisp */}
+      <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900/95 via-maple-900/35 to-transparent" />
 
-      {/* CONTENT — CENTERED & ANCHORED TO BOTTOM */}
+      {/* CONTENT */}
       <div className="relative z-30 flex h-full items-end pb-12 md:pb-24">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-12 text-center">
-          
-          {/* HEADLINE */}
+
           <h1
-            className="text-cream leading-[1.02] tracking-tight text-[48px] sm:text-[70px] md:text-[88px] mb-6 md:mb-8 animate-fade-up"
+            className="text-cream leading-[1.02] tracking-tight text-[48px] sm:text-[70px] md:text-[88px] mb-6 md:mb-8 animate-fade-up drop-shadow-[0_2px_20px_rgba(58,34,20,0.55)]"
             style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
           >
             Your Glam,
             <br />
-            <span className="italic text-rust-500">Perfected.</span>
+            <span className="italic text-cream">Perfected.</span>
           </h1>
 
-          {/* SINGLE SHARP CTA */}
           <div className="flex items-center justify-center animate-fade-up-delayed">
             <Link
               href="/book"
