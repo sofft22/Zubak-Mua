@@ -1,132 +1,158 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { ArrowRight, Sparkles, Clock, ShieldCheck } from "lucide-react";
 
-const CATEGORIES = [
-  { 
-    id: "braids", 
-    title: "Braids & Twists", 
-    dbKey: "braids", 
-    // CHANGE THIS PATH TO YOUR NEW IMAGE IN THE PUBLIC FOLDER
-    image: "/braids-category.jpg", 
-    fallbackSubs: ["Knotless", "Boho", "Stitch", "Feed-in", "Twists"]
+const SERVICES = [
+  {
+    slug: "bridal",
+    name: "Bridal Glam",
+    tagline: "Your wedding day, perfected.",
+    description:
+      "Full luxury bridal makeup designed to last from ceremony to reception. Includes skin prep, lashes, and touch-up guidance.",
+    price: "from £250",
+    duration: "2.5 – 3 hrs",
+    includes: ["Skin prep & priming", "Premium long-wear products", "Lashes included", "Bridal touch-up kit advice"],
   },
-  { 
-    id: "locs-twists", 
-    title: "Locs & Maintenance", 
-    dbKey: "locs", 
-    // CHANGE THIS PATH TO YOUR NEW IMAGE
-    image: "/locs-category.jpg",
-    fallbackSubs: ["Starter Locs", "Instant Locs", "Micro Locs", "Sister Locs", "Crochet Locs", "Reties"]
+  {
+    slug: "editorial",
+    name: "Editorial & Photoshoot",
+    tagline: "Camera-ready artistry.",
+    description:
+      "High-definition makeup built for studio lighting, campaigns, and content creation. Clean, sculpted, and photogenic.",
+    price: "from £150",
+    duration: "1.5 – 2 hrs",
+    includes: ["HD camera-ready finish", "Custom look consultation", "Lashes optional", "On-location available"],
   },
-  { 
-    id: "installs", 
-    title: "Installs & Styling", 
-    dbKey: "installs", 
-    // CHANGE THIS PATH TO YOUR NEW IMAGE
-    image: "/installs-category.jpg",
-    fallbackSubs: ["Sew-ins", "Wig Styling", "Retouch & Wash", "Hair Straightening"]
+  {
+    slug: "soft-glam",
+    name: "Soft Glam / Everyday",
+    tagline: "Effortless, radiant, you.",
+    description:
+      "A breathable, luminous beat that enhances your features without feeling heavy. Perfect for dinners, birthdays, and events.",
+    price: "from £90",
+    duration: "1 – 1.5 hrs",
+    includes: ["Skin prep", "Soft sculpt & glow", "Lashes optional", "Long-lasting finish"],
   },
-  { 
-    id: "beauty", 
-    title: "Beauty & Piercing", 
-    dbKey: "beauty", 
-    // CHANGE THIS PATH TO YOUR NEW IMAGE
-    image: "/beauty-category.jpg",
-    fallbackSubs: ["Lashes", "Brows", "SPMU", "Piercing", "Manicure", "Pedicure"]
-  }
+  {
+    slug: "lashes",
+    name: "Lashes & Brows",
+    tagline: "The finishing detail.",
+    description:
+      "Custom lash application and brow shaping to frame your face. Can be booked standalone or added to any glam session.",
+    price: "from £45",
+    duration: "45 mins",
+    includes: ["Custom lash fit", "Brow shaping & clean-up", "Hygiene-first tools", "Patch test available"],
+  },
 ];
 
 export default function ServicesPage() {
-  const [services, setServices] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetch("/api/services")
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data)) setServices(data);
-      })
-      .catch(console.error);
-  }, []);
-
   return (
-    <main className="min-h-screen bg-[#FAF7FE] pt-[80px] md:pt-[100px] pb-24">
-      
-      {/* HEADER */}
-      <section className="bg-ink py-16 px-6 md:py-24 md:px-12 text-center">
-        <div className="mx-auto max-w-4xl">
-          <h1 
-            className="text-[40px] md:text-[64px] text-white leading-tight mb-4" 
-            style={{ fontFamily: 'var(--font-cormorant), serif' }}
-          >
-            Our Services
+    <main className="w-full bg-background text-maple-900 min-h-screen">
+
+      {/* PAGE HEADER */}
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20 px-5 md:px-8 border-b border-maple-900/10">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold">
+            Services
+          </p>
+          <h1 className="font-serif text-[42px] sm:text-[56px] md:text-[72px] leading-[1.05] text-maple-900 font-medium">
+            The Glam <span className="italic text-rust-500">Menu</span>
           </h1>
-          <p 
-            className="text-[13px] md:text-[14px] text-white/60 uppercase tracking-[0.2em]"
-            style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
-          >
-            Select a category to view options
+          <p className="font-sans mt-5 mx-auto max-w-xl text-[15px] md:text-[16px] text-maple-900/70 leading-relaxed">
+            From soft everyday beats to full bridal artistry — choose the experience that fits your moment.
           </p>
         </div>
       </section>
 
-      {/* 4-COLUMN GRID */}
-      <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
-          {CATEGORIES.map((category, idx) => {
-            const categoryServices = services.filter(s => s.category === category.dbKey);
-            const subCategories = categoryServices.length > 0 
-              ? categoryServices.map(s => s.title) 
-              : category.fallbackSubs;
-
-            return (
-              <Link 
-                key={idx} 
-                href={`/services/${category.id}`}
-                className="group flex flex-col items-center text-center"
-              >
-                {/* Image */}
-                <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-sm border border-brand-100 mb-6">
-                  <Image
-                    src={category.image}
-                    alt={category.title}
-                    fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Text Area */}
-                <div className="flex flex-col items-center px-2">
-                  <h3 
-                    className="text-[28px] md:text-[32px] text-ink leading-tight mb-3 group-hover:text-brand-700 transition-colors"
-                    style={{ fontFamily: 'var(--font-cormorant), serif' }}
-                  >
-                    {category.title}
-                  </h3>
-                  
-                  <div className="flex flex-wrap justify-center items-center gap-x-2 gap-y-1">
-                    {subCategories.map((sub, i) => (
-                      <span key={i} className="flex items-center gap-x-2">
-                        <span 
-                          className="text-[11px] md:text-[12px] text-muted tracking-wide"
-                          style={{ fontFamily: 'var(--font-inter), sans-serif' }}
-                        >
-                          {sub}
-                        </span>
-                        {i !== subCategories.length - 1 && (
-                          <span className="h-1 w-1 rounded-full bg-brand-700/30" />
-                        )}
-                      </span>
-                    ))}
+      {/* SERVICE CARDS */}
+      <section className="py-16 md:py-24 px-5 md:px-8">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {SERVICES.map((service) => (
+            <article
+              key={service.slug}
+              className="flex flex-col justify-between bg-cream border border-maple-900/10 p-8 md:p-10 transition-all duration-300 hover:shadow-[0_12px_40px_rgba(58,34,20,0.06)]"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div>
+                    <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-rust-500 font-semibold mb-1">
+                      {service.tagline}
+                    </p>
+                    <h2 className="font-serif text-[28px] md:text-[34px] text-maple-900 leading-tight font-medium">
+                      {service.name}
+                    </h2>
                   </div>
+                  <span className="font-brand text-[12px] font-bold text-rust-500 whitespace-nowrap pt-1">
+                    {service.price}
+                  </span>
                 </div>
-              </Link>
-            );
-          })}
+
+                <p className="font-sans text-[14px] text-maple-900/70 leading-relaxed mb-6">
+                  {service.description}
+                </p>
+
+                <ul className="flex flex-col gap-2.5 mb-8">
+                  {service.includes.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 font-sans text-[13px] text-maple-900/80">
+                      <Sparkles className="w-3.5 h-3.5 text-rust-500 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-6 border-t border-maple-900/10 flex items-center justify-between gap-4">
+                <span className="flex items-center gap-1.5 font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/60">
+                  <Clock className="w-3.5 h-3.5" />
+                  {service.duration}
+                </span>
+
+                <Link
+                  href={`/book?service=${service.slug}`}
+                  className="inline-flex items-center gap-2 bg-rust-500 px-7 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-cream transition-all hover:bg-rust-700 hover:scale-[1.02]"
+                >
+                  Book This
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
+
+      {/* POLICY REMINDER + CTA */}
+      <section className="bg-maple-900 text-cream py-16 md:py-20 px-5 md:px-8">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="inline-flex items-center gap-2 text-khaki-500 font-brand text-[10px] uppercase tracking-[0.25em] mb-4">
+            <ShieldCheck className="w-4 h-4 text-rust-500" />
+            Booking Policy
+          </div>
+          <h2 className="font-serif text-[30px] sm:text-[40px] leading-tight mb-4">
+            Ready to secure your <span className="italic text-rust-500">date?</span>
+          </h2>
+          <p className="font-sans text-[14px] text-khaki-100/80 max-w-xl mx-auto leading-relaxed mb-8">
+            A 50% non-refundable deposit is required to confirm every booking. Rescheduling is possible with at least 48 hours&apos; notice.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/book"
+              className="inline-flex items-center justify-center bg-rust-500 px-10 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700"
+            >
+              Book Your Experience
+            </Link>
+            <a
+              href="https://wa.me/447393157901"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center border border-khaki-500/50 px-8 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-cream/10"
+            >
+              Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }
