@@ -5,9 +5,8 @@ import { useState } from "react";
 import { LegalModal } from "./LegalModal";
 
 const WHATSAPP_NUMBER = "447393157901";
-const CITY = "Plymouth";
-const INSTAGRAM_HANDLE = "zabak.mua"; // update if different
-const TIKTOK_HANDLE = "zabak.mua";    // update if different
+const INSTAGRAM_HANDLE = "zabak.mua";
+const TIKTOK_HANDLE = "zabak.mua";
 
 export function Footer() {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -46,9 +45,9 @@ export function Footer() {
           {/* TOP ROW: 4 columns */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 pb-16 border-b border-khaki-500/20">
 
-            {/* Column 1: Brand + Location */}
+            {/* Column 1: Brand only */}
             <div className="col-span-2 md:col-span-1 flex flex-col items-start">
-              <Link href="/" className="flex items-baseline mb-3">
+              <Link href="/" className="flex items-baseline mb-2">
                 <span
                   className="text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
                   style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
@@ -60,22 +59,8 @@ export function Footer() {
                 className="text-[10px] uppercase tracking-[0.15em] mt-1 text-khaki-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                Luxury Makeup Artistry · {CITY}
+                Luxury Makeup Artistry
               </p>
-
-              {/* LOCATION BLOCK */}
-              <div className="mt-6 pt-5 border-t border-khaki-500/20 w-full">
-                <h4
-                  className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                >
-                  Location
-                </h4>
-                <p className="text-[12px] text-khaki-100/80 leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-                  Based in {CITY}, UK.<br />
-                  Mobile service available on request.
-                </p>
-              </div>
             </div>
 
             {/* Column 2: Services */}
@@ -98,7 +83,7 @@ export function Footer() {
               ))}
             </div>
 
-            {/* Column 3: Info + Socials */}
+            {/* Column 3: Explore + Socials */}
             <div className="flex flex-col gap-3">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
@@ -139,32 +124,43 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Column 4: Contact + Policies */}
+            {/* Column 4: Policies */}
             <div className="flex flex-col gap-3">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                Contact & Policies
+                Policies
               </h4>
 
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[12px] text-khaki-100/80 hover:text-cream transition-colors"
+              <button
+                onClick={() => openLegal("policies")}
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
-                WhatsApp Us
-              </a>
-
-              {/* POLICY SUMMARY */}
-              <div className="mt-3 pt-4 border-t border-khaki-500/20">
-                <p className="text-[11px] text-khaki-100/70 leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-                  <strong className="text-cream font-semibold">Deposit:</strong> 50% required to secure booking.<br />
-                  <strong className="text-cream font-semibold">Cancellation:</strong> Non-refundable.
-                </p>
-              </div>
+                50% Deposit Required
+              </button>
+              <button
+                onClick={() => openLegal("policies")}
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                No Cancellations / Non-Refundable
+              </button>
+              <button
+                onClick={() => openLegal("policies")}
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Booking Terms & Conditions
+              </button>
+              <button
+                onClick={() => openLegal("privacy")}
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Privacy Policy
+              </button>
             </div>
 
           </div>
@@ -185,23 +181,6 @@ export function Footer() {
                 </svg>
               </span>
             </a>
-
-            <div className="flex gap-6">
-              <button
-                onClick={() => openLegal("policies")}
-                className="text-[10px] uppercase tracking-[0.18em] text-khaki-500 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Terms & Policies
-              </button>
-              <button
-                onClick={() => openLegal("privacy")}
-                className="text-[10px] uppercase tracking-[0.18em] text-khaki-500 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Privacy
-              </button>
-            </div>
           </div>
 
           {/* BOTTOM BAR */}
