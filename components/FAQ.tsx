@@ -52,16 +52,10 @@ export function FAQ() {
 
         {/* HEADER */}
         <div className="mb-14 flex flex-col items-center text-center">
-          <p
-            className="text-rust-500 text-[10px] font-bold uppercase tracking-[0.35em] mb-3"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
+          <p className="font-brand text-rust-500 text-[10px] font-bold uppercase tracking-[0.35em] mb-3">
             ✦ Support
           </p>
-          <h2
-            className="text-[32px] sm:text-[44px] text-maple-900 leading-tight"
-            style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
-          >
+          <h2 className="font-serif text-[32px] sm:text-[44px] text-maple-900 leading-tight font-medium">
             Frequently Asked <span className="italic text-rust-500">Questions</span>
           </h2>
         </div>
@@ -78,12 +72,11 @@ export function FAQ() {
                   className="w-full flex items-start justify-between py-6 text-left transition-colors"
                 >
                   <h3
-                    className={`text-[16px] md:text-[18px] pr-8 transition-colors ${
+                    className={`font-serif text-[18px] md:text-[22px] pr-8 transition-colors ${
                       isOpen
                         ? "text-rust-500 font-medium"
                         : "text-maple-900 group-hover:text-rust-500"
                     }`}
-                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     {faq.question}
                   </h3>
@@ -126,10 +119,7 @@ export function FAQ() {
                     isOpen ? "max-h-[350px] opacity-100 mb-6" : "max-h-0 opacity-0"
                   }`}
                 >
-                  <p
-                    className="text-[13px] md:text-[14px] text-muted leading-relaxed pr-12"
-                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                  >
+                  <p className="font-sans text-[13px] md:text-[14px] text-muted leading-relaxed pr-12">
                     {faq.answer}
                   </p>
                 </div>
@@ -144,8 +134,7 @@ export function FAQ() {
             href="https://wa.me/447393157901"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 transition-colors hover:text-maple-900"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            className="group font-brand flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 transition-colors hover:text-maple-900"
           >
             Still have questions? Message us
             <span className="transition-transform group-hover:translate-x-1">→</span>
