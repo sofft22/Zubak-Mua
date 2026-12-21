@@ -1,14 +1,13 @@
 import { Hero } from "@/components/Hero";
 import { TrustStrip } from "@/components/TrustStrip";
-import { Gallery } from "@/components/Gallery";
-import { ServicesPreview } from "@/components/ServicesPreview"; // Now acts as Booking CTA
 import { IntroStory } from "@/components/IntroStory";
+import { Gallery } from "@/components/Gallery";
+import { ServicesPreview } from "@/components/ServicesPreview"; // Booking CTA
 import { RecentReviews } from "@/components/RecentReviews";
 import { HomeClient } from "@/components/HomeClient";
 import { FAQ } from "@/components/FAQ";
 
 export default async function HomePage() {
-  // Bypassing server fetch for Cloudflare memory limits
   const featuredProducts: any[] = [];
 
   return (
@@ -28,14 +27,14 @@ export default async function HomePage() {
       <TrustStrip />
 
       <div className="flex flex-col">
-        {/* 3. GALLERY FIRST — visual proof */}
+        {/* 3. ABOUT / INTRO STORY — right after trust strip */}
+        <IntroStory />
+
+        {/* 4. GALLERY */}
         <Gallery />
 
-        {/* 4. BOOKING CTA (written inside ServicesPreview, no new file) */}
+        {/* 5. BOOKING CTA */}
         <ServicesPreview />
-
-        {/* 5. INTRO STORY / MEET THE ARTIST */}
-        <IntroStory />
 
         {/* 6. REVIEWS */}
         <RecentReviews />
