@@ -66,15 +66,14 @@ const config: Config = {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
         },
-        // Added for the premium Hero text animation
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        'marquee-slow': 'marquee 40s linear infinite',
-        // Added for the premium Hero text animation
+        // Slowed down from 40s to 60s for a luxury, readable glide
+        'marquee-slow': 'marquee 60s linear infinite',
         'fade-up': 'fade-up 0.8s cubic-bezier(0.25,1,0.5,1) forwards',
         'fade-up-delayed': 'fade-up 0.8s cubic-bezier(0.25,1,0.5,1) 0.2s forwards',
       },
