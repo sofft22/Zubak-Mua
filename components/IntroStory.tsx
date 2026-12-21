@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
-
 export function IntroStory() {
   return (
-    <section className="w-full bg-background py-20 md:py-28 px-6">
+    <section id="about" className="w-full bg-background py-20 md:py-28 px-6">
       <div className="mx-auto max-w-4xl text-center">
         
         {/* EYEBROW */}
@@ -29,7 +27,7 @@ export function IntroStory() {
         <div className="mx-auto w-16 h-[1px] bg-khaki-500/60 mb-10" />
 
         {/* COPY */}
-        <div 
+        <div
           className="mx-auto max-w-2xl flex flex-col gap-5 text-[15px] md:text-[16px] leading-relaxed text-maple-900/80"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
@@ -48,17 +46,6 @@ export function IntroStory() {
           <p>
             From intimate celebrations to grand wedding occasions, we are dedicated to making your beauty experience one worth remembering.
           </p>
-        </div>
-
-        {/* OPTIONAL SOFT CTA */}
-        <div className="mt-12 flex justify-center">
-          <Link
-            href="/book"
-            className="inline-flex items-center justify-center rounded-none border border-maple-900/30 px-10 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 transition-all duration-300 hover:bg-maple-900 hover:text-cream"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            Book Your Experience
-          </Link>
         </div>
 
       </div>
