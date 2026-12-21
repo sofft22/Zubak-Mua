@@ -8,7 +8,7 @@ import { useCart } from "@/app/CartContext";
 const WHATSAPP_NUMBER = "447393157901"; 
 
 function whatsappLink() {
-  const text = "Hi Zubak Mua! I'd love to ask a question about booking a glam session.";
+  const text = "Hi Zabak Mua! I'd love to ask a question about booking a glam session.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
@@ -143,7 +143,7 @@ export function Header() {
               <span
                 className={`font-serif uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[22px] font-semibold ${logoClass}`}
               >
-                Zubak Mua
+                Zabak Mua
               </span>
             </Link>
           </div>
@@ -257,7 +257,7 @@ export function Header() {
               <span
                 className={`font-serif uppercase leading-none tracking-[0.15em] transition-colors duration-300 text-[18px] font-semibold ${logoClass}`}
               >
-                Zubak Mua
+                Zabak Mua
               </span>
             </Link>
           </div>
