@@ -1,32 +1,64 @@
+"use client";
+
+import Link from "next/link";
+
 export function IntroStory() {
   return (
-    <section className="relative w-full bg-[#FAF7FE] py-16 md:py-24 px-5 md:px-8 border-b border-brand-100">
-      <div className="relative z-10 mx-auto max-w-3xl flex flex-col items-center text-center">
+    <section className="w-full bg-background py-20 md:py-28 px-6">
+      <div className="mx-auto max-w-4xl text-center">
         
-        {/* SHORTER HEADLINE */}
-        <h2 
-          className="text-[28px] sm:text-[36px] md:text-[44px] text-ink leading-[1.1] tracking-tight mb-8" 
-          style={{ fontFamily: 'var(--font-cormorant), serif' }}
+        {/* EYEBROW */}
+        <p
+          className="text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold"
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          Look good. <span className="italic text-brand-700">Feel luxurious.</span>
+          About
+        </p>
+
+        {/* HEADLINE */}
+        <h2
+          className="text-maple-900 leading-[1.1] text-[32px] sm:text-[42px] md:text-[52px] mb-8"
+          style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
+        >
+          The Artistry Behind
+          <br />
+          <span className="italic text-rust-500">The Beauty</span>
         </h2>
 
-        {/* MAIN TEXT */}
-        <div className="flex flex-col gap-6 text-[13px] md:text-[14px] leading-loose text-muted max-w-xl mx-auto">
-          <p style={{ fontFamily: 'var(--font-inter), sans-serif' }}>
-            From flawless lashes to beautiful hair, locs and professional ear-piercing services, and perfectly polished nails we bring luxury, quality and attention to detail into every experience.
-          </p>
-          
-          <p style={{ fontFamily: 'var(--font-inter), sans-serif' }}>
-            Because you deserve to look good, feel good and live beautifully.
-          </p>
+        {/* DIVIDER */}
+        <div className="mx-auto w-16 h-[1px] bg-khaki-500/60 mb-10" />
 
-          <p 
-            className="text-[14px] md:text-[16px] text-ink italic mt-4" 
-            style={{ fontFamily: 'var(--font-cormorant), serif' }}
-          >
-            M.A Luxury – Luxury isn’t just a look, it’s an experience. 💜
+        {/* COPY */}
+        <div 
+          className="mx-auto max-w-2xl flex flex-col gap-5 text-[15px] md:text-[16px] leading-relaxed text-maple-900/80"
+          style={{ fontFamily: "var(--font-inter), sans-serif" }}
+        >
+          <p>
+            At Zabak MUA, makeup is more than a service; it is an expression of artistry, confidence and individuality.
           </p>
+          <p>
+            Our passion lies in creating beautifully balanced looks that complement your features, reflect your personality and suit the occasion.
+          </p>
+          <p>
+            We understand that looking beautiful is important, but feeling comfortable, confident and well taken care of is equally essential.
+          </p>
+          <p>
+            That is why we approach every appointment with care, professionalism and an eye for detail.
+          </p>
+          <p>
+            From intimate celebrations to grand wedding occasions, we are dedicated to making your beauty experience one worth remembering.
+          </p>
+        </div>
+
+        {/* OPTIONAL SOFT CTA */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/book"
+            className="inline-flex items-center justify-center rounded-none border border-maple-900/30 px-10 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 transition-all duration-300 hover:bg-maple-900 hover:text-cream"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Book Your Experience
+          </Link>
         </div>
 
       </div>
