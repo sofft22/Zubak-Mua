@@ -1,7 +1,5 @@
 "use client";
 
-import { Star } from "lucide-react";
-
 const REVIEWS = [
   {
     id: 1,
@@ -81,12 +79,6 @@ export function RecentReviews() {
           >
             Client <span className="italic text-rust-500">Love</span>
           </h2>
-
-          <div className="mt-3 flex gap-1.5 text-gold">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-current" />
-            ))}
-          </div>
         </div>
 
         {/* HORIZONTAL SWIPE / SNAP ON ALL SCREENS */}
@@ -97,18 +89,13 @@ export function RecentReviews() {
               className="min-w-[84vw] sm:min-w-[340px] md:min-w-[360px] snap-center flex flex-col justify-between bg-white rounded-none border border-maple-900/10 p-6 md:p-7 shadow-[0_4px_24px_rgba(58,34,20,0.04)] transition-all duration-300 hover:shadow-[0_8px_32px_rgba(58,34,20,0.08)] hover:-translate-y-0.5"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="mb-4">
                   <span
                     className="text-[40px] leading-none text-rust-500/30"
                     style={{ fontFamily: "var(--font-cormorant), serif" }}
                   >
                     “
                   </span>
-                  <div className="flex gap-1 text-gold">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
                 </div>
 
                 <p
