@@ -10,25 +10,15 @@ export function TrustStrip() {
   ];
 
   return (
-    <section className="relative w-full bg-cream border-y border-maple-900/10 py-8 md:py-10 overflow-hidden">
+    <section className="relative w-full bg-cream border-y border-maple-900/10 py-5 md:py-6 overflow-hidden">
       
-      {/* TOP HEADER */}
-      <div className="mx-auto max-w-7xl px-6 mb-6 text-center">
-        <p
-          className="text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 font-semibold"
-          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-        >
-          Our Signature Approach
-        </p>
-      </div>
-
       {/* MARQUEE TRACK WITH SOFT EDGE FADES */}
       <div className="relative w-full overflow-hidden">
-        {/* Left & Right fade edges so text doesn't hard-cut */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-cream to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-cream to-transparent z-10" />
+        {/* Left & Right fade edges */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-28 bg-gradient-to-r from-cream to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-28 bg-gradient-to-l from-cream to-transparent z-10" />
 
-        {/* Moving track — duplicated exactly 2x for a seamless loop */}
+        {/* Moving track — exactly 2x duplication for seamless loop */}
         <div className="flex w-max animate-marquee-slow hover:[animation-play-state:paused] items-center">
           {[...items, ...items].map((item, index) => (
             <div key={index} className="flex items-center">
