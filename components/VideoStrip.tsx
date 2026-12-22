@@ -1,8 +1,8 @@
 "use client";
 
 const VIDEOS = [
-  { src: "/video-1.MP4", title: "Bridal Glow" },
-  { src: "/video-2.MP4", title: "Soft Glam" },
+  { src: "/video-1.MP4" },
+  { src: "/video-2.MP4" },
 ];
 
 export function VideoStrip() {
@@ -23,7 +23,7 @@ export function VideoStrip() {
           </h2>
         </div>
 
-        {/* MOBILE: BIGGER HORIZONTAL SWIPE | DESKTOP: 2-COL FIXED HEIGHT */}
+        {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 2-COL */}
         <div className="flex md:grid md:grid-cols-2 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar">
           {VIDEOS.map((video, idx) => (
             <div
@@ -38,13 +38,6 @@ export function VideoStrip() {
                 playsInline
                 className="w-full h-full object-cover"
               />
-
-              {/* Subtle bottom gradient + title — NO OUTLINE */}
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-maple-900/85 via-maple-900/20 to-transparent">
-                <span className="font-serif text-cream text-[17px] italic">
-                  {video.title}
-                </span>
-              </div>
             </div>
           ))}
         </div>
