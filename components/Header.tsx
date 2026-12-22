@@ -3,9 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCart } from "@/app/CartContext";
 
-const WHATSAPP_NUMBER = "447393157901";
+const WHATSAPP_NUMBER = "2349094471401";
 
 function whatsappLink() {
   const text = "Hi Zabak Mua! I'd love to ask a question about booking a glam session.";
@@ -13,7 +12,6 @@ function whatsappLink() {
 }
 
 export function Header() {
-  const { cartCount, setIsCartOpen } = useCart();
   const pathname = usePathname();
 
   if (pathname?.startsWith("/admin")) {
@@ -197,22 +195,6 @@ export function Header() {
               <WhatsAppIcon />
               Ask a Question
             </a>
-
-            <button
-              onClick={() => setIsCartOpen(true)}
-              aria-label="Cart"
-              className="relative flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 text-maple-900"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-                <path d="M6 8h12l-1 12H7L6 8z" />
-                <path d="M9 8V6a3 3 0 016 0v2" />
-              </svg>
-              {cartCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none bg-rust-500 text-cream">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              )}
-            </button>
           </div>
         </div>
 
@@ -244,7 +226,7 @@ export function Header() {
             </Link>
           </div>
 
-          <div className="flex w-16 items-center justify-end gap-1">
+          <div className="flex w-16 items-center justify-end">
             <a
               href={whatsappLink()}
               target="_blank"
@@ -254,21 +236,6 @@ export function Header() {
             >
               <WhatsAppIcon />
             </a>
-            <button
-              onClick={() => setIsCartOpen(true)}
-              aria-label="Cart"
-              className="relative flex h-10 w-10 items-center justify-center transition-colors duration-300 hover:opacity-70 text-maple-900"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-                <path d="M6 8h12l-1 12H7L6 8z" />
-                <path d="M9 8V6a3 3 0 016 0v2" />
-              </svg>
-              {cartCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9.5px] font-bold leading-none bg-rust-500 text-cream">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              )}
-            </button>
           </div>
         </div>
 
