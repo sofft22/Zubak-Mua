@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export function ServicesPreview() {
   return (
-    <section className="w-full bg-maple-900 pt-20 pb-16 md:pt-28 md:pb-20 px-6 md:px-12 border-t border-khaki-500/20 text-cream">
+    <section className="w-full bg-maple-900 pt-20 pb-16 md:pt-24 md:pb-20 px-6 md:px-12 border-t border-khaki-500/20 text-cream">
       <div className="mx-auto max-w-4xl text-center">
         
         {/* EYEBROW */}
@@ -13,14 +13,9 @@ export function ServicesPreview() {
         </p>
 
         {/* HEADLINE */}
-        <h2 className="font-serif text-[36px] sm:text-[48px] md:text-[60px] leading-[1.05] font-medium mb-5">
+        <h2 className="font-serif text-[36px] sm:text-[48px] md:text-[60px] leading-[1.05] font-medium mb-9">
           Ready for Your <span className="italic text-rust-500">Glam?</span>
         </h2>
-
-        {/* POLICY MICRO-COPY */}
-        <p className="font-sans mx-auto max-w-md text-[13px] md:text-[14px] text-khaki-100/80 leading-relaxed mb-9">
-          A 50% deposit secures your date. Non-refundable. Slots are limited each week.
-        </p>
 
         {/* SINGLE SHARP CTA */}
         <div className="flex justify-center">
