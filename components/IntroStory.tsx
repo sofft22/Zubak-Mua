@@ -1,6 +1,27 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 export function IntroStory() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.play().catch(() => {
+      const playOnInteract = () => {
+        video.play().catch(() => {});
+        window.removeEventListener("click", playOnInteract);
+        window.removeEventListener("touchstart", playOnInteract);
+      };
+      window.addEventListener("click", playOnInteract);
+      window.addEventListener("touchstart", playOnInteract);
+    });
+  }, []);
+
   return (
     <section
       id="about"
@@ -10,13 +31,15 @@ export function IntroStory() {
 
         {/* LARGE CIRCULAR VIDEO MEDALLION */}
         <div className="flex justify-center mb-16 md:mb-24">
-          <div className="relative w-[320px] h-[320px] min-[420px]:w-[380px] min-[420px]:h-[380px] sm:w-[420px] sm:h-[420px] md:w-[460px] md:h-[460px] lg:w-[540px] lg:h-[540px] rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_24px_70px_rgba(58,34,20,0.22)]">
+          <div className="relative w-[320px] h-[320px] min-[420px]:w-[380px] min-[420px]:h-[380px] sm:w-[420px] sm:h-[420px] md:w-[460px] md:h-[460px] lg:w-[540px] lg:h-[540px] rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_24px_70px_rgba(58,34,20,0.22)] bg-maple-900">
             <video
+              ref={videoRef}
               src="/about-video.MP4"
               autoPlay
               muted
               loop
               playsInline
+              preload="auto"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-cream/40 pointer-events-none" />
