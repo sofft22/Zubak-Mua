@@ -7,32 +7,32 @@ const FAQS = [
   {
     question: "How do I secure an appointment?",
     answer:
-      "All appointments must be booked in advance via our booking page or WhatsApp. Your appointment is only confirmed once the required 50% booking deposit has been received. The remaining balance is paid on the day of your appointment.",
+      "All appointments must be booked in advance via our website or WhatsApp. A minimum 50% deposit is required to confirm your booking. The remaining balance must be paid before makeup application begins on the day of your appointment.",
   },
   {
-    question: "What is your cancellation and lateness policy?",
+    question: "What is your lateness and no-show policy?",
     answer:
-      "We require at least 48 hours' notice for cancellations or rescheduling to transfer your deposit. A 15-minute grace period is allowed for lateness; however, arriving later than this may result in a lateness fee, or your appointment being shortened, rescheduled, or cancelled. All deposits are non-refundable.",
+      "Please arrive at your scheduled time. A 30-minute grace period applies; arriving later may result in a ₦5,000 lateness fee if the artist is still available, or your appointment may be shortened, rescheduled, or cancelled without a refund. Clients who fail to show up without prior notice forfeit their booking and deposit.",
+  },
+  {
+    question: "What is your cancellation and rescheduling policy?",
+    answer:
+      "Deposits are non-refundable in the event of client cancellation. You may reschedule within three (3) months of the original date, provided at least 48 hours' notice is given. A rescheduling fee of ₦5,000 per client applies to all approved changes, subject to availability.",
   },
   {
     question: "How should I prepare for my makeup appointment?",
     answer:
-      "Please arrive with clean, freshly moisturized skin. Do not apply heavy oils, grease, or heavy skincare right before your appointment. If you have a specific reference look or skin sensitivities, please share them with us before your session.",
+      "Please arrive with clean, freshly moisturized skin. Avoid heavy oils, grease, or heavy skincare right before your appointment. If you have a specific reference look, skin sensitivity, or allergy, please share it with us beforehand.",
   },
   {
     question: "Do you have health and safety requirements?",
     answer:
-      "Yes. For lash, brow, and makeup services, you must disclose any allergies, skin sensitivities, or medical conditions beforehand. We reserve the right to decline or postpone any service if there is a reasonable health, safety, or hygiene concern.",
+      "Yes. You must disclose any allergies, skin sensitivities, or medical conditions beforehand. We reserve the right to decline or postpone any service if there is a reasonable health, safety, or hygiene concern.",
   },
   {
     question: "Do you offer mobile or on-location services?",
     answer:
       "Yes, mobile service is available on request for bridal parties and special occasions. Travel fees may apply depending on your location and party size.",
-  },
-  {
-    question: "Can I bring my own products or reference photos?",
-    answer:
-      "Absolutely! Reference photos are always helpful so we can align on the exact vibe you want. If you have a specific foundation or product you love, let us know beforehand so we can accommodate it.",
   },
 ];
 
