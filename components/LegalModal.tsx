@@ -1,126 +1,159 @@
 "use client";
 
-export function LegalModal({ 
-  isOpen, 
-  onClose, 
-  type 
-}: { 
-  isOpen: boolean; 
-  onClose: () => void; 
-  type: "policies" | "privacy" | null 
+export function LegalModal({
+  isOpen,
+  onClose,
+  type,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  type: "policies" | "privacy" | null;
 }) {
   if (!isOpen || !type) return null;
 
   return (
-    <div className="fixed inset-0 z-[150] flex bg-black/60 backdrop-blur-sm sm:p-6 sm:items-center justify-center" onClick={onClose}>
-      <div 
-        onClick={(e) => e.stopPropagation()} 
-        className="relative flex flex-col bg-white shadow-2xl w-full h-full sm:h-auto sm:max-h-[85vh] sm:max-w-[800px] sm:rounded-xl overflow-y-auto animate-in slide-in-from-bottom-full sm:zoom-in-95 duration-200"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-cream text-maple-900 border border-maple-900/15 p-6 md:p-10 shadow-2xl no-scrollbar"
+        onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Simple Close Button */}
-        <button 
-          onClick={onClose} 
-          className="absolute top-6 right-6 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-ink hover:bg-gray-200 transition-colors"
+        {/* CLOSE BUTTON */}
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute top-4 right-4 text-maple-900/60 hover:text-rust-500 transition-colors"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="w-5 h-5"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
 
-        {/* CONTENT */}
-        <div className="p-8 md:p-12 text-[13px] leading-[1.8] text-muted space-y-8" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-          
-          <div className="mb-8">
-            <h2 className="text-[28px] md:text-[36px] text-ink mb-2" style={{ fontFamily: "var(--font-cormorant), serif" }}>
-              {type === "privacy" ? "Privacy Policy" : "Terms & Policies"}
-            </h2>
-            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-gold" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-              M.A Luxury
+        {type === "policies" ? (
+          <div>
+            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
+              Zabak Mua
             </p>
+            <h2 className="font-serif text-[28px] md:text-[36px] leading-tight mb-6 font-medium">
+              Booking Terms & Conditions
+            </h2>
+
+            <ol className="flex flex-col gap-4 font-sans text-[13px] md:text-[14px] text-maple-900/85 leading-relaxed list-decimal pl-5">
+              <li>A minimum 50% deposit is required to confirm all bookings.</li>
+              <li>
+                Clients are expected to arrive at their scheduled appointment time. A 30-minute grace period applies, after which appointments may be cancelled without a refund.
+              </li>
+              <li>
+                A ₦5,000 lateness fee may apply if the artist is still available to accommodate late arrivals.
+              </li>
+              <li>
+                Appointments may be rescheduled within three (3) months of the original date, provided at least 48 hours&apos; notice is given.
+              </li>
+              <li>
+                A rescheduling fee of ₦5,000 per client applies to all approved changes.
+              </li>
+              <li>
+                Deposits are non-refundable in the event of client cancellation.
+              </li>
+              <li>
+                Clients who fail to show up without prior notice forfeit their booking and deposit.
+              </li>
+              <li>
+                Outstanding balances must be paid before makeup application begins.
+              </li>
+            </ol>
+
+            <div className="mt-8 pt-6 border-t border-maple-900/10 font-sans text-[12px] md:text-[13px] text-maple-900/75 leading-relaxed">
+              <p className="mb-3">
+                <strong className="text-maple-900">PLEASE NOTE:</strong> All rescheduling requests are subject to availability. We encourage clients to plan accordingly and communicate any necessary changes within the stipulated timeframe.
+              </p>
+              <p>
+                By making a booking, clients acknowledge and agree to these terms.
+              </p>
+            </div>
           </div>
+        ) : (
+          <div>
+            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
+              Zabak Mua
+            </p>
+            <h2 className="font-serif text-[28px] md:text-[36px] leading-tight mb-6 font-medium">
+              Privacy Policy
+            </h2>
 
-          {type === "privacy" ? (
-            <>
-              <p>Personal information collected during bookings and purchases will be used to process orders, manage appointments and communicate with customers.</p>
-              <p>Customer information will be handled securely and in accordance with applicable UK data protection legislation. Personal information will only be shared with third parties where necessary for legitimate business operations (such as payment processing and delivery), or where legally required.</p>
-              <p>Photographs and videos of clients will only be used for promotional purposes with their permission. We will not sell customers’ personal information to third parties.</p>
-            </>
-          ) : (
-            <>
-              <p className="text-[14px] text-ink font-medium">Welcome to M.A Luxury. By booking a service or placing an order, you agree to the terms outlined below.</p>
-
+            <div className="flex flex-col gap-5 font-sans text-[13px] md:text-[14px] text-maple-900/85 leading-relaxed">
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">1. Booking & Deposits</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>All appointments must be booked in advance and are only confirmed once the required deposit has been received.</li>
-                  <li>A fixed <strong>£10 booking deposit</strong> is required to secure every appointment.</li>
-                  <li>The deposit will be deducted from the total cost of your service.</li>
-                  <li>Deposits cannot be transferred to another person, but may be transferred once to a new appointment if at least 48 hours' notice is provided.</li>
-                  <li>Deposits may be retained for late cancellations and no-shows where the charge is fair and proportionate.</li>
-                </ul>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">1. Information We Collect</h3>
+                <p>
+                  When you book with Zabak Mua, we collect personal details you provide such as your name, phone/WhatsApp number, email address, event date, service selected, location preference, and any notes or reference details you share.
+                </p>
               </div>
 
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">2. Lateness Policy</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>A 15-minute grace period is allowed. Please contact us as soon as possible if you anticipate being late.</li>
-                  <li>A <strong>£15 lateness fee</strong> will apply to appointments where we are able to accommodate a client arriving more than 15 minutes late.</li>
-                  <li>Clients arriving more than 15 minutes late may have their appointment shortened, rescheduled, or cancelled.</li>
-                  <li>If your appointment is cancelled due to lateness, your deposit may be forfeited where this is fair and proportionate.</li>
-                </ul>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">2. How We Use Your Information</h3>
+                <p>
+                  Your information is used strictly to confirm and manage your appointment, communicate updates, process deposits/balances, and provide the requested makeup service. We may contact you via WhatsApp, phone, or email regarding your booking.
+                </p>
               </div>
 
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">3. Cancellations & Rescheduling</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>We require at least <strong>48 hours’ notice</strong> for cancellations or appointment changes.</li>
-                  <li>Cancellations made less than 48 hours before the appointment may result in the loss of the deposit.</li>
-                  <li>Failure to attend an appointment without prior notice may result in the loss of the deposit.</li>
-                </ul>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">3. Payments & Security</h3>
+                <p>
+                  Deposit and balance payments are processed through secure third-party payment providers (such as Paystack). We do not store your full card details on our systems. All payment data is handled by the payment processor under their own security standards.
+                </p>
               </div>
 
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">4. Services & Preparation</h3>
-                <p className="mb-2">Clients must select the correct service when booking, disclose previous chemical treatments or scalp conditions, and arrive with hair in the specified condition (washed and blow-dried).</p>
-                <p className="mb-2">For piercing, clients must meet legal age/consent requirements. We reserve the right to decline or postpone any service where there is a reasonable health, safety, or hygiene concern.</p>
-                <p>Clients supplying their own hair extensions or accessories are responsible for ensuring they are suitable for the selected style.</p>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">4. Sharing & Disclosure</h3>
+                <p>
+                  We do not sell, rent, or trade your personal information. We only share details with trusted service providers (such as payment processors or booking tools) where necessary to operate the business or comply with legal obligations.
+                </p>
               </div>
 
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">5. Product Orders & Delivery</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>Customers are responsible for selecting the correct product, length, texture, and quantity.</li>
-                  <li>Full payment is required when placing an order unless otherwise agreed.</li>
-                  <li><strong>Delivery:</strong> Estimated timeframe is 1–3 days. Timeframes begin once an order has been confirmed and processed.</li>
-                  <li><strong>Collection:</strong> Arrangements will be communicated after order confirmation.</li>
-                </ul>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">5. Photos & Portfolio</h3>
+                <p>
+                  We may photograph finished looks for our portfolio, website, or social media. If you prefer your photos remain private, please let us know before or during your appointment and we will respect your request.
+                </p>
               </div>
 
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">6. Returns & Refunds</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>Any incorrect, damaged, or faulty product should be reported as soon as possible. Photographs may be requested.</li>
-                  <li>Customers purchasing online may have a statutory 14-day cancellation right, subject to applicable exceptions.</li>
-                  <li>Certain sealed hygiene-sensitive products may be exempt from change-of-mind returns once unsealed.</li>
-                </ul>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">6. Data Retention & Your Rights (NDPA)</h3>
+                <p>
+                  In line with the Nigeria Data Protection Act (NDPA) 2023, we keep booking records only as long as necessary for business and legal purposes. You have the right to request access to, correction of, or deletion of your personal details at any time by contacting us on WhatsApp.
+                </p>
               </div>
 
               <div>
-                <h3 className="text-[16px] font-bold text-ink mb-3 border-b border-gray-100 pb-2">7. General Policies</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li><strong>Health & Safety:</strong> Relevant tools and equipment will be cleaned, disinfected, or sterilised as appropriate.</li>
-                  <li><strong>Conduct:</strong> Mutual respect and courtesy are expected at all times. Abusive behaviour will not be tolerated.</li>
-                  <li><strong>Children:</strong> Children attending appointments must be supervised by a responsible adult.</li>
-                  <li><strong>Complaints:</strong> If you have a concern, please contact us within 48 hours of your appointment. We will review every complaint fairly.</li>
-                  <li><strong>Business Cancellations:</strong> If M.A Luxury needs to cancel or reschedule an appointment, affected clients will be informed as soon as reasonably possible and any payment will be refunded as appropriate.</li>
-                </ul>
+                <h3 className="font-serif text-[18px] text-maple-900 mb-1.5">7. Cookies & Website</h3>
+                <p>
+                  Our website may use basic cookies or analytics to understand traffic and improve the booking experience. These do not identify you personally.
+                </p>
               </div>
 
-              <div className="pt-6 border-t border-gray-100 text-[11px] text-gray-500">
-                Nothing in these policies excludes, restricts, or limits any statutory rights or remedies available to customers under UK consumer protection legislation.
-              </div>
-            </>
-          )}
+              <p className="pt-4 border-t border-maple-900/10 text-[12px] text-maple-900/70">
+                By using our website or booking a service with Zabak Mua, you consent to this Privacy Policy. For any privacy questions, please message us directly on WhatsApp.
+              </p>
+            </div>
+          </div>
+        )}
 
+        {/* FOOTER CTA */}
+        <div className="mt-8 flex justify-end">
+          <button
+            onClick={onClose}
+            className="bg-rust-500 px-6 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors"
+          >
+            Close
+          </button>
         </div>
       </div>
     </div>
