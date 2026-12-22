@@ -12,21 +12,16 @@ export function VideoStrip() {
       id="videos"
       className="w-full bg-background py-12 md:py-16 px-5 md:px-8 border-t border-maple-900/10 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-5xl">
 
-        {/* HEADER */}
-        <div className="mb-7 md:mb-9 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 text-center sm:text-left">
-          <div>
-            <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-1.5 font-semibold">
-              In Motion
-            </p>
-            <h2 className="font-serif text-[30px] sm:text-[40px] md:text-[48px] text-maple-900 leading-tight font-medium">
-              Behind The <span className="italic text-rust-500">Beat</span>
-            </h2>
-          </div>
-          <p className="font-sans text-[12px] text-maple-900/60 max-w-xs">
-            Real looks in action — finishes, skin prep, and client reveals.
+        {/* CLEAN HEADER — NO EXTRA TEXT */}
+        <div className="mb-7 md:mb-9 text-center">
+          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-1.5 font-semibold">
+            In Motion
           </p>
+          <h2 className="font-serif text-[30px] sm:text-[40px] md:text-[48px] text-maple-900 leading-tight font-medium">
+            Behind The <span className="italic text-rust-500">Beat</span>
+          </h2>
         </div>
 
         {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 3-COL GRID */}
@@ -34,7 +29,7 @@ export function VideoStrip() {
           {VIDEOS.map((video, idx) => (
             <div
               key={idx}
-              className="relative min-w-[78vw] sm:min-w-[320px] md:min-w-0 snap-center w-full aspect-[4/5] md:aspect-[9/14] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
+              className="relative min-w-[78vw] sm:min-w-[320px] md:min-w-0 snap-center w-full aspect-[4/5] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
             >
               <video
                 src={video.src}
