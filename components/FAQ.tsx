@@ -46,22 +46,22 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      className="w-full bg-cream py-16 md:py-24 px-5 md:px-8 border-t border-maple-900/10"
+      className="w-full bg-cream py-20 md:py-32 px-6 md:px-10 border-t border-maple-900/10"
     >
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-5xl">
 
-        {/* CENTERED CLEAN HEADER */}
-        <div className="mb-10 md:mb-14 text-center">
-          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-3 font-semibold">
+        {/* HEADER */}
+        <div className="mb-14 md:mb-20 text-center">
+          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold">
             FAQs
           </p>
-          <h2 className="font-serif text-[32px] sm:text-[42px] md:text-[50px] text-maple-900 leading-tight font-medium">
+          <h2 className="font-serif text-[32px] sm:text-[42px] md:text-[48px] text-maple-900 leading-[1.08] font-medium">
             Frequently Asked <span className="italic text-rust-500">Questions</span>
           </h2>
         </div>
 
-        {/* FULL-WIDTH AIRY ACCORDION */}
-        <div className="flex flex-col border-t border-maple-900/15">
+        {/* AIRY ACCORDION */}
+        <div className="flex flex-col border-t border-maple-900/15 max-w-3xl mx-auto">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
 
@@ -69,7 +69,7 @@ export function FAQ() {
               <div key={idx} className="border-b border-maple-900/15 group">
                 <button
                   onClick={() => toggleFAQ(idx)}
-                  className="w-full flex items-start justify-between gap-6 py-6 md:py-7 text-left transition-colors"
+                  className="w-full flex items-start justify-between gap-8 py-7 md:py-8 text-left transition-colors"
                 >
                   <h3
                     className={`font-serif text-[19px] sm:text-[22px] md:text-[24px] leading-snug transition-colors ${
@@ -82,30 +82,18 @@ export function FAQ() {
                   </h3>
 
                   <div
-                    className={`mt-1 flex shrink-0 items-center justify-center transition-all duration-300 ${
+                    className={`mt-1.5 flex shrink-0 items-center justify-center transition-all duration-300 ${
                       isOpen
                         ? "text-rust-500 rotate-180"
                         : "text-maple-900/30 group-hover:text-rust-500"
                     }`}
                   >
                     {isOpen ? (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className="h-5 w-5"
-                      >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" />
                       </svg>
                     ) : (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className="h-5 w-5"
-                      >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                       </svg>
                     )}
@@ -114,10 +102,10 @@ export function FAQ() {
 
                 <div
                   className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                    isOpen ? "max-h-[350px] opacity-100 pb-6 md:pb-7" : "max-h-0 opacity-0"
+                    isOpen ? "max-h-[400px] opacity-100 pb-7 md:pb-8" : "max-h-0 opacity-0"
                   }`}
                 >
-                  <p className="font-sans text-[13.5px] md:text-[14.5px] text-maple-900/75 leading-relaxed max-w-2xl">
+                  <p className="font-sans text-[14px] md:text-[15px] text-maple-900/80 leading-[1.8] max-w-2xl">
                     {faq.answer}
                   </p>
                 </div>
@@ -127,12 +115,12 @@ export function FAQ() {
         </div>
 
         {/* BOTTOM WHATSAPP LINK */}
-        <div className="mt-10 md:mt-12 flex justify-center">
+        <div className="mt-14 md:mt-16 flex justify-center">
           <Link
             href="https://wa.me/2349094471401"
             target="_blank"
             rel="noopener noreferrer"
-            className="group font-brand inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 transition-colors hover:text-maple-900"
+            className="group font-brand inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-rust-500 transition-colors hover:text-maple-900"
           >
             Still have questions? Message us
             <span className="transition-transform group-hover:translate-x-1">→</span>
