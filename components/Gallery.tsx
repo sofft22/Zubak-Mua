@@ -2,55 +2,48 @@
 
 import Image from "next/image";
 
-// 6 images — hero-1, hero-2, hero-3 reused twice with different crops for a lookbook feel
 const GALLERY_IMAGES = [
   {
     src: "/hero-1.jpg",
     title: "Signature Bridal",
     subtitle: "Soft Glam · Editorial",
-    span: "md:col-span-5 md:row-span-2",
-    aspect: "aspect-[3/4] md:aspect-auto md:h-full",
     fit: "object-cover object-[center_20%]",
+    wide: true,
   },
   {
     src: "/hero-2.jpg",
     title: "Soft Glam",
     subtitle: "Everyday Radiance",
-    span: "md:col-span-4 md:row-span-1",
-    aspect: "aspect-[4/5] md:aspect-auto md:h-full",
     fit: "object-cover object-[center_25%]",
+    wide: false,
   },
   {
     src: "/hero-3.jpg",
     title: "Editorial Beauty",
     subtitle: "Photoshoot Ready",
-    span: "md:col-span-3 md:row-span-1",
-    aspect: "aspect-[4/5] md:aspect-auto md:h-full",
     fit: "object-cover object-[center_20%]",
+    wide: false,
   },
   {
     src: "/hero-2.jpg",
     title: "Bridal Finish",
     subtitle: "Long-Lasting",
-    span: "md:col-span-3 md:row-span-1",
-    aspect: "aspect-square md:aspect-auto md:h-full",
     fit: "object-cover object-[center_30%]",
+    wide: false,
   },
   {
     src: "/hero-3.jpg",
     title: "Timeless Look",
     subtitle: "Editorial Glam",
-    span: "md:col-span-4 md:row-span-1",
-    aspect: "aspect-square md:aspect-auto md:h-full",
     fit: "object-cover object-[center_30%]",
+    wide: false,
   },
   {
     src: "/hero-1.jpg",
     title: "Perfected Skin",
     subtitle: "Luxury Artistry",
-    span: "md:col-span-6 md:row-span-1",
-    aspect: "aspect-[16/10] md:aspect-auto md:h-[260px] lg:h-[300px]",
     fit: "object-cover object-[center_15%]",
+    wide: true,
   },
 ];
 
@@ -72,13 +65,13 @@ export function Gallery() {
           </h2>
         </div>
 
-        {/* EDITORIAL ASYMMETRIC LOOKBOOK GRID */}
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-2.5">
+        {/* EDITORIAL GRID: BIG → 2 SIDE BY SIDE → 2 SIDE BY SIDE → BIG */}
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-2 md:gap-2.5">
           {GALLERY_IMAGES.map((img, idx) => (
             <div
               key={idx}
-              className={`group relative overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900 ${img.span} ${img.aspect} ${
-                idx === 0 ? "col-span-2" : "col-span-1"
+              className={`group relative overflow-hidden rounded-lg bg-maple-900 ${
+                img.wide ? "col-span-2 aspect-[16/9] md:aspect-[21/10]" : "col-span-1 aspect-[4/5]"
               }`}
             >
               <Image
@@ -86,15 +79,15 @@ export function Gallery() {
                 alt={img.title}
                 fill
                 unoptimized={true}
-                className={`${img.fit} transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.06]`}
+                className={`${img.fit} transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.05]`}
               />
 
-              {/* EDITORIAL CAPTION OVERLAY ON HOVER */}
-              <div className="absolute inset-0 bg-gradient-to-t from-maple-900/85 via-maple-900/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:flex flex-col justify-end p-4">
+              {/* CLEAN HOVER CAPTION — NO OUTLINE */}
+              <div className="absolute inset-0 bg-gradient-to-t from-maple-900/85 via-maple-900/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:flex flex-col justify-end p-5">
                 <span className="font-brand text-[8px] uppercase tracking-[0.22em] text-khaki-500 mb-0.5">
                   {img.subtitle}
                 </span>
-                <span className="font-serif text-cream text-[18px] italic leading-tight">
+                <span className="font-serif text-cream text-[20px] italic leading-tight">
                   {img.title}
                 </span>
               </div>
