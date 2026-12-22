@@ -4,13 +4,13 @@ export function IntroStory() {
   return (
     <section
       id="about"
-      className="w-full bg-cream py-14 md:py-20 px-5 md:px-8 border-t border-maple-900/10"
+      className="w-full bg-cream py-16 md:py-24 px-5 md:px-8 border-t border-maple-900/10"
     >
       <div className="mx-auto max-w-6xl">
 
         {/* LARGE CIRCULAR VIDEO MEDALLION */}
-        <div className="flex justify-center mb-10 md:mb-14">
-          <div className="relative w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_16px_50px_rgba(58,34,20,0.18)]">
+        <div className="flex justify-center mb-12 md:mb-16">
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[380px] md:h-[380px] lg:w-[460px] lg:h-[460px] rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_24px_70px_rgba(58,34,20,0.22)]">
             <video
               src="/about-video.mp4"
               autoPlay
