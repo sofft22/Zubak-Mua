@@ -3,7 +3,6 @@
 const VIDEOS = [
   { src: "/video-1.mp4", title: "Bridal Glow" },
   { src: "/video-2.mp4", title: "Soft Glam" },
-  { src: "/video-3.mp4", title: "Lash Detail" },
 ];
 
 export function VideoStrip() {
@@ -12,24 +11,24 @@ export function VideoStrip() {
       id="videos"
       className="w-full bg-background py-12 md:py-16 px-5 md:px-8 border-t border-maple-900/10 overflow-hidden"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-4xl">
 
-        {/* CLEAN HEADER — NO EXTRA TEXT */}
+        {/* CLEAN HEADER */}
         <div className="mb-7 md:mb-9 text-center">
           <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-1.5 font-semibold">
             In Motion
           </p>
-          <h2 className="font-serif text-[30px] sm:text-[40px] md:text-[48px] text-maple-900 leading-tight font-medium">
+          <h2 className="font-serif text-[30px] sm:text-[40px] md:text-[46px] text-maple-900 leading-tight font-medium">
             Behind The <span className="italic text-rust-500">Beat</span>
           </h2>
         </div>
 
-        {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 3-COL GRID */}
-        <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar">
+        {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 2-COL CENTERED */}
+        <div className="flex md:grid md:grid-cols-2 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar">
           {VIDEOS.map((video, idx) => (
             <div
               key={idx}
-              className="relative min-w-[78vw] sm:min-w-[320px] md:min-w-0 snap-center w-full aspect-[4/5] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
+              className="relative min-w-[78vw] sm:min-w-[340px] md:min-w-0 snap-center w-full aspect-[4/5] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
             >
               <video
                 src={video.src}
