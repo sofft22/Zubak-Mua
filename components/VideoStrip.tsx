@@ -23,12 +23,12 @@ export function VideoStrip() {
           </h2>
         </div>
 
-        {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 2-COL CENTERED */}
+        {/* MOBILE: BIGGER HORIZONTAL SWIPE | DESKTOP: 2-COL FIXED HEIGHT */}
         <div className="flex md:grid md:grid-cols-2 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar">
           {VIDEOS.map((video, idx) => (
             <div
               key={idx}
-              className="relative min-w-[78vw] sm:min-w-[340px] md:min-w-0 snap-center w-full aspect-[4/5] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
+              className="relative min-w-[86vw] sm:min-w-[360px] md:min-w-0 w-full h-[420px] md:h-[520px] snap-center overflow-hidden rounded-lg bg-maple-900"
             >
               <video
                 src={video.src}
@@ -39,7 +39,7 @@ export function VideoStrip() {
                 className="w-full h-full object-cover"
               />
 
-              {/* Subtle bottom gradient + title */}
+              {/* Subtle bottom gradient + title — NO OUTLINE */}
               <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-maple-900/85 via-maple-900/20 to-transparent">
                 <span className="font-serif text-cream text-[17px] italic">
                   {video.title}
