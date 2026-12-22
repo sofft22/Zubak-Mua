@@ -40,6 +40,24 @@ const GALLERY_IMAGES = [
     subtitle: "Luxury Artistry",
     fit: "object-cover object-[center_20%]",
   },
+  {
+    src: "/gallery-4.jpg",
+    title: "Bridal Radiance",
+    subtitle: "Wedding Day Glam",
+    fit: "object-cover object-[center_20%]",
+  },
+  {
+    src: "/gallery-5.jpg",
+    title: "Luminous Glow",
+    subtitle: "Soft Glam",
+    fit: "object-cover object-[center_25%]",
+  },
+  {
+    src: "/gallery-6.jpg",
+    title: "Golden Hour",
+    subtitle: "Editorial Finish",
+    fit: "object-cover object-[center_20%]",
+  },
 ];
 
 export function Gallery() {
@@ -204,6 +222,57 @@ export function Gallery() {
             </div>
           </button>
 
+          {/* ROW 5: 2 SIDE BY SIDE */}
+          <div className="grid grid-cols-2 gap-2 md:gap-2.5">
+            {[6, 7].map((idx) => (
+              <button
+                type="button"
+                key={idx}
+                onClick={() => { setActiveIndex(idx); setZoom(1); }}
+                className="relative w-full h-[240px] sm:h-[340px] md:h-[420px] overflow-hidden rounded-lg bg-maple-900 group cursor-zoom-in text-left"
+              >
+                <Image
+                  src={GALLERY_IMAGES[idx].src}
+                  alt={GALLERY_IMAGES[idx].title}
+                  fill
+                  unoptimized
+                  className={`${GALLERY_IMAGES[idx].fit} transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.05]`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-maple-900/80 via-maple-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:flex flex-col justify-end p-5">
+                  <span className="font-brand text-[8px] uppercase tracking-[0.22em] text-khaki-500 mb-0.5">
+                    {GALLERY_IMAGES[idx].subtitle}
+                  </span>
+                  <span className="font-serif text-cream text-[20px] italic leading-tight">
+                    {GALLERY_IMAGES[idx].title}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* ROW 6: BIG FULL WIDTH */}
+          <button
+            type="button"
+            onClick={() => { setActiveIndex(8); setZoom(1); }}
+            className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-lg bg-maple-900 group cursor-zoom-in text-left"
+          >
+            <Image
+              src={GALLERY_IMAGES[8].src}
+              alt={GALLERY_IMAGES[8].title}
+              fill
+              unoptimized
+              className={`${GALLERY_IMAGES[8].fit} transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.04]`}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-maple-900/80 via-maple-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:flex flex-col justify-end p-6">
+              <span className="font-brand text-[8px] uppercase tracking-[0.22em] text-khaki-500 mb-1">
+                {GALLERY_IMAGES[8].subtitle}
+              </span>
+              <span className="font-serif text-cream text-[24px] italic leading-tight">
+                {GALLERY_IMAGES[8].title}
+              </span>
+            </div>
+          </button>
+
         </div>
       </div>
 
@@ -213,7 +282,7 @@ export function Gallery() {
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
           onClick={closeLightbox}
         >
-          {/* TOP BAR: COUNTER + CONTROLS */}
+          {/* TOP BAR */}
           <div
             className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between"
             onClick={(e) => e.stopPropagation()}
@@ -250,7 +319,7 @@ export function Gallery() {
             </div>
           </div>
 
-          {/* PREV ARROW */}
+          {/* PREV */}
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); prevImage(); }}
@@ -260,7 +329,7 @@ export function Gallery() {
             ←
           </button>
 
-          {/* IMAGE WRAPPER — CLICK TO TOGGLE ZOOM */}
+          {/* IMAGE */}
           <div
             className="relative max-w-[90vw] max-h-[82vh] w-full h-full flex items-center justify-center overflow-hidden"
             onClick={(e) => e.stopPropagation()}
@@ -278,7 +347,7 @@ export function Gallery() {
             </div>
           </div>
 
-          {/* NEXT ARROW */}
+          {/* NEXT */}
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); nextImage(); }}
@@ -288,7 +357,7 @@ export function Gallery() {
             →
           </button>
 
-          {/* BOTTOM CAPTION */}
+          {/* CAPTION */}
           <div
             className="absolute bottom-5 left-0 right-0 text-center px-6 pointer-events-none"
             onClick={(e) => e.stopPropagation()}
