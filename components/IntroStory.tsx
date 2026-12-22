@@ -10,7 +10,7 @@ export function IntroStory() {
 
         {/* LARGE CIRCULAR VIDEO MEDALLION */}
         <div className="flex justify-center mb-12 md:mb-16">
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[380px] md:h-[380px] lg:w-[460px] lg:h-[460px] rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_24px_70px_rgba(58,34,20,0.22)]">
+          <div className="relative w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px] lg:w-[540px] lg:h-[540px] rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_24px_70px_rgba(58,34,20,0.22)]">
             <video
               src="/about-video.MP4"
               autoPlay
