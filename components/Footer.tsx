@@ -44,32 +44,32 @@ export function Footer() {
 
   return (
     <>
-      <footer className="w-full bg-maple-900 pt-16 pb-10 px-6 md:pt-20 md:px-12 text-cream">
+      <footer className="w-full bg-maple-900 pt-16 md:pt-20 pb-10 px-6 md:px-12 text-cream">
         <div className="mx-auto max-w-6xl">
 
-          {/* CENTERED BRAND ON TOP */}
-          <div className="flex flex-col items-center text-center pb-12 border-b border-khaki-500/20">
-            <Link href="/" className="flex items-baseline mb-2">
-              <span
-                className="text-[28px] md:text-[34px] uppercase leading-none tracking-[0.18em] text-cream"
-                style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
+          {/* TOP ROW: 5 columns on desktop — centered brand on top for mobile only */}
+          <div className="flex flex-col md:grid md:grid-cols-5 gap-y-10 md:gap-y-12 md:gap-x-8 pb-12 md:pb-16 border-b border-khaki-500/20">
+
+            {/* Column 1: Brand — centered on mobile, left-anchored on desktop */}
+            <div className="col-span-2 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
+              <Link href="/" className="flex items-baseline mb-1 md:mb-2">
+                <span
+                  className="text-[26px] md:text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
+                  style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
+                >
+                  Zabak Mua
+                </span>
+              </Link>
+              <p
+                className="text-[10px] uppercase tracking-[0.18em] md:tracking-[0.15em] mt-1 text-khaki-500"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                Zabak Mua
-              </span>
-            </Link>
-            <p
-              className="text-[10px] md:text-[11px] uppercase tracking-[0.28em] text-khaki-500"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Luxury Makeup Artistry
-            </p>
-          </div>
+                Luxury Makeup Artistry
+              </p>
+            </div>
 
-          {/* 4 LINK COLUMNS BELOW */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8 py-12 border-b border-khaki-500/20">
-
-            {/* Column 1: Services */}
-            <div className="flex flex-col gap-3">
+            {/* Column 2: Services */}
+            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -88,8 +88,8 @@ export function Footer() {
               ))}
             </div>
 
-            {/* Column 2: Explore */}
-            <div className="flex flex-col gap-3">
+            {/* Column 3: Explore */}
+            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -108,8 +108,8 @@ export function Footer() {
               ))}
             </div>
 
-            {/* Column 3: Policies */}
-            <div className="flex flex-col gap-3">
+            {/* Column 4: Policies */}
+            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -119,22 +119,22 @@ export function Footer() {
 
               <button
                 onClick={() => openLegal("policies")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Terms & Conditions
               </button>
               <button
                 onClick={() => openLegal("privacy")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Privacy Policy
               </button>
             </div>
 
-            {/* Column 4: Socials */}
-            <div className="flex flex-col gap-3">
+            {/* Column 5: Socials */}
+            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
