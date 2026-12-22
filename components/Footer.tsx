@@ -47,10 +47,10 @@ export function Footer() {
       <footer className="w-full bg-maple-900 pt-16 md:pt-20 pb-10 px-6 md:px-12 text-cream">
         <div className="mx-auto max-w-6xl">
 
-          {/* TOP ROW: 5 columns on desktop — centered brand on top for mobile only */}
-          <div className="flex flex-col md:grid md:grid-cols-5 gap-y-10 md:gap-y-12 md:gap-x-8 pb-12 md:pb-16 border-b border-khaki-500/20">
+          {/* TOP ROW: Brand centered on mobile, 5 columns on desktop — NO divider under brand */}
+          <div className="flex flex-col md:grid md:grid-cols-5 gap-y-10 md:gap-y-12 md:gap-x-8 pb-10 md:pb-16">
 
-            {/* Column 1: Brand — centered on mobile, left-anchored on desktop */}
+            {/* Column 1: Brand */}
             <div className="col-span-2 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
               <Link href="/" className="flex items-baseline mb-1 md:mb-2">
                 <span
@@ -175,8 +175,8 @@ export function Footer() {
 
           </div>
 
-          {/* BOTTOM BAR */}
-          <div className="flex flex-col items-center justify-between pt-8 gap-3 md:flex-row">
+          {/* DIVIDER ONLY ABOVE THE BOTTOM COPYRIGHT BAR */}
+          <div className="border-t border-khaki-500/20 pt-6 flex flex-col items-center justify-between gap-3 md:flex-row">
             <p
               className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] text-center md:text-left text-khaki-500/70"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
