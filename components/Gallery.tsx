@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 
+// 6 UNIQUE IMAGES — 3 heroes + 3 new gallery uploads (no repeats)
 const GALLERY_IMAGES = [
   {
     src: "/hero-1.jpg",
@@ -21,23 +22,24 @@ const GALLERY_IMAGES = [
     subtitle: "Photoshoot Ready",
     fit: "object-cover object-[center_20%]",
   },
+  // --- 3 NEW UPLOADS BELOW ---
   {
-    src: "/hero-2.jpg",
+    src: "/gallery-1.jpg",
     title: "Bridal Finish",
     subtitle: "Long-Lasting",
-    fit: "object-cover object-[center_30%]",
+    fit: "object-cover object-[center_25%]",
   },
   {
-    src: "/hero-3.jpg",
+    src: "/gallery-2.jpg",
     title: "Timeless Look",
     subtitle: "Editorial Glam",
-    fit: "object-cover object-[center_30%]",
+    fit: "object-cover object-[center_25%]",
   },
   {
-    src: "/hero-1.jpg",
+    src: "/gallery-3.jpg",
     title: "Perfected Skin",
     subtitle: "Luxury Artistry",
-    fit: "object-cover object-[center_15%]",
+    fit: "object-cover object-[center_20%]",
   },
 ];
 
@@ -59,10 +61,9 @@ export function Gallery() {
           </h2>
         </div>
 
-        {/* EDITORIAL GRID: BIG FULL → 2 SIDE BY SIDE → 2 SIDE BY SIDE → BIG FULL */}
         <div className="flex flex-col gap-2 md:gap-2.5">
 
-          {/* ROW 1: BIG FULL WIDTH & TALL */}
+          {/* ROW 1: BIG FULL WIDTH */}
           <div className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-lg bg-maple-900 group">
             <Image
               src={GALLERY_IMAGES[0].src}
@@ -133,7 +134,7 @@ export function Gallery() {
             ))}
           </div>
 
-          {/* ROW 4: BIG FULL WIDTH & TALL */}
+          {/* ROW 4: BIG FULL WIDTH */}
           <div className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-lg bg-maple-900 group">
             <Image
               src={GALLERY_IMAGES[5].src}
