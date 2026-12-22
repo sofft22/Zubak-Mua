@@ -47,29 +47,29 @@ export function Footer() {
       <footer className="w-full bg-maple-900 pt-16 md:pt-20 pb-10 px-6 md:px-12 text-cream">
         <div className="mx-auto max-w-6xl">
 
-          {/* TOP ROW: Brand centered on mobile, 5 columns on desktop — NO divider under brand */}
-          <div className="flex flex-col md:grid md:grid-cols-5 gap-y-10 md:gap-y-12 md:gap-x-8 pb-10 md:pb-16">
-
-            {/* Column 1: Brand */}
-            <div className="col-span-2 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
-              <Link href="/" className="flex items-baseline mb-1 md:mb-2">
-                <span
-                  className="text-[26px] md:text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
-                  style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
-                >
-                  Zabak Mua
-                </span>
-              </Link>
-              <p
-                className="text-[10px] uppercase tracking-[0.18em] md:tracking-[0.15em] mt-1 text-khaki-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          {/* CENTERED BRAND ON MOBILE, LEFT-ANCHORED ON DESKTOP */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left mb-10 md:mb-12">
+            <Link href="/" className="flex items-baseline mb-1 md:mb-2">
+              <span
+                className="text-[26px] md:text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
+                style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
               >
-                Luxury Makeup Artistry
-              </p>
-            </div>
+                Zabak Mua
+              </span>
+            </Link>
+            <p
+              className="text-[10px] uppercase tracking-[0.18em] md:tracking-[0.15em] mt-1 text-khaki-500"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Luxury Makeup Artistry
+            </p>
+          </div>
 
-            {/* Column 2: Services */}
-            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
+          {/* SECTIONS: 2-COL SIDE-BY-SIDE ON MOBILE, 4-COL ON DESKTOP */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 md:gap-x-8 pb-10 md:pb-16">
+
+            {/* Services */}
+            <div className="flex flex-col gap-3 items-start text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -88,8 +88,8 @@ export function Footer() {
               ))}
             </div>
 
-            {/* Column 3: Explore */}
-            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
+            {/* Explore */}
+            <div className="flex flex-col gap-3 items-start text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -108,8 +108,8 @@ export function Footer() {
               ))}
             </div>
 
-            {/* Column 4: Policies */}
-            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
+            {/* Policies */}
+            <div className="flex flex-col gap-3 items-start text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -119,22 +119,22 @@ export function Footer() {
 
               <button
                 onClick={() => openLegal("policies")}
-                className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Terms & Conditions
               </button>
               <button
                 onClick={() => openLegal("privacy")}
-                className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Privacy Policy
               </button>
             </div>
 
-            {/* Column 5: Socials */}
-            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left">
+            {/* Socials */}
+            <div className="flex flex-col gap-3 items-start text-left">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -175,7 +175,7 @@ export function Footer() {
 
           </div>
 
-          {/* DIVIDER ONLY ABOVE THE BOTTOM COPYRIGHT BAR */}
+          {/* BOTTOM BAR — WITH DIVIDER ABOVE */}
           <div className="border-t border-khaki-500/20 pt-6 flex flex-col items-center justify-between gap-3 md:flex-row">
             <p
               className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] text-center md:text-left text-khaki-500/70"
