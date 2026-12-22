@@ -10,7 +10,7 @@ export function VideoStrip() {
   return (
     <section
       id="videos"
-      className="w-full bg-background py-12 md:py-16 px-5 md:px-8 border-t border-maple-900/10"
+      className="w-full bg-background py-12 md:py-16 px-5 md:px-8 border-t border-maple-900/10 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl">
 
@@ -29,12 +29,12 @@ export function VideoStrip() {
           </p>
         </div>
 
-        {/* 3-VIDEO GRID — 1 col mobile, 3 col desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+        {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 3-COL GRID */}
+        <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar">
           {VIDEOS.map((video, idx) => (
             <div
               key={idx}
-              className="relative w-full aspect-[4/5] md:aspect-[9/14] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
+              className="relative min-w-[78vw] sm:min-w-[320px] md:min-w-0 snap-center w-full aspect-[4/5] md:aspect-[9/14] overflow-hidden rounded-lg border border-maple-900/10 bg-maple-900"
             >
               <video
                 src={video.src}
@@ -53,6 +53,14 @@ export function VideoStrip() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* MOBILE SWIPE HINT */}
+        <div className="mt-1 flex justify-center items-center gap-2 md:hidden">
+          <span className="font-brand text-[9px] font-bold uppercase tracking-[0.2em] text-muted">
+            Swipe to watch more
+          </span>
+          <span className="text-muted">→</span>
         </div>
 
       </div>
