@@ -1,8 +1,8 @@
 "use client";
 
 const VIDEOS = [
-  { src: "/video-1.mp4", title: "Bridal Glow" },
-  { src: "/video-2.mp4", title: "Soft Glam" },
+  { src: "/video-1.MP4", title: "Bridal Glow" },
+  { src: "/video-2.MP4", title: "Soft Glam" },
 ];
 
 export function VideoStrip() {
