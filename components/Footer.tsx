@@ -32,8 +32,8 @@ export function Footer() {
   const INFO_LINKS = [
     { label: "Book Your Experience", href: "/book" },
     { label: "Gallery", href: "/#gallery" },
-    { label: "Reviews", href: "/#reviews" },
     { label: "About", href: "/#about" },
+    { label: "Reviews", href: "/#reviews" },
     { label: "FAQs", href: "/#faq" },
   ];
 
@@ -45,7 +45,7 @@ export function Footer() {
           {/* TOP ROW: 4 columns */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 pb-16 border-b border-khaki-500/20">
 
-            {/* Column 1: Brand only */}
+            {/* Column 1: Brand */}
             <div className="col-span-2 md:col-span-1 flex flex-col items-start">
               <Link href="/" className="flex items-baseline mb-2">
                 <span
@@ -124,7 +124,7 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Column 4: Policies */}
+            {/* Column 4: Policies (ALL clickable, opening LegalModal) */}
             <div className="flex flex-col gap-3">
               <h4
                 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
@@ -138,14 +138,21 @@ export function Footer() {
                 className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
-                50% Deposit Required
+                50% Deposit Policy
               </button>
               <button
                 onClick={() => openLegal("policies")}
                 className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
-                No Cancellations / Non-Refundable
+                Cancellation & Rescheduling
+              </button>
+              <button
+                onClick={() => openLegal("policies")}
+                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Lateness & No-Show
               </button>
               <button
                 onClick={() => openLegal("policies")}
@@ -165,7 +172,7 @@ export function Footer() {
 
           </div>
 
-          {/* DM PROMPT & LEGAL */}
+          {/* DM PROMPT */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 py-8 border-b border-khaki-500/20">
             <a
               href={whatsappLink}
