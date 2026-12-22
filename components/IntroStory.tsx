@@ -8,9 +8,9 @@ export function IntroStory() {
     >
       <div className="mx-auto max-w-6xl">
 
-        {/* CIRCULAR VIDEO FRAME */}
-        <div className="flex justify-center mb-8 md:mb-10">
-          <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-2 border-rust-500/40 shadow-[0_8px_32px_rgba(58,34,20,0.12)]">
+        {/* LARGE CIRCULAR VIDEO MEDALLION */}
+        <div className="flex justify-center mb-10 md:mb-14">
+          <div className="relative w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-rust-500/50 shadow-[0_16px_50px_rgba(58,34,20,0.18)]">
             <video
               src="/about-video.mp4"
               autoPlay
@@ -19,7 +19,8 @@ export function IntroStory() {
               playsInline
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-cream/30 pointer-events-none" />
+            {/* Inner luxury ring */}
+            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-cream/40 pointer-events-none" />
           </div>
         </div>
 
@@ -53,7 +54,10 @@ export function IntroStory() {
             <p>
               That is why we approach every appointment with care, professionalism and an eye for detail.
             </p>
-            <p className="sm:col-span-2 text-maple-900 font-medium italic" style={{ fontFamily: "var(--font-cormorant), serif" }}>
+            <p
+              className="sm:col-span-2 text-maple-900 font-medium italic"
+              style={{ fontFamily: "var(--font-cormorant), serif" }}
+            >
               From intimate celebrations to grand wedding occasions, we are dedicated to making your beauty experience one worth remembering.
             </p>
           </div>
