@@ -175,10 +175,10 @@ export function Footer() {
 
           </div>
 
-                             {/* BOTTOM BAR — SIDE BY SIDE ON MOBILE TOO */}
-          <div className="border-t border-khaki-500/30 pt-6 flex flex-row items-center justify-between gap-2">
+                                      {/* BOTTOM BAR — SIDE BY SIDE ON MOBILE, EDITORIAL HIERARCHY */}
+          <div className="border-t border-khaki-500/30 pt-6 flex flex-row items-center justify-between gap-3">
             <p
-              className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.12em] text-khaki-100/75 text-left whitespace-nowrap"
+              className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-khaki-100/65 text-left whitespace-nowrap"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               © {new Date().getFullYear()} Zabak Mua. All rights reserved.
@@ -188,8 +188,8 @@ export function Footer() {
               href={devWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.16em] text-khaki-100 hover:text-rust-500 transition-colors font-semibold whitespace-nowrap"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-[11px] sm:text-[13px] md:text-[15px] italic text-cream/85 hover:text-rust-500 transition-colors whitespace-nowrap leading-none"
+              style={{ fontFamily: "var(--font-cormorant), serif" }}
             >
               Built by Soft Dev
             </a>
