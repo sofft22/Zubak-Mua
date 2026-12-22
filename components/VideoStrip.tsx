@@ -23,12 +23,12 @@ export function VideoStrip() {
           </h2>
         </div>
 
-        {/* MOBILE: HORIZONTAL SWIPE | DESKTOP: 2-COL */}
-        <div className="flex md:grid md:grid-cols-2 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar">
+        {/* MOBILE: 1 FULL VIDEO PER VIEW (NO PEEK) | DESKTOP: 2-COL */}
+        <div className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 no-scrollbar">
           {VIDEOS.map((video, idx) => (
             <div
               key={idx}
-              className="relative min-w-[86vw] sm:min-w-[360px] md:min-w-0 w-full h-[420px] md:h-[520px] snap-center overflow-hidden rounded-lg bg-maple-900"
+              className="relative min-w-full md:min-w-0 w-full h-[420px] md:h-[520px] snap-center snap-always overflow-hidden rounded-lg bg-maple-900"
             >
               <video
                 src={video.src}
@@ -43,7 +43,7 @@ export function VideoStrip() {
         </div>
 
         {/* MOBILE SWIPE HINT */}
-        <div className="mt-1 flex justify-center items-center gap-2 md:hidden">
+        <div className="mt-3 flex justify-center items-center gap-2 md:hidden">
           <span className="font-brand text-[9px] font-bold uppercase tracking-[0.2em] text-muted">
             Swipe to watch more
           </span>
