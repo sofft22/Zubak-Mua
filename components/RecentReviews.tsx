@@ -61,63 +61,54 @@ const REVIEWS = [
 
 export function RecentReviews() {
   return (
-    <section className="w-full bg-cream py-16 md:py-20 px-5 md:px-8 border-t border-maple-900/10 overflow-hidden">
-      <div className="mx-auto max-w-7xl">
+    <section
+      id="reviews"
+      className="w-full bg-cream py-12 md:py-14 px-5 md:px-8 border-t border-maple-900/10 overflow-hidden"
+    >
+      <div className="mx-auto max-w-5xl">
 
         {/* HEADER */}
-        <div className="mb-10 text-center flex flex-col items-center">
-          <p
-            className="text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-3 font-semibold"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
+        <div className="mb-6 md:mb-8 text-center flex flex-col items-center">
+          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-2 font-semibold">
             Testimonials
           </p>
-
-          <h2
-            className="text-[32px] sm:text-[42px] md:text-[50px] text-maple-900 leading-tight"
-            style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
-          >
+          <h2 className="font-serif text-[30px] sm:text-[38px] md:text-[44px] text-maple-900 leading-tight font-medium">
             Client <span className="italic text-rust-500">Love</span>
           </h2>
         </div>
 
-        {/* HORIZONTAL SWIPE / SNAP ON ALL SCREENS */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-6 no-scrollbar">
+        {/* HORIZONTAL SWIPE / SNAP — SHORT, UNIFORM CARDS */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar">
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="min-w-[84vw] sm:min-w-[340px] md:min-w-[360px] snap-center flex flex-col justify-between bg-white rounded-none border border-maple-900/10 p-6 md:p-7 shadow-[0_4px_24px_rgba(58,34,20,0.04)] transition-all duration-300 hover:shadow-[0_8px_32px_rgba(58,34,20,0.08)] hover:-translate-y-0.5"
+              className="min-w-[84vw] sm:min-w-[360px] md:min-w-[380px] md:max-w-[380px] h-[230px] snap-center flex flex-col justify-between bg-white rounded-none border border-maple-900/10 p-5 md:p-6 shadow-[0_4px_20px_rgba(58,34,20,0.04)] transition-all duration-300 hover:shadow-[0_8px_28px_rgba(58,34,20,0.08)] hover:-translate-y-0.5"
             >
               <div>
-                <div className="mb-4">
+                <div className="mb-2">
                   <span
-                    className="text-[40px] leading-none text-rust-500/30"
+                    className="text-[32px] leading-none text-rust-500/30"
                     style={{ fontFamily: "var(--font-cormorant), serif" }}
                   >
                     “
                   </span>
                 </div>
 
+                {/* LINE CLAMPED TO 4 LINES SO LONG ESSAYS DON'T SAG THE ROW */}
                 <p
-                  className="text-[15px] md:text-[16px] leading-relaxed text-maple-900/90 italic"
+                  className="text-[14px] md:text-[15px] leading-relaxed text-maple-900/90 italic line-clamp-4"
                   style={{ fontFamily: "var(--font-cormorant), serif" }}
                 >
                   {review.quote}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-maple-900/10 flex items-center justify-between gap-3">
-                <span
-                  className="text-[10px] font-bold uppercase tracking-[0.2em] text-maple-900"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                >
+              <div className="pt-3 border-t border-maple-900/10 flex items-center justify-between gap-3">
+                <span className="font-brand text-[9.5px] font-bold uppercase tracking-[0.2em] text-maple-900">
                   — {review.author}
                 </span>
 
-                <span
-                  className="text-[9px] uppercase tracking-[0.18em] px-2.5 py-1 bg-khaki-100 text-maple-900/70 font-semibold"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                >
+                <span className="font-brand text-[8.5px] uppercase tracking-[0.18em] px-2 py-1 bg-khaki-100 text-maple-900/70 font-semibold">
                   {review.tag}
                 </span>
               </div>
@@ -126,11 +117,8 @@ export function RecentReviews() {
         </div>
 
         {/* SWIPE HINT */}
-        <div className="mt-2 flex justify-center items-center gap-2">
-          <span
-            className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
+        <div className="mt-1 flex justify-center items-center gap-2">
+          <span className="font-brand text-[9px] font-bold uppercase tracking-[0.2em] text-muted">
             Swipe to read more
           </span>
           <span className="text-muted">→</span>
