@@ -1,11 +1,34 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 const VIDEOS = [
   { src: "/video-1.MP4" },
   { src: "/video-2.MP4" },
 ];
 
 export function VideoStrip() {
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  useEffect(() => {
+    videoRefs.current.forEach((video) => {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.play().catch(() => {
+        // If browser still blocks, try playing on first user interaction
+        const playOnInteract = () => {
+          video.play().catch(() => {});
+          window.removeEventListener("click", playOnInteract);
+          window.removeEventListener("touchstart", playOnInteract);
+        };
+        window.addEventListener("click", playOnInteract);
+        window.addEventListener("touchstart", playOnInteract);
+      });
+    });
+  }, []);
+
   return (
     <section
       id="videos"
@@ -23,7 +46,7 @@ export function VideoStrip() {
           </h2>
         </div>
 
-        {/* MOBILE: 1 FULL VIDEO PER VIEW (NO PEEK) | DESKTOP: 2-COL */}
+        {/* MOBILE: 1 FULL VIDEO PER VIEW | DESKTOP: 2-COL */}
         <div className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 no-scrollbar">
           {VIDEOS.map((video, idx) => (
             <div
@@ -31,12 +54,17 @@ export function VideoStrip() {
               className="relative min-w-full md:min-w-0 w-full h-[420px] md:h-[520px] snap-center snap-always overflow-hidden rounded-lg bg-maple-900"
             >
               <video
+                ref={(el) => {
+                  videoRefs.current[idx] = el;
+                }}
                 src={video.src}
                 autoPlay
                 muted
                 loop
                 playsInline
-                className="w-full h-full object-cover"
+                preload="auto"
+                controls={false}
+                className="w-full h-full object-cover pointer-events-none"
               />
             </div>
           ))}
