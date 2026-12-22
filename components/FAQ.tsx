@@ -46,101 +46,118 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      className="w-full bg-background py-20 px-5 md:py-28 md:px-8 border-t border-maple-900/10"
+      className="w-full bg-cream py-16 md:py-24 px-5 md:px-8 border-t border-maple-900/10"
     >
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-5xl">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-start">
 
-        {/* HEADER */}
-        <div className="mb-14 flex flex-col items-center text-center">
-          <p className="font-brand text-rust-500 text-[10px] font-bold uppercase tracking-[0.35em] mb-3">
-            ✦ Support
-          </p>
-          <h2 className="font-serif text-[32px] sm:text-[44px] text-maple-900 leading-tight font-medium">
-            Frequently Asked <span className="italic text-rust-500">Questions</span>
-          </h2>
-        </div>
+          {/* LEFT: STICKY EDITORIAL TITLE */}
+          <div className="md:col-span-4 md:sticky md:top-28">
+            <p className="font-brand text-[10px] uppercase tracking-[0.35em] text-rust-500 mb-3 font-semibold">
+              ✦ Support
+            </p>
+            <h2 className="font-serif text-[34px] sm:text-[42px] md:text-[46px] text-maple-900 leading-[1.06] font-medium">
+              Everything
+              <br />
+              You Need
+              <br />
+              <span className="italic text-rust-500">To Know</span>
+            </h2>
+            <div className="mt-5 w-12 h-[1px] bg-khaki-500/60" />
+            <p className="font-sans mt-5 text-[13px] text-maple-900/65 leading-relaxed max-w-xs">
+              Deposits, lateness, rescheduling, and preparation — all clearly laid out so your appointment runs smoothly.
+            </p>
 
-        {/* ACCORDION LIST */}
-        <div className="flex flex-col border-t border-maple-900/10">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openIndex === idx;
+            <Link
+              href="https://wa.me/2349094471401"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-7 inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 transition-colors hover:text-maple-900"
+            >
+              Still have questions? Message us
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
 
-            return (
-              <div key={idx} className="border-b border-maple-900/10 group">
-                <button
-                  onClick={() => toggleFAQ(idx)}
-                  className="w-full flex items-start justify-between py-6 text-left transition-colors"
-                >
-                  <h3
-                    className={`font-serif text-[18px] md:text-[22px] pr-8 transition-colors ${
-                      isOpen
-                        ? "text-rust-500 font-medium"
-                        : "text-maple-900 group-hover:text-rust-500"
-                    }`}
+          {/* RIGHT: NUMBERED EDITORIAL ACCORDION */}
+          <div className="md:col-span-8 flex flex-col border-t border-maple-900/15">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+
+              return (
+                <div key={idx} className="border-b border-maple-900/15 group">
+                  <button
+                    onClick={() => toggleFAQ(idx)}
+                    className="w-full flex items-start justify-between gap-6 py-6 text-left transition-colors"
                   >
-                    {faq.question}
-                  </h3>
+                    <div className="flex items-start gap-4 md:gap-5">
+                      <span
+                        className={`font-brand text-[10px] tracking-[0.2em] pt-1.5 shrink-0 transition-colors ${
+                          isOpen ? "text-rust-500" : "text-maple-900/35 group-hover:text-rust-500"
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
 
-                  {/* MINIMALIST + / - ICON */}
+                      <h3
+                        className={`font-serif text-[20px] md:text-[24px] leading-snug transition-colors ${
+                          isOpen
+                            ? "text-rust-500 font-medium"
+                            : "text-maple-900 group-hover:text-rust-500"
+                        }`}
+                      >
+                        {faq.question}
+                      </h3>
+                    </div>
+
+                    {/* MINIMALIST + / - ICON */}
+                    <div
+                      className={`mt-1.5 flex shrink-0 items-center justify-center transition-all duration-300 ${
+                        isOpen
+                          ? "text-rust-500 rotate-180"
+                          : "text-maple-900/30 group-hover:text-rust-500"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          className="h-5 w-5"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" />
+                        </svg>
+                      ) : (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          className="h-5 w-5"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                      )}
+                    </div>
+                  </button>
+
+                  {/* ANSWER DROPDOWN */}
                   <div
-                    className={`mt-0.5 flex shrink-0 items-center justify-center transition-all duration-300 ${
-                      isOpen
-                        ? "text-rust-500 rotate-180"
-                        : "text-maple-900/30 group-hover:text-rust-500"
+                    className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                      isOpen ? "max-h-[350px] opacity-100 pb-6" : "max-h-0 opacity-0"
                     }`}
                   >
-                    {isOpen ? (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className="h-5 w-5"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" />
-                      </svg>
-                    ) : (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className="h-5 w-5"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                      </svg>
-                    )}
+                    <p className="font-sans text-[13.5px] md:text-[14px] text-maple-900/75 leading-relaxed pl-9 md:pl-10 pr-8">
+                      {faq.answer}
+                    </p>
                   </div>
-                </button>
-
-                {/* ANSWER DROPDOWN */}
-                <div
-                  className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                    isOpen ? "max-h-[350px] opacity-100 mb-6" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <p className="font-sans text-[13px] md:text-[14px] text-muted leading-relaxed pr-12">
-                    {faq.answer}
-                  </p>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
 
-        {/* BOTTOM WHATSAPP LINK */}
-        <div className="mt-12 flex justify-center">
-          <Link
-            href="https://wa.me/447393157901"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group font-brand flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 transition-colors hover:text-maple-900"
-          >
-            Still have questions? Message us
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </Link>
         </div>
-
       </div>
     </section>
   );
