@@ -51,22 +51,16 @@ export function FAQ() {
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-start">
 
-          {/* LEFT: STICKY EDITORIAL TITLE */}
+          {/* LEFT: CLEAN MINIMAL TITLE */}
           <div className="md:col-span-4 md:sticky md:top-28">
             <p className="font-brand text-[10px] uppercase tracking-[0.35em] text-rust-500 mb-3 font-semibold">
-              ✦ Support
+              FAQs
             </p>
             <h2 className="font-serif text-[34px] sm:text-[42px] md:text-[46px] text-maple-900 leading-[1.06] font-medium">
-              Everything
+              Common
               <br />
-              You Need
-              <br />
-              <span className="italic text-rust-500">To Know</span>
+              <span className="italic text-rust-500">Questions</span>
             </h2>
-            <div className="mt-5 w-12 h-[1px] bg-khaki-500/60" />
-            <p className="font-sans mt-5 text-[13px] text-maple-900/65 leading-relaxed max-w-xs">
-              Deposits, lateness, rescheduling, and preparation — all clearly laid out so your appointment runs smoothly.
-            </p>
 
             <Link
               href="https://wa.me/2349094471401"
@@ -74,7 +68,7 @@ export function FAQ() {
               rel="noopener noreferrer"
               className="group mt-7 inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 transition-colors hover:text-maple-900"
             >
-              Still have questions? Message us
+              Ask on WhatsApp
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
@@ -110,7 +104,6 @@ export function FAQ() {
                       </h3>
                     </div>
 
-                    {/* MINIMALIST + / - ICON */}
                     <div
                       className={`mt-1.5 flex shrink-0 items-center justify-center transition-all duration-300 ${
                         isOpen
@@ -142,7 +135,6 @@ export function FAQ() {
                     </div>
                   </button>
 
-                  {/* ANSWER DROPDOWN */}
                   <div
                     className={`overflow-hidden transition-all duration-500 ease-in-out ${
                       isOpen ? "max-h-[350px] opacity-100 pb-6" : "max-h-0 opacity-0"
