@@ -2,50 +2,62 @@
 
 export function IntroStory() {
   return (
-    <section id="about" className="w-full bg-background py-20 md:py-28 px-6">
-      <div className="mx-auto max-w-4xl text-center">
-        
-        {/* EYEBROW */}
-        <p
-          className="text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold"
-          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-        >
-          About
-        </p>
+    <section
+      id="about"
+      className="w-full bg-cream py-14 md:py-20 px-5 md:px-8 border-t border-maple-900/10"
+    >
+      <div className="mx-auto max-w-6xl">
 
-        {/* HEADLINE */}
-        <h2
-          className="text-maple-900 leading-[1.1] text-[32px] sm:text-[42px] md:text-[52px] mb-8"
-          style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500 }}
-        >
-          The Artistry Behind
-          <br />
-          <span className="italic text-rust-500">The Beauty</span>
-        </h2>
+        {/* CIRCULAR VIDEO FRAME */}
+        <div className="flex justify-center mb-8 md:mb-10">
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-2 border-rust-500/40 shadow-[0_8px_32px_rgba(58,34,20,0.12)]">
+            <video
+              src="/about-video.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-cream/30 pointer-events-none" />
+          </div>
+        </div>
 
-        {/* DIVIDER */}
-        <div className="mx-auto w-16 h-[1px] bg-khaki-500/60 mb-10" />
+        {/* COMPACT EDITORIAL GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
 
-        {/* COPY */}
-        <div
-          className="mx-auto max-w-2xl flex flex-col gap-5 text-[15px] md:text-[16px] leading-relaxed text-maple-900/80"
-          style={{ fontFamily: "var(--font-inter), sans-serif" }}
-        >
-          <p>
-            At Zabak MUA, makeup is more than a service; it is an expression of artistry, confidence and individuality.
-          </p>
-          <p>
-            Our passion lies in creating beautifully balanced looks that complement your features, reflect your personality and suit the occasion.
-          </p>
-          <p>
-            We understand that looking beautiful is important, but feeling comfortable, confident and well taken care of is equally essential.
-          </p>
-          <p>
-            That is why we approach every appointment with care, professionalism and an eye for detail.
-          </p>
-          <p>
-            From intimate celebrations to grand wedding occasions, we are dedicated to making your beauty experience one worth remembering.
-          </p>
+          {/* LEFT: Title block */}
+          <div className="md:col-span-4 text-center md:text-left">
+            <p className="font-brand text-[10px] uppercase tracking-[0.35em] text-rust-500 mb-2.5 font-semibold">
+              About Zabak Mua
+            </p>
+            <h2 className="font-serif text-[28px] sm:text-[36px] md:text-[42px] text-maple-900 leading-[1.08] font-medium">
+              The Artistry Behind
+              <br />
+              <span className="italic text-rust-500">The Beauty</span>
+            </h2>
+            <div className="mt-4 w-12 h-[1px] bg-khaki-500/60 mx-auto md:mx-0" />
+          </div>
+
+          {/* RIGHT: Dense 2-col body copy */}
+          <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 font-sans text-[13px] md:text-[14px] leading-relaxed text-maple-900/80">
+            <p>
+              At Zabak MUA, makeup is more than a service; it is an expression of artistry, confidence and individuality.
+            </p>
+            <p>
+              Our passion lies in creating beautifully balanced looks that complement your features, reflect your personality and suit the occasion.
+            </p>
+            <p>
+              We understand that looking beautiful is important, but feeling comfortable, confident and well taken care of is equally essential.
+            </p>
+            <p>
+              That is why we approach every appointment with care, professionalism and an eye for detail.
+            </p>
+            <p className="sm:col-span-2 text-maple-900 font-medium italic" style={{ fontFamily: "var(--font-cormorant), serif" }}>
+              From intimate celebrations to grand wedding occasions, we are dedicated to making your beauty experience one worth remembering.
+            </p>
+          </div>
+
         </div>
 
       </div>
