@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { LegalModal } from "./LegalModal";
 
-const WHATSAPP_NUMBER = "447393157901";
+const WHATSAPP_NUMBER = "2349094471401"; // Zabak Mua WhatsApp
+const DEV_WHATSAPP = "2347072789513"; // Soft Dev WhatsApp
 const INSTAGRAM_HANDLE = "zabak.mua";
 const TIKTOK_HANDLE = "zabak.mua";
 
@@ -19,6 +20,10 @@ export function Footer() {
 
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     "Hi Zabak Mua! I have a question about booking a glam session."
+  )}`;
+
+  const devWhatsappLink = `https://wa.me/${DEV_WHATSAPP}?text=${encodeURIComponent(
+    "Hi Soft Dev! I'm messaging you from the Zabak Mua website."
   )}`;
 
   const SERVICE_LINKS = [
@@ -40,170 +45,187 @@ export function Footer() {
   return (
     <>
       <footer className="w-full bg-maple-900 pt-20 pb-10 px-6 md:pt-24 md:px-12 text-cream">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-6xl">
 
-          {/* TOP ROW: 4 columns */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 pb-16 border-b border-khaki-500/20">
+          {/* MAIN FOOTER CARD */}
+          <div className="bg-maple-800/60 border border-khaki-500/15 rounded-2xl p-8 md:p-12 mb-10">
+            
+            {/* 5-COLUMN GRID */}
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-y-12 gap-x-8">
 
-            {/* Column 1: Brand */}
-            <div className="col-span-2 md:col-span-1 flex flex-col items-start">
-              <Link href="/" className="flex items-baseline mb-2">
-                <span
-                  className="text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
-                  style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
+              {/* Column 1: Brand */}
+              <div className="col-span-2 md:col-span-1 flex flex-col items-start">
+                <Link href="/" className="flex items-baseline mb-2">
+                  <span
+                    className="text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
+                    style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
+                  >
+                    Zabak Mua
+                  </span>
+                </Link>
+                <p
+                  className="text-[10px] uppercase tracking-[0.15em] mt-1 text-khaki-500"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
-                  Zabak Mua
-                </span>
-              </Link>
-              <p
-                className="text-[10px] uppercase tracking-[0.15em] mt-1 text-khaki-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Luxury Makeup Artistry
-              </p>
-            </div>
+                  Luxury Makeup Artistry
+                </p>
+              </div>
 
-            {/* Column 2: Services */}
-            <div className="flex flex-col gap-3">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Services
-              </h4>
-              {SERVICE_LINKS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+              {/* Column 2: Services */}
+              <div className="flex flex-col gap-3">
+                <h4
+                  className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Services
+                </h4>
+                {SERVICE_LINKS.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Column 3: Explore */}
+              <div className="flex flex-col gap-3">
+                <h4
+                  className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Explore
+                </h4>
+                {INFO_LINKS.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Column 4: Policies */}
+              <div className="flex flex-col gap-3">
+                <h4
+                  className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Policies
+                </h4>
+
+                <button
+                  onClick={() => openLegal("policies")}
+                  className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-
-            {/* Column 3: Explore + Socials */}
-            <div className="flex flex-col gap-3">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Explore
-              </h4>
-              {INFO_LINKS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                  50% Deposit Policy
+                </button>
+                <button
+                  onClick={() => openLegal("policies")}
+                  className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
-                  {item.label}
-                </Link>
-              ))}
+                  Cancellation & Rescheduling
+                </button>
+                <button
+                  onClick={() => openLegal("policies")}
+                  className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  Lateness & No-Show
+                </button>
+                <button
+                  onClick={() => openLegal("policies")}
+                  className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  Booking Terms & Conditions
+                </button>
+                <button
+                  onClick={() => openLegal("privacy")}
+                  className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  Privacy Policy
+                </button>
+              </div>
 
-              <div className="mt-4 border-t border-khaki-500/20 pt-4 flex flex-col gap-2">
+              {/* Column 5: Socials + WhatsApp */}
+              <div className="flex flex-col gap-3">
+                <h4
+                  className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Socials
+                </h4>
+
                 <a
                   href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                  className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors flex items-center gap-2"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   Instagram
                 </a>
+
                 <a
                   href={`https://tiktok.com/@${TIKTOK_HANDLE}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
+                  className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors flex items-center gap-2"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   TikTok
                 </a>
+
+                <div className="mt-3 pt-3 border-t border-khaki-500/20 flex flex-col gap-1.5">
+                  <span
+                    className="text-[9px] uppercase tracking-[0.2em] text-khaki-500/70"
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  >
+                    WhatsApp
+                  </span>
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] text-khaki-100/85 hover:text-cream transition-colors font-medium"
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                  >
+                    +234 909 447 1401
+                  </a>
+                </div>
               </div>
+
             </div>
-
-            {/* Column 4: Policies (ALL clickable, opening LegalModal) */}
-            <div className="flex flex-col gap-3">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Policies
-              </h4>
-
-              <button
-                onClick={() => openLegal("policies")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                50% Deposit Policy
-              </button>
-              <button
-                onClick={() => openLegal("policies")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                Cancellation & Rescheduling
-              </button>
-              <button
-                onClick={() => openLegal("policies")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                Lateness & No-Show
-              </button>
-              <button
-                onClick={() => openLegal("policies")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                Booking Terms & Conditions
-              </button>
-              <button
-                onClick={() => openLegal("privacy")}
-                className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                Privacy Policy
-              </button>
-            </div>
-
-          </div>
-
-          {/* DM PROMPT */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 py-8 border-b border-khaki-500/20">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3 text-[16px] text-cream/90 hover:text-cream transition-colors"
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
-            >
-              Have any questions? Send a DM
-              <span className="text-maple-900 bg-cream/10 rounded-full p-1.5 group-hover:bg-rust-500 group-hover:text-cream transition-all">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-3.5 h-3.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                </svg>
-              </span>
-            </a>
           </div>
 
           {/* BOTTOM BAR */}
-          <div className="flex flex-col items-center justify-between pt-6 gap-3 md:flex-row">
+          <div className="flex flex-col items-center justify-between gap-3 md:flex-row pt-2">
             <p
               className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] text-center md:text-left text-khaki-500/70"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               © {new Date().getFullYear()} Zabak Mua. All rights reserved.
             </p>
-            <p
-              className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] text-khaki-500/60 italic"
+
+            <a
+              href={devWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[9px] md:text-[10px] uppercase tracking-[0.12em] text-khaki-500/60 hover:text-cream transition-colors italic"
               style={{ fontFamily: "var(--font-cormorant), serif" }}
             >
-              Your Glam, Perfected.
-            </p>
+              Built by Soft Dev
+            </a>
           </div>
 
         </div>
