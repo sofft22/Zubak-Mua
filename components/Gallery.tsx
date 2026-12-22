@@ -10,9 +10,6 @@ const GALLERY_IMAGES = [
   { src: "/gallery-1.jpg", title: "Bridal Finish", fit: "object-cover object-[center_25%]" },
   { src: "/gallery-2.jpg", title: "Timeless Look", fit: "object-cover object-[center_25%]" },
   { src: "/gallery-3.jpg", title: "Perfected Skin", fit: "object-cover object-[center_20%]" },
-  { src: "/gallery-4.jpg", title: "Bridal Radiance", fit: "object-cover object-[center_20%]" },
-  { src: "/gallery-5.jpg", title: "Luminous Glow", fit: "object-cover object-[center_25%]" },
-  { src: "/gallery-6.jpg", title: "Golden Hour", fit: "object-cover object-[center_20%]" },
 ];
 
 export function Gallery() {
@@ -50,7 +47,7 @@ export function Gallery() {
 
         <div className="flex flex-col gap-2 md:gap-2.5">
 
-          {/* ROW 1: BIG FULL WIDTH */}
+          {/* ROW 1: BIG FULL WIDTH (1) */}
           <button
             type="button"
             onClick={() => setActiveImage(GALLERY_IMAGES[0].src)}
@@ -65,7 +62,7 @@ export function Gallery() {
             />
           </button>
 
-          {/* ROW 2: 2 SIDE BY SIDE */}
+          {/* ROW 2: 2 SIDE BY SIDE (2, 3) */}
           <div className="grid grid-cols-2 gap-2 md:gap-2.5">
             {[1, 2].map((idx) => (
               <button
@@ -85,7 +82,7 @@ export function Gallery() {
             ))}
           </div>
 
-          {/* ROW 3: 2 SIDE BY SIDE */}
+          {/* ROW 3: 2 SIDE BY SIDE (4, 5) */}
           <div className="grid grid-cols-2 gap-2 md:gap-2.5">
             {[3, 4].map((idx) => (
               <button
@@ -105,7 +102,7 @@ export function Gallery() {
             ))}
           </div>
 
-          {/* ROW 4: BIG FULL WIDTH */}
+          {/* ROW 4: BIG FULL WIDTH (6) */}
           <button
             type="button"
             onClick={() => setActiveImage(GALLERY_IMAGES[5].src)}
@@ -120,45 +117,10 @@ export function Gallery() {
             />
           </button>
 
-          {/* ROW 5: 2 SIDE BY SIDE */}
-          <div className="grid grid-cols-2 gap-2 md:gap-2.5">
-            {[6, 7].map((idx) => (
-              <button
-                type="button"
-                key={idx}
-                onClick={() => setActiveImage(GALLERY_IMAGES[idx].src)}
-                className="relative w-full h-[240px] sm:h-[340px] md:h-[420px] overflow-hidden rounded-lg bg-maple-900 cursor-pointer"
-              >
-                <Image
-                  src={GALLERY_IMAGES[idx].src}
-                  alt={GALLERY_IMAGES[idx].title}
-                  fill
-                  unoptimized
-                  className={`${GALLERY_IMAGES[idx].fit} transition-transform duration-700 ease-out hover:scale-[1.04]`}
-                />
-              </button>
-            ))}
-          </div>
-
-          {/* ROW 6: BIG FULL WIDTH */}
-          <button
-            type="button"
-            onClick={() => setActiveImage(GALLERY_IMAGES[8].src)}
-            className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-lg bg-maple-900 cursor-pointer"
-          >
-            <Image
-              src={GALLERY_IMAGES[8].src}
-              alt={GALLERY_IMAGES[8].title}
-              fill
-              unoptimized
-              className={`${GALLERY_IMAGES[8].fit} transition-transform duration-700 ease-out hover:scale-[1.03]`}
-            />
-          </button>
-
         </div>
       </div>
 
-      {/* CLEAN MINIMAL FULLSCREEN VIEW — NO TEXT, NO BUTTONS */}
+      {/* CLEAN FULLSCREEN VIEW */}
       {activeImage && (
         <div
           className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
