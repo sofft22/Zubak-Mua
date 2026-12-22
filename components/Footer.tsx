@@ -175,10 +175,10 @@ export function Footer() {
 
           </div>
 
-          {/* BOTTOM BAR — WITH DIVIDER ABOVE */}
-          <div className="border-t border-khaki-500/20 pt-6 flex flex-col items-center justify-between gap-3 md:flex-row">
+          {/* BOTTOM BAR — CLEAR & VISIBLE */}
+          <div className="border-t border-khaki-500/30 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p
-              className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] text-center md:text-left text-khaki-500/70"
+              className="text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-center sm:text-left text-khaki-100/75"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               © {new Date().getFullYear()} Zabak Mua. All rights reserved.
@@ -188,8 +188,8 @@ export function Footer() {
               href={devWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[9px] md:text-[10px] uppercase tracking-[0.12em] text-khaki-500/60 hover:text-cream transition-colors italic"
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
+              className="text-[10px] md:text-[11px] uppercase tracking-[0.16em] text-khaki-100 hover:text-rust-500 transition-colors font-semibold"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Built by Soft Dev
             </a>
