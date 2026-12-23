@@ -1,43 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useState, useEffect } from "react";
 
-const VIDEOS = [
-  { src: "/video-1.MP4", poster: "/hero-2.jpg" },
-  { src: "/video-2.MP4", poster: "/hero-3.jpg" },
+const ITEMS = [
+  { src: "/gallery-5.jpg", alt: "Zabak Mua Look 1" },
+  { src: "/gallery-6.jpg", alt: "Zabak Mua Look 2" },
 ];
 
 export function VideoStrip() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [activeImage, setActiveImage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
-    const videos = containerRef.current.querySelectorAll("video");
-
-    videos.forEach((v) => {
-      v.muted = true;
-      v.defaultMuted = true;
-      v.playsInline = true;
-      v.setAttribute("muted", "");
-      v.setAttribute("playsinline", "");
-      v.load();
-      const p = v.play();
-      if (p !== undefined) {
-        p.catch(() => {
-          // Retry on first interaction
-          const retry = () => {
-            v.play().catch(() => {});
-            window.removeEventListener("click", retry);
-            window.removeEventListener("touchstart", retry);
-            window.removeEventListener("scroll", retry);
-          };
-          window.addEventListener("click", retry, { once: true });
-          window.addEventListener("touchstart", retry, { once: true });
-          window.addEventListener("scroll", retry, { once: true });
-        });
-      }
-    });
-  }, []);
+    if (!activeImage) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveImage(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeImage]);
 
   return (
     <section
@@ -46,6 +31,7 @@ export function VideoStrip() {
     >
       <div className="mx-auto max-w-4xl">
 
+        {/* CLEAN HEADER */}
         <div className="mb-7 md:mb-9 text-center">
           <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-1.5 font-semibold">
             In Motion
@@ -55,37 +41,50 @@ export function VideoStrip() {
           </h2>
         </div>
 
-        <div
-          ref={containerRef}
-          className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 no-scrollbar"
-        >
-          {VIDEOS.map((video, idx) => (
-            <div
+        {/* MOBILE: 1 FULL CARD PER VIEW (SWIPE) | DESKTOP: 2-COL */}
+        <div className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 no-scrollbar">
+          {ITEMS.map((item, idx) => (
+            <button
+              type="button"
               key={idx}
-              className="relative min-w-full md:min-w-0 w-full h-[420px] md:h-[520px] snap-center snap-always overflow-hidden rounded-lg bg-maple-900"
+              onClick={() => setActiveImage(item.src)}
+              className="relative min-w-full md:min-w-0 w-full h-[420px] md:h-[520px] snap-center snap-always overflow-hidden rounded-lg bg-maple-900 cursor-zoom-in"
             >
-              <video
-                src={video.src}
-                poster={video.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                className="w-full h-full object-cover"
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                unoptimized
+                className="object-cover object-[center_25%] transition-transform duration-700 ease-out hover:scale-[1.03]"
               />
-            </div>
+            </button>
           ))}
         </div>
 
+        {/* MOBILE SWIPE HINT */}
         <div className="mt-3 flex justify-center items-center gap-2 md:hidden">
           <span className="font-brand text-[9px] font-bold uppercase tracking-[0.2em] text-muted">
-            Swipe to watch more
+            Swipe to view more
           </span>
           <span className="text-muted">→</span>
         </div>
 
       </div>
+
+      {/* CLEAN FULLSCREEN VIEW */}
+      {activeImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
+          onClick={() => setActiveImage(null)}
+        >
+          <img
+            src={activeImage}
+            alt="Zabak Mua"
+            className="max-w-full max-h-[92vh] object-contain select-none"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </section>
   );
 }
