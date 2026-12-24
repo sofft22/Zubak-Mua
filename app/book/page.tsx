@@ -5,18 +5,135 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Check, Calendar, Clock, MapPin, Sparkles } from "lucide-react";
 
-const SERVICES = [
-  { slug: "bridal", name: "Bridal Glam", price: "from £250" },
-  { slug: "editorial", name: "Editorial & Photoshoot", price: "from £150" },
-  { slug: "soft-glam", name: "Soft Glam / Everyday", price: "from £90" },
-  { slug: "lashes", name: "Lashes & Brows", price: "from £45" },
+type AddOn = { id: string; label: string; price: number };
+
+type ServiceOption = {
+  id: string;
+  name: string;
+  category: string;
+  basePrice: number;
+  priceLabel: string;
+  addOns?: AddOn[];
+  variants?: { id: string; label: string; price: number; priceLabel: string }[];
+};
+
+const SERVICES: ServiceOption[] = [
+  {
+    id: "studio-head",
+    name: "Studio Session Makeup — Head Artist",
+    category: "Studio",
+    basePrice: 30000,
+    priceLabel: "₦30,000",
+    addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
+  },
+  {
+    id: "studio-artist",
+    name: "Studio Session Makeup — Studio Artist",
+    category: "Studio",
+    basePrice: 20000,
+    priceLabel: "₦20,000",
+    addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
+  },
+  {
+    id: "home-service",
+    name: "Home Service Makeup",
+    category: "Home Service",
+    basePrice: 0,
+    priceLabel: "On request",
+    addOns: [
+      { id: "gele", label: "Gele Tying", price: 10000 },
+    ],
+  },
+  {
+    id: "bridal-all-inclusive",
+    name: "All-Inclusive Bridal Makeup",
+    category: "Bridal",
+    basePrice: 200000,
+    priceLabel: "₦200,000",
+    addOns: [
+      { id: "gele", label: "Extra Gele Styling", price: 10000 },
+    ],
+  },
+  {
+    id: "bridal-white",
+    name: "White Wedding",
+    category: "Bridal",
+    basePrice: 130000,
+    priceLabel: "₦130,000",
+    addOns: [
+      { id: "touch-up", label: "Touch Up", price: 20000 },
+      { id: "gele", label: "Gele Tying", price: 10000 },
+    ],
+  },
+  {
+    id: "bridal-traditional",
+    name: "Traditional Wedding",
+    category: "Bridal",
+    basePrice: 150000,
+    priceLabel: "₦150,000",
+    addOns: [
+      { id: "touch-up", label: "Touch Up", price: 20000 },
+      { id: "gele", label: "Gele Tying", price: 10000 },
+      { id: "change-look", label: "Change of Look", price: 20000 },
+    ],
+  },
+  {
+    id: "bridal-change-look",
+    name: "Change of Look",
+    category: "Bridal",
+    basePrice: 20000,
+    priceLabel: "₦20,000",
+  },
+  {
+    id: "bridal-touch-up",
+    name: "Touch Up",
+    category: "Bridal",
+    basePrice: 20000,
+    priceLabel: "On request",
+  },
+  {
+    id: "training-professional",
+    name: "Professional Makeup Training",
+    category: "Training",
+    basePrice: 100000,
+    priceLabel: "from ₦100,000",
+    variants: [
+      { id: "1mo", label: "1 Month", price: 100000, priceLabel: "₦100,000" },
+      { id: "2mo", label: "2 Months", price: 150000, priceLabel: "₦150,000" },
+      { id: "3mo", label: "3 Months", price: 180000, priceLabel: "₦180,000" },
+    ],
+  },
+  {
+    id: "training-upgrade",
+    name: "Upgrade Class",
+    category: "Training",
+    basePrice: 100000,
+    priceLabel: "₦100,000",
+  },
+  {
+    id: "training-personal",
+    name: "Personal Makeup Class",
+    category: "Training",
+    basePrice: 30000,
+    priceLabel: "₦30,000 / session",
+    variants: [
+      { id: "1-session", label: "1 Session", price: 30000, priceLabel: "₦30,000" },
+      { id: "2-sessions", label: "2 Sessions", price: 60000, priceLabel: "₦60,000" },
+      { id: "3-sessions", label: "3 Sessions", price: 90000, priceLabel: "₦90,000" },
+      { id: "4-sessions", label: "4 Sessions", price: 120000, priceLabel: "₦120,000" },
+    ],
+  },
 ];
+
+const formatNaira = (n: number) => `₦${n.toLocaleString()}`;
 
 function BookingFormContent() {
   const searchParams = useSearchParams();
-  const initialService = searchParams.get("service") || "";
+  const initialService = searchParams.get("service") || "studio-head";
 
-  const [service, setService] = useState(initialService);
+  const [serviceId, setServiceId] = useState(initialService);
+  const [variantId, setVariantId] = useState<string>("");
+  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [name, setName] = useState("");
@@ -27,9 +144,29 @@ function BookingFormContent() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const currentService = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
+  const currentVariant = currentService.variants?.find((v) => v.id === variantId);
+
   useEffect(() => {
-    if (initialService) setService(initialService);
-  }, [initialService]);
+    setVariantId(currentService.variants?.[0]?.id || "");
+    setSelectedAddOns([]);
+  }, [serviceId]);
+
+  const basePrice = currentVariant ? currentVariant.price : currentService.basePrice;
+
+  const addOnsTotal = selectedAddOns.reduce((sum, id) => {
+    const found = currentService.addOns?.find((a) => a.id === id);
+    return sum + (found?.price || 0);
+  }, 0);
+
+  const total = basePrice + addOnsTotal;
+  const deposit = Math.round(total / 2);
+
+  const toggleAddOn = (id: string) => {
+    setSelectedAddOns((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,12 +174,15 @@ function BookingFormContent() {
     setSubmitting(true);
 
     try {
-      // Wire this to your /api/bookings endpoint + deposit checkout
       await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          service,
+          service: serviceId,
+          variant: variantId,
+          addOns: selectedAddOns,
+          total,
+          deposit,
           date,
           time,
           name,
@@ -71,8 +211,9 @@ function BookingFormContent() {
           Booking Request Received
         </h2>
         <p className="font-sans text-[14px] text-maple-900/70 leading-relaxed mb-8">
-          We&apos;ve received your request for <strong>{SERVICES.find((s) => s.slug === service)?.name || "your session"}</strong> on {date} at {time}.
-          We&apos;ll message you on WhatsApp shortly with your 50% deposit link to lock in your slot.
+          We&apos;ve received your request for <strong>{currentService.name}</strong> on {date} at {time}.
+          Total: <strong>{formatNaira(total)}</strong> — 50% deposit due: <strong>{formatNaira(deposit)}</strong>.
+          We&apos;ll message you on WhatsApp shortly with your deposit link.
         </p>
         <Link
           href="/"
@@ -86,7 +227,7 @@ function BookingFormContent() {
 
   return (
     <form onSubmit={handleSubmit} className="mx-auto max-w-2xl flex flex-col gap-8">
-      
+
       {/* STEP 1: SERVICE */}
       <div className="bg-cream border border-maple-900/10 p-6 md:p-8">
         <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-rust-500 font-semibold mb-1">
@@ -94,30 +235,87 @@ function BookingFormContent() {
         </p>
         <h2 className="font-serif text-[26px] text-maple-900 mb-5">Choose Your Service</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {SERVICES.map((item) => {
-            const active = service === item.slug;
-            return (
-              <button
-                type="button"
-                key={item.slug}
-                onClick={() => setService(item.slug)}
-                className={`text-left p-4 border transition-all ${
-                  active
-                    ? "border-rust-500 bg-rust-500/5"
-                    : "border-maple-900/15 hover:border-maple-900/40 bg-white"
-                }`}
-              >
-                <span className="block font-serif text-[18px] text-maple-900">
-                  {item.name}
-                </span>
-                <span className="block font-brand text-[10px] uppercase tracking-[0.15em] text-rust-500 mt-1">
-                  {item.price}
-                </span>
-              </button>
-            );
-          })}
+        <div className="flex flex-col gap-3">
+          <select
+            value={serviceId}
+            onChange={(e) => setServiceId(e.target.value)}
+            className="w-full bg-white border border-maple-900/20 px-4 py-3.5 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
+          >
+            {SERVICES.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name} — {item.priceLabel}
+              </option>
+            ))}
+          </select>
         </div>
+
+        {/* VARIANTS (Training durations / Personal sessions) */}
+        {currentService.variants && currentService.variants.length > 0 && (
+          <div className="mt-5">
+            <p className="font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
+              Select Option
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {currentService.variants.map((v) => {
+                const active = variantId === v.id;
+                return (
+                  <button
+                    type="button"
+                    key={v.id}
+                    onClick={() => setVariantId(v.id)}
+                    className={`p-3 border text-center transition-all ${
+                      active
+                        ? "border-rust-500 bg-rust-500/5 text-rust-500"
+                        : "border-maple-900/15 bg-white text-maple-900"
+                    }`}
+                  >
+                    <span className="block font-sans text-[13px] font-medium">{v.label}</span>
+                    <span className="block font-brand text-[11px] mt-0.5">{v.priceLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* ADD-ONS */}
+        {currentService.addOns && currentService.addOns.length > 0 && (
+          <div className="mt-5 pt-5 border-t border-maple-900/10">
+            <p className="font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-3">
+              Optional Add-ons
+            </p>
+            <div className="flex flex-col gap-2.5">
+              {currentService.addOns.map((addon) => {
+                const checked = selectedAddOns.includes(addon.id);
+                return (
+                  <label
+                    key={addon.id}
+                    className={`flex items-center justify-between p-3.5 border cursor-pointer transition-all ${
+                      checked
+                        ? "border-rust-500 bg-rust-500/5"
+                        : "border-maple-900/15 bg-white hover:border-maple-900/30"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleAddOn(addon.id)}
+                        className="accent-rust-500 w-4 h-4"
+                      />
+                      <span className="font-sans text-[13.5px] text-maple-900">
+                        {addon.label}
+                      </span>
+                    </div>
+                    <span className="font-brand text-[12px] font-bold text-rust-500">
+                      +{formatNaira(addon.price)}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* STEP 2: DATE & TIME */}
@@ -193,7 +391,7 @@ function BookingFormContent() {
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+44..."
+              placeholder="+234..."
               className="w-full bg-white border border-maple-900/20 px-4 py-3 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
             />
           </div>
@@ -225,7 +423,7 @@ function BookingFormContent() {
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                Mobile Service
+                Home Service
               </button>
             </div>
           </div>
@@ -245,12 +443,38 @@ function BookingFormContent() {
         </div>
       </div>
 
-      {/* STEP 4: POLICY + SUBMIT */}
+      {/* STEP 4: SUMMARY + POLICY + SUBMIT */}
       <div className="bg-maple-900 text-cream p-6 md:p-8">
         <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-khaki-500 font-semibold mb-1">
           Step 04
         </p>
-        <h2 className="font-serif text-[26px] mb-4">Confirm & Deposit</h2>
+        <h2 className="font-serif text-[26px] mb-4">Summary & Deposit</h2>
+
+        <div className="flex flex-col gap-1.5 font-sans text-[13.5px] text-khaki-100/90 mb-5 pb-5 border-b border-khaki-500/20">
+          <div className="flex justify-between">
+            <span>{currentService.name}{currentVariant ? ` (${currentVariant.label})` : ""}</span>
+            <span>{formatNaira(basePrice)}</span>
+          </div>
+          {selectedAddOns.map((id) => {
+            const addon = currentService.addOns?.find((a) => a.id === id);
+            if (!addon) return null;
+            return (
+              <div key={id} className="flex justify-between text-khaki-100/75">
+                <span>+ {addon.label}</span>
+                <span>{formatNaira(addon.price)}</span>
+              </div>
+            );
+          })}
+          <div className="flex justify-between pt-2 mt-2 border-t border-khaki-500/20 text-cream font-semibold">
+            <span>Total</span>
+            <span>{formatNaira(total)}</span>
+          </div>
+          <div className="flex justify-between text-rust-500 font-bold">
+            <span>50% Deposit Required</span>
+            <span>{formatNaira(deposit)}</span>
+          </div>
+        </div>
+
         <p className="font-sans text-[13px] text-khaki-100/80 leading-relaxed mb-6">
           A <strong className="text-cream">50% non-refundable deposit</strong> is required to secure your booking. The remaining balance is due on the day of your appointment.
         </p>
@@ -278,7 +502,7 @@ function BookingFormContent() {
         <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/60">
           Prefer to chat first?{" "}
           <a
-            href="https://wa.me/447393157901"
+            href="https://wa.me/2349094471401"
             target="_blank"
             rel="noopener noreferrer"
             className="text-rust-500 underline underline-offset-4"
