@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Sparkles, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const DATA: Record<string, any> = {
   studio: {
@@ -35,7 +35,8 @@ const DATA: Record<string, any> = {
         id: "home-service",
         name: "Home Service Makeup",
         price: "On request",
-        description: "Full makeup application at your home, hotel, or venue. Message us for a quote based on your area.",
+        description:
+          "Full makeup application at your home, hotel, or venue. Message us for a quote based on your area.",
       },
     ],
   },
@@ -121,10 +122,10 @@ export default function ServiceSubcategoryPage() {
   if (!category) {
     return (
       <main className="min-h-screen bg-background flex flex-col items-center justify-center px-6 text-center">
-        <h1 className="font-serif text-[36px] text-maple-900 mb-3">Category not found</h1>
+        <h1 className="font-serif text-[36px] text-maple-900 mb-4">Category not found</h1>
         <Link
           href="/services"
-          className="font-brand text-[11px] uppercase tracking-[0.2em] text-rust-500"
+          className="font-brand text-[11px] uppercase tracking-[0.2em] text-rust-500 hover:text-maple-900 transition-colors"
         >
           ← Back to Services
         </Link>
@@ -135,53 +136,53 @@ export default function ServiceSubcategoryPage() {
   return (
     <main className="w-full bg-background text-maple-900 min-h-screen">
 
-      {/* BACK LINK + HEADER */}
-      <section className="pt-28 pb-12 md:pt-36 md:pb-16 px-5 md:px-8 border-b border-maple-900/10">
-        <div className="mx-auto max-w-4xl">
+      {/* HEADER */}
+      <section className="pt-32 pb-16 md:pt-40 md:pb-20 px-6 md:px-10 border-b border-maple-900/10">
+        <div className="mx-auto max-w-5xl">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-maple-900/60 hover:text-rust-500 transition-colors mb-6"
+            className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.22em] text-maple-900/60 hover:text-rust-500 transition-colors mb-8"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             All Services
           </Link>
 
-          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-3 font-semibold">
+          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold">
             {category.eyebrow}
           </p>
-          <h1 className="font-serif text-[38px] sm:text-[50px] md:text-[60px] leading-[1.05] font-medium">
+          <h1 className="font-serif text-[40px] sm:text-[52px] md:text-[64px] leading-[1.04] font-medium">
             {category.title}
           </h1>
-          <p className="font-sans mt-4 max-w-xl text-[15px] text-maple-900/70 leading-relaxed">
+          <p className="font-sans mt-5 max-w-xl text-[15px] md:text-[16px] text-maple-900/75 leading-[1.8]">
             {category.subtitle}
           </p>
         </div>
       </section>
 
       {/* ITEMS */}
-      <section className="py-14 md:py-20 px-5 md:px-8">
-        <div className="mx-auto max-w-4xl flex flex-col gap-5">
+      <section className="py-20 md:py-28 px-6 md:px-10">
+        <div className="mx-auto max-w-4xl flex flex-col gap-6">
           {category.items.map((item: any) => (
             <article
               key={item.id}
-              className="bg-cream border border-maple-900/10 p-7 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="bg-cream border border-maple-900/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8"
             >
               <div className="max-w-2xl">
-                <h2 className="font-serif text-[24px] md:text-[28px] text-maple-900 font-medium mb-2">
+                <h2 className="font-serif text-[24px] md:text-[30px] text-maple-900 leading-tight font-medium mb-3">
                   {item.name}
                 </h2>
-                <p className="font-sans text-[14px] text-maple-900/75 leading-relaxed">
+                <p className="font-sans text-[14px] md:text-[15px] text-maple-900/75 leading-[1.8]">
                   {item.description}
                 </p>
               </div>
 
-              <div className="flex md:flex-col items-center md:items-end justify-between gap-4 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-maple-900/10 md:pl-8">
-                <span className="font-brand text-[15px] md:text-[16px] font-bold text-rust-500 text-right">
+              <div className="flex md:flex-col items-center md:items-end justify-between gap-4 shrink-0 pt-5 md:pt-0 border-t md:border-t-0 md:border-l border-maple-900/10 md:pl-8">
+                <span className="font-brand text-[16px] md:text-[18px] font-bold text-rust-500 text-right leading-snug">
                   {item.price}
                 </span>
                 <Link
                   href={`/book?service=${item.id}`}
-                  className="inline-flex items-center gap-2 bg-rust-500 px-6 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-cream hover:bg-rust-700 transition-all whitespace-nowrap"
+                  className="inline-flex items-center gap-2 bg-rust-500 px-7 py-3.5 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-all whitespace-nowrap"
                 >
                   Book This
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -191,11 +192,11 @@ export default function ServiceSubcategoryPage() {
           ))}
         </div>
 
-        {/* NOTE */}
+        {/* EDITORIAL NOTE — CLEAN, NO BOX */}
         {category.note && (
-          <div className="mx-auto max-w-4xl mt-8">
-            <p className="flex items-center gap-2 font-sans text-[13px] text-maple-900/70 bg-khaki-100 border border-khaki-500/30 px-5 py-3">
-              <Sparkles className="w-4 h-4 text-rust-500 shrink-0" />
+          <div className="mx-auto max-w-xl mt-14 md:mt-18 text-center">
+            <div className="mx-auto w-10 h-[1px] bg-rust-500/50 mb-4" />
+            <p className="font-serif text-[16px] md:text-[18px] italic text-maple-900/75 leading-relaxed">
               {category.note}
             </p>
           </div>
