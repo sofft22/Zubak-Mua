@@ -84,10 +84,10 @@ export function Header() {
       label: "Services",
       href: "/services",
       dropdown: [
-        { label: "Bridal Glam", href: "/services?category=bridal" },
-        { label: "Editorial & Photoshoot", href: "/services?category=editorial" },
-        { label: "Soft Glam / Everyday", href: "/services?category=soft-glam" },
-        { label: "Lashes & Brows", href: "/services?category=lashes" },
+        { label: "Studio Session Makeup", href: "/services?category=studio" },
+        { label: "Home Service", href: "/services?category=home-service" },
+        { label: "Bridal Makeup", href: "/services?category=bridal" },
+        { label: "Training", href: "/services?category=training" },
       ],
     },
     { label: "Gallery", href: "/#gallery" },
@@ -168,7 +168,7 @@ export function Header() {
                   </Link>
 
                   {item.dropdown && isDropdownOpen && (
-                    <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-56 flex flex-col gap-1 rounded-xl bg-cream p-2 shadow-xl border border-maple-900/10 transition-all duration-200">
+                    <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-60 flex flex-col gap-1 rounded-xl bg-cream p-2 shadow-xl border border-maple-900/10 transition-all duration-200">
                       {item.dropdown.map((sub) => (
                         <Link
                           key={sub.label}
