@@ -5,44 +5,44 @@ import { ArrowRight, Sparkles, Clock, ShieldCheck } from "lucide-react";
 
 const SERVICES = [
   {
+    slug: "studio",
+    name: "Studio Session Makeup",
+    tagline: "Come to the chair, leave glowing.",
+    description:
+      "A full luxury glam session at the studio — skin prep, perfect base, sculpted eyes, lashes, and a long-lasting finish ready for photos and events.",
+    price: "from ₦—",
+    duration: "1.5 – 2 hrs",
+    includes: ["Skin prep & priming", "Premium long-wear products", "Lashes included", "Studio session"],
+  },
+  {
+    slug: "home-service",
+    name: "Home Service",
+    tagline: "We bring the glam to your door.",
+    description:
+      "Full makeup artistry at your home, hotel, or venue. Ideal for birthdays, dinners, bridal parties, and busy schedules.",
+    price: "from ₦—",
+    duration: "1.5 – 2 hrs",
+    includes: ["On-location setup", "Full glam application", "Lashes included", "Travel fee applies by area"],
+  },
+  {
     slug: "bridal",
-    name: "Bridal Glam",
+    name: "Bridal Makeup",
     tagline: "Your wedding day, perfected.",
     description:
-      "Full luxury bridal makeup designed to last from ceremony to reception. Includes skin prep, lashes, and touch-up guidance.",
-    price: "from £250",
+      "Luxury bridal makeup designed to last from ceremony to reception. Includes trial option, skin prep, waterproof base, and touch-up guidance.",
+    price: "from ₦—",
     duration: "2.5 – 3 hrs",
-    includes: ["Skin prep & priming", "Premium long-wear products", "Lashes included", "Bridal touch-up kit advice"],
+    includes: ["Skin prep & priming", "Long-wear bridal base", "Lashes included", "Trial available on request"],
   },
   {
-    slug: "editorial",
-    name: "Editorial & Photoshoot",
-    tagline: "Camera-ready artistry.",
+    slug: "training",
+    name: "Training",
+    tagline: "Learn the artistry.",
     description:
-      "High-definition makeup built for studio lighting, campaigns, and content creation. Clean, sculpted, and photogenic.",
-    price: "from £150",
-    duration: "1.5 – 2 hrs",
-    includes: ["HD camera-ready finish", "Custom look consultation", "Lashes optional", "On-location available"],
-  },
-  {
-    slug: "soft-glam",
-    name: "Soft Glam / Everyday",
-    tagline: "Effortless, radiant, you.",
-    description:
-      "A breathable, luminous beat that enhances your features without feeling heavy. Perfect for dinners, birthdays, and events.",
-    price: "from £90",
-    duration: "1 – 1.5 hrs",
-    includes: ["Skin prep", "Soft sculpt & glow", "Lashes optional", "Long-lasting finish"],
-  },
-  {
-    slug: "lashes",
-    name: "Lashes & Brows",
-    tagline: "The finishing detail.",
-    description:
-      "Custom lash application and brow shaping to frame your face. Can be booked standalone or added to any glam session.",
-    price: "from £45",
-    duration: "45 mins",
-    includes: ["Custom lash fit", "Brow shaping & clean-up", "Hygiene-first tools", "Patch test available"],
+      "One-on-one or small-group makeup training covering skin prep, foundation matching, eyes, brows, lashes, and client-ready hygiene.",
+    price: "from ₦—",
+    duration: "Half / full day",
+    includes: ["Hands-on practical", "Product knowledge", "Client consultation skills", "Certificate on completion"],
   },
 ];
 
@@ -60,14 +60,14 @@ export default function ServicesPage() {
             The Glam <span className="italic text-rust-500">Menu</span>
           </h1>
           <p className="font-sans mt-5 mx-auto max-w-xl text-[15px] md:text-[16px] text-maple-900/70 leading-relaxed">
-            From soft everyday beats to full bridal artistry — choose the experience that fits your moment.
+            Studio sessions, home service, bridal artistry and professional training — choose the experience that fits your moment.
           </p>
         </div>
       </section>
 
       {/* SERVICE CARDS */}
       <section className="py-16 md:py-24 px-5 md:px-8">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {SERVICES.map((service) => (
             <article
               key={service.slug}
@@ -142,7 +142,7 @@ export default function ServicesPage() {
               Book Your Experience
             </Link>
             <a
-              href="https://wa.me/447393157901"
+              href="https://wa.me/2349094471401"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center border border-khaki-500/50 px-8 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-cream/10"
