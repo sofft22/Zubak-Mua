@@ -3,24 +3,25 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Check, Calendar, Clock, MapPin, Sparkles } from "lucide-react";
+import { Check, ArrowLeft, Sparkles } from "lucide-react";
 
 type AddOn = { id: string; label: string; price: number };
+type Variant = { id: string; label: string; price: number };
 
 type ServiceOption = {
   id: string;
   name: string;
-  category: string;
+  category: "Studio" | "Home Service" | "Bridal" | "Training";
   basePrice: number;
   priceLabel: string;
   addOns?: AddOn[];
-  variants?: { id: string; label: string; price: number; priceLabel: string }[];
+  variants?: Variant[];
 };
 
 const SERVICES: ServiceOption[] = [
   {
     id: "studio-head",
-    name: "Studio Session Makeup — Head Artist",
+    name: "Studio Session — Head Artist",
     category: "Studio",
     basePrice: 30000,
     priceLabel: "₦30,000",
@@ -28,7 +29,7 @@ const SERVICES: ServiceOption[] = [
   },
   {
     id: "studio-artist",
-    name: "Studio Session Makeup — Studio Artist",
+    name: "Studio Session — Studio Artist",
     category: "Studio",
     basePrice: 20000,
     priceLabel: "₦20,000",
@@ -40,19 +41,14 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 0,
     priceLabel: "On request",
-    addOns: [
-      { id: "gele", label: "Gele Tying", price: 10000 },
-    ],
+    addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
   },
   {
     id: "bridal-all-inclusive",
-    name: "All-Inclusive Bridal Makeup",
+    name: "All-Inclusive Bridal",
     category: "Bridal",
     basePrice: 200000,
     priceLabel: "₦200,000",
-    addOns: [
-      { id: "gele", label: "Extra Gele Styling", price: 10000 },
-    ],
   },
   {
     id: "bridal-white",
@@ -85,27 +81,20 @@ const SERVICES: ServiceOption[] = [
     priceLabel: "₦20,000",
   },
   {
-    id: "bridal-touch-up",
-    name: "Touch Up",
-    category: "Bridal",
-    basePrice: 20000,
-    priceLabel: "On request",
-  },
-  {
     id: "training-professional",
     name: "Professional Makeup Training",
     category: "Training",
     basePrice: 100000,
     priceLabel: "from ₦100,000",
     variants: [
-      { id: "1mo", label: "1 Month", price: 100000, priceLabel: "₦100,000" },
-      { id: "2mo", label: "2 Months", price: 150000, priceLabel: "₦150,000" },
-      { id: "3mo", label: "3 Months", price: 180000, priceLabel: "₦180,000" },
+      { id: "1mo", label: "1 Month", price: 100000 },
+      { id: "2mo", label: "2 Months", price: 150000 },
+      { id: "3mo", label: "3 Months", price: 180000 },
     ],
   },
   {
     id: "training-upgrade",
-    name: "Upgrade Class",
+    name: "Upgrade Class (2 Weeks)",
     category: "Training",
     basePrice: 100000,
     priceLabel: "₦100,000",
@@ -117,43 +106,53 @@ const SERVICES: ServiceOption[] = [
     basePrice: 30000,
     priceLabel: "₦30,000 / session",
     variants: [
-      { id: "1-session", label: "1 Session", price: 30000, priceLabel: "₦30,000" },
-      { id: "2-sessions", label: "2 Sessions", price: 60000, priceLabel: "₦60,000" },
-      { id: "3-sessions", label: "3 Sessions", price: 90000, priceLabel: "₦90,000" },
-      { id: "4-sessions", label: "4 Sessions", price: 120000, priceLabel: "₦120,000" },
+      { id: "1-session", label: "1 Session", price: 30000 },
+      { id: "2-sessions", label: "2 Sessions", price: 60000 },
+      { id: "3-sessions", label: "3 Sessions", price: 90000 },
+      { id: "4-sessions", label: "4 Sessions", price: 120000 },
     ],
   },
 ];
 
+const CATEGORIES: ServiceOption["category"][] = [
+  "Studio",
+  "Home Service",
+  "Bridal",
+  "Training",
+];
+
 const formatNaira = (n: number) => `₦${n.toLocaleString()}`;
 
-function BookingFormContent() {
+function BookingExperience() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get("service") || "studio-head";
 
+  const [activeCategory, setActiveCategory] = useState<ServiceOption["category"]>(
+    SERVICES.find((s) => s.id === initialService)?.category || "Studio"
+  );
   const [serviceId, setServiceId] = useState(initialService);
-  const [variantId, setVariantId] = useState<string>("");
+  const [variantId, setVariantId] = useState("");
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
+
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
-  const [locationType, setLocationType] = useState("studio");
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const categoryServices = SERVICES.filter((s) => s.category === activeCategory);
   const currentService = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
   const currentVariant = currentService.variants?.find((v) => v.id === variantId);
 
   useEffect(() => {
     setVariantId(currentService.variants?.[0]?.id || "");
     setSelectedAddOns([]);
-  }, [serviceId]);
+  }, [serviceId]); // fixed dependency
 
   const basePrice = currentVariant ? currentVariant.price : currentService.basePrice;
-
   const addOnsTotal = selectedAddOns.reduce((sum, id) => {
     const found = currentService.addOns?.find((a) => a.id === id);
     return sum + (found?.price || 0);
@@ -188,11 +187,9 @@ function BookingFormContent() {
           name,
           phone,
           notes,
-          locationType,
           depositAgreed: true,
         }),
       });
-
       setSubmitted(true);
     } catch (err) {
       console.error(err);
@@ -203,21 +200,23 @@ function BookingFormContent() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-xl text-center bg-cream border border-maple-900/10 p-10">
-        <div className="mx-auto w-12 h-12 rounded-full bg-rust-500 text-cream flex items-center justify-center mb-5">
+      <div className="mx-auto max-w-xl text-center bg-cream border border-maple-900/10 p-10 md:p-14">
+        <div className="mx-auto w-12 h-12 rounded-full bg-rust-500 text-cream flex items-center justify-center mb-6">
           <Check className="w-5 h-5" />
         </div>
-        <h2 className="font-serif text-[34px] text-maple-900 mb-3">
-          Booking Request Received
+        <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 mb-2 font-semibold">
+          Request Sent
+        </p>
+        <h2 className="font-serif text-[34px] md:text-[40px] text-maple-900 mb-4 font-medium">
+          We&apos;ve got your <span className="italic text-rust-500">request.</span>
         </h2>
-        <p className="font-sans text-[14px] text-maple-900/70 leading-relaxed mb-8">
-          We&apos;ve received your request for <strong>{currentService.name}</strong> on {date} at {time}.
-          Total: <strong>{formatNaira(total)}</strong> — 50% deposit due: <strong>{formatNaira(deposit)}</strong>.
-          We&apos;ll message you on WhatsApp shortly with your deposit link.
+        <p className="font-sans text-[14px] text-maple-900/75 leading-[1.8] mb-8">
+          Your request for <strong>{currentService.name}</strong> on <strong>{date}</strong> at <strong>{time}</strong> has been received.
+          We&apos;ll message you on WhatsApp shortly with your deposit link ({formatNaira(deposit)}).
         </p>
         <Link
           href="/"
-          className="inline-flex items-center justify-center bg-rust-500 px-8 py-3.5 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700"
+          className="inline-flex items-center justify-center bg-rust-500 px-10 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors"
         >
           Back to Home
         </Link>
@@ -226,313 +225,328 @@ function BookingFormContent() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-2xl flex flex-col gap-8">
+    <div className="mx-auto max-w-6xl">
 
-      {/* STEP 1: SERVICE */}
-      <div className="bg-cream border border-maple-900/10 p-6 md:p-8">
-        <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-rust-500 font-semibold mb-1">
-          Step 01
-        </p>
-        <h2 className="font-serif text-[26px] text-maple-900 mb-5">Choose Your Service</h2>
+      <Link
+        href="/services"
+        className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-maple-900/60 hover:text-rust-500 transition-colors mb-8"
+      >
+        <ArrowLeft className="w-3.5 h-3.5" />
+        Back to Services
+      </Link>
 
-        <div className="flex flex-col gap-3">
-          <select
-            value={serviceId}
-            onChange={(e) => setServiceId(e.target.value)}
-            className="w-full bg-white border border-maple-900/20 px-4 py-3.5 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
-          >
-            {SERVICES.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name} — {item.priceLabel}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-        {/* VARIANTS (Training durations / Personal sessions) */}
-        {currentService.variants && currentService.variants.length > 0 && (
-          <div className="mt-5">
-            <p className="font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              Select Option
+        {/* LEFT */}
+        <div className="lg:col-span-7 flex flex-col gap-12">
+
+          {/* 1. SERVICE */}
+          <div>
+            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
+              01 · Choose Experience
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {currentService.variants.map((v) => {
-                const active = variantId === v.id;
+            <h2 className="font-serif text-[28px] md:text-[36px] text-maple-900 font-medium mb-6">
+              Select your <span className="italic text-rust-500">service</span>
+            </h2>
+
+            <div className="flex flex-wrap gap-2 mb-6">
+              {CATEGORIES.map((cat) => (
+                <button
+                  type="button"
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 font-brand text-[10px] uppercase tracking-[0.16em] border transition-all ${
+                    activeCategory === cat
+                      ? "bg-maple-900 text-cream border-maple-900"
+                      : "bg-transparent text-maple-900/70 border-maple-900/20 hover:border-maple-900/50"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {categoryServices.map((item) => {
+                const active = serviceId === item.id;
                 return (
                   <button
                     type="button"
-                    key={v.id}
-                    onClick={() => setVariantId(v.id)}
-                    className={`p-3 border text-center transition-all ${
+                    key={item.id}
+                    onClick={() => setServiceId(item.id)}
+                    className={`text-left p-5 border transition-all ${
                       active
-                        ? "border-rust-500 bg-rust-500/5 text-rust-500"
-                        : "border-maple-900/15 bg-white text-maple-900"
+                        ? "bg-cream border-rust-500 shadow-[0_8px_30px_rgba(181,80,47,0.08)]"
+                        : "bg-cream/50 border-maple-900/10 hover:border-maple-900/30"
                     }`}
                   >
-                    <span className="block font-sans text-[13px] font-medium">{v.label}</span>
-                    <span className="block font-brand text-[11px] mt-0.5">{v.priceLabel}</span>
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-serif text-[19px] leading-snug text-maple-900 font-medium">
+                        {item.name}
+                      </span>
+                      {active && (
+                        <span className="h-4 w-4 rounded-full bg-rust-500 text-cream flex items-center justify-center shrink-0 mt-1">
+                          <Check className="w-2.5 h-2.5" />
+                        </span>
+                      )}
+                    </div>
+                    <span className="block font-brand text-[11px] font-bold text-rust-500 mt-2">
+                      {item.priceLabel}
+                    </span>
                   </button>
                 );
               })}
             </div>
-          </div>
-        )}
 
-        {/* ADD-ONS */}
-        {currentService.addOns && currentService.addOns.length > 0 && (
-          <div className="mt-5 pt-5 border-t border-maple-900/10">
-            <p className="font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-3">
-              Optional Add-ons
-            </p>
-            <div className="flex flex-col gap-2.5">
-              {currentService.addOns.map((addon) => {
-                const checked = selectedAddOns.includes(addon.id);
-                return (
-                  <label
-                    key={addon.id}
-                    className={`flex items-center justify-between p-3.5 border cursor-pointer transition-all ${
-                      checked
-                        ? "border-rust-500 bg-rust-500/5"
-                        : "border-maple-900/15 bg-white hover:border-maple-900/30"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleAddOn(addon.id)}
-                        className="accent-rust-500 w-4 h-4"
-                      />
-                      <span className="font-sans text-[13.5px] text-maple-900">
+            {currentService.variants && currentService.variants.length > 0 && (
+              <div className="mt-6 pt-6 border-t border-maple-900/10">
+                <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-maple-900/60 mb-3">
+                  Select Duration / Sessions
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {currentService.variants.map((v) => {
+                    const active = variantId === v.id;
+                    return (
+                      <button
+                        type="button"
+                        key={v.id}
+                        onClick={() => setVariantId(v.id)}
+                        className={`px-4 py-2.5 border font-sans text-[13px] transition-all ${
+                          active
+                            ? "border-rust-500 bg-rust-500/5 text-rust-500 font-semibold"
+                            : "border-maple-900/15 bg-cream text-maple-900"
+                        }`}
+                      >
+                        {v.label} — <span className="font-brand text-[11px] font-bold">{formatNaira(v.price)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {currentService.addOns && currentService.addOns.length > 0 && (
+              <div className="mt-6 pt-6 border-t border-maple-900/10">
+                <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-maple-900/60 mb-3">
+                  Enhance Your Experience (Optional)
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {currentService.addOns.map((addon) => {
+                    const active = selectedAddOns.includes(addon.id);
+                    return (
+                      <button
+                        type="button"
+                        key={addon.id}
+                        onClick={() => toggleAddOn(addon.id)}
+                        className={`inline-flex items-center gap-2 px-4 py-2.5 border font-sans text-[13px] transition-all ${
+                          active
+                            ? "border-rust-500 bg-rust-500 text-cream"
+                            : "border-maple-900/15 bg-cream text-maple-900 hover:border-maple-900/40"
+                        }`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
                         {addon.label}
-                      </span>
-                    </div>
-                    <span className="font-brand text-[12px] font-bold text-rust-500">
-                      +{formatNaira(addon.price)}
-                    </span>
-                  </label>
+                        <span className="font-brand text-[11px] font-bold opacity-90">
+                          +{formatNaira(addon.price)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 2. DETAILS */}
+          <div>
+            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
+              02 · Your Details
+            </p>
+            <h2 className="font-serif text-[28px] md:text-[36px] text-maple-900 font-medium mb-6">
+              When & <span className="italic text-rust-500">who?</span>
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+              <div>
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                  WhatsApp / Phone
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+234..."
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                  Preferred Date
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                  Preferred Time
+                </label>
+                <input
+                  type="time"
+                  required
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                  Notes / Occasion (Optional)
+                </label>
+                <textarea
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Tell us about the occasion, look you want, or any sensitivities..."
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors resize-none"
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* RIGHT: STICKY SUMMARY */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <form onSubmit={handleSubmit} className="bg-maple-900 text-cream p-7 md:p-9 border border-khaki-500/20">
+
+            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-1">
+              Reservation Summary
+            </p>
+            <h3 className="font-serif text-[26px] md:text-[30px] font-medium mb-6">
+              Your <span className="italic text-rust-500">Experience</span>
+            </h3>
+
+            <div className="flex flex-col gap-3 pb-6 border-b border-khaki-500/20 font-sans text-[13.5px] text-khaki-100/90">
+              <div className="flex justify-between gap-4">
+                <span>
+                  {currentService.name}
+                  {currentVariant ? ` (${currentVariant.label})` : ""}
+                </span>
+                <span className="shrink-0">{formatNaira(basePrice)}</span>
+              </div>
+
+              {selectedAddOns.map((id) => {
+                const addon = currentService.addOns?.find((a) => a.id === id);
+                if (!addon) return null;
+                return (
+                  <div key={id} className="flex justify-between text-khaki-100/75">
+                    <span>+ {addon.label}</span>
+                    <span className="shrink-0">{formatNaira(addon.price)}</span>
+                  </div>
                 );
               })}
+
+              {(!date || !time) && (
+                <p className="text-[11px] text-khaki-500/80 italic pt-2">
+                  Fill in your date & time to complete the reservation.
+                </p>
+              )}
             </div>
-          </div>
-        )}
-      </div>
 
-      {/* STEP 2: DATE & TIME */}
-      <div className="bg-cream border border-maple-900/10 p-6 md:p-8">
-        <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-rust-500 font-semibold mb-1">
-          Step 02
-        </p>
-        <h2 className="font-serif text-[26px] text-maple-900 mb-5">Date & Time</h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              Preferred Date
-            </label>
-            <div className="relative">
-              <Calendar className="w-4 h-4 text-rust-500 absolute left-3.5 top-3.5 pointer-events-none" />
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-white border border-maple-900/20 pl-10 pr-4 py-3 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              Preferred Time
-            </label>
-            <div className="relative">
-              <Clock className="w-4 h-4 text-rust-500 absolute left-3.5 top-3.5 pointer-events-none" />
-              <input
-                type="time"
-                required
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-                className="w-full bg-white border border-maple-900/20 pl-10 pr-4 py-3 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* STEP 3: DETAILS */}
-      <div className="bg-cream border border-maple-900/10 p-6 md:p-8">
-        <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-rust-500 font-semibold mb-1">
-          Step 03
-        </p>
-        <h2 className="font-serif text-[26px] text-maple-900 mb-5">Your Details</h2>
-
-        <div className="flex flex-col gap-4">
-          <div>
-            <label className="block font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              Full Name
-            </label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-              className="w-full bg-white border border-maple-900/20 px-4 py-3 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
-            />
-          </div>
-
-          <div>
-            <label className="block font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              WhatsApp / Phone Number
-            </label>
-            <input
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+234..."
-              className="w-full bg-white border border-maple-900/20 px-4 py-3 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500"
-            />
-          </div>
-
-          <div>
-            <label className="block font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              Location Preference
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setLocationType("studio")}
-                className={`flex items-center justify-center gap-2 py-3 border font-brand text-[10px] uppercase tracking-[0.15em] ${
-                  locationType === "studio"
-                    ? "border-rust-500 bg-rust-500/5 text-rust-500"
-                    : "border-maple-900/20 bg-white text-maple-900/70"
-                }`}
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                Studio
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocationType("mobile")}
-                className={`flex items-center justify-center gap-2 py-3 border font-brand text-[10px] uppercase tracking-[0.15em] ${
-                  locationType === "mobile"
-                    ? "border-rust-500 bg-rust-500/5 text-rust-500"
-                    : "border-maple-900/20 bg-white text-maple-900/70"
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                Home Service
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label className="block font-brand text-[10px] uppercase tracking-[0.15em] text-maple-900/70 mb-2">
-              Notes / Inspiration (Optional)
-            </label>
-            <textarea
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Tell us about the occasion, look you want, or any sensitivities..."
-              className="w-full bg-white border border-maple-900/20 px-4 py-3 font-sans text-[14px] text-maple-900 outline-none focus:border-rust-500 resize-none"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* STEP 4: SUMMARY + POLICY + SUBMIT */}
-      <div className="bg-maple-900 text-cream p-6 md:p-8">
-        <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-khaki-500 font-semibold mb-1">
-          Step 04
-        </p>
-        <h2 className="font-serif text-[26px] mb-4">Summary & Deposit</h2>
-
-        <div className="flex flex-col gap-1.5 font-sans text-[13.5px] text-khaki-100/90 mb-5 pb-5 border-b border-khaki-500/20">
-          <div className="flex justify-between">
-            <span>{currentService.name}{currentVariant ? ` (${currentVariant.label})` : ""}</span>
-            <span>{formatNaira(basePrice)}</span>
-          </div>
-          {selectedAddOns.map((id) => {
-            const addon = currentService.addOns?.find((a) => a.id === id);
-            if (!addon) return null;
-            return (
-              <div key={id} className="flex justify-between text-khaki-100/75">
-                <span>+ {addon.label}</span>
-                <span>{formatNaira(addon.price)}</span>
+            <div className="py-6 flex flex-col gap-2 border-b border-khaki-500/20">
+              <div className="flex justify-between font-sans text-[14px] text-khaki-100/80">
+                <span>Total</span>
+                <span>{formatNaira(total)}</span>
               </div>
-            );
-          })}
-          <div className="flex justify-between pt-2 mt-2 border-t border-khaki-500/20 text-cream font-semibold">
-            <span>Total</span>
-            <span>{formatNaira(total)}</span>
-          </div>
-          <div className="flex justify-between text-rust-500 font-bold">
-            <span>50% Deposit Required</span>
-            <span>{formatNaira(deposit)}</span>
-          </div>
+              <div className="flex justify-between font-brand text-[15px] font-bold text-rust-500">
+                <span>50% Deposit Due</span>
+                <span>{formatNaira(deposit)}</span>
+              </div>
+            </div>
+
+            <label className="flex items-start gap-3 cursor-pointer my-6">
+              <input
+                type="checkbox"
+                checked={agreed}
+                onChange={(e) => setAgreed(e.target.checked)}
+                className="mt-1 accent-rust-500"
+              />
+              <span className="font-sans text-[11.5px] text-khaki-100/80 leading-relaxed">
+                I understand the 50% deposit is non-refundable and I agree to the{" "}
+                <Link href="/#faq" className="text-cream underline underline-offset-2">
+                  booking terms
+                </Link>.
+              </span>
+            </label>
+
+            <button
+              type="submit"
+              disabled={!agreed || submitting}
+              className="w-full bg-rust-500 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {submitting ? "Sending..." : "Request Reservation"}
+            </button>
+
+            <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/60">
+              Or message us directly on{" "}
+              <a
+                href="https://wa.me/2349094471401"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-rust-500 underline underline-offset-4"
+              >
+                WhatsApp
+              </a>
+            </p>
+
+          </form>
         </div>
 
-        <p className="font-sans text-[13px] text-khaki-100/80 leading-relaxed mb-6">
-          A <strong className="text-cream">50% non-refundable deposit</strong> is required to secure your booking. The remaining balance is due on the day of your appointment.
-        </p>
-
-        <label className="flex items-start gap-3 cursor-pointer mb-6">
-          <input
-            type="checkbox"
-            checked={agreed}
-            onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-1 accent-rust-500"
-          />
-          <span className="font-sans text-[12px] text-khaki-100/90 leading-relaxed">
-            I understand the 50% deposit is non-refundable and I agree to the cancellation & lateness policy.
-          </span>
-        </label>
-
-        <button
-          type="submit"
-          disabled={!agreed || submitting}
-          className="w-full bg-rust-500 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          {submitting ? "Sending Request..." : "Request Booking & Deposit Link"}
-        </button>
-
-        <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/60">
-          Prefer to chat first?{" "}
-          <a
-            href="https://wa.me/2349094471401"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-rust-500 underline underline-offset-4"
-          >
-            Message on WhatsApp
-          </a>
-        </p>
       </div>
-
-    </form>
+    </div>
   );
 }
 
 export default function BookPage() {
   return (
-    <main className="w-full bg-background text-maple-900 min-h-screen py-24 md:py-32 px-5 md:px-8">
-      <div className="mx-auto max-w-4xl text-center mb-14">
+    <main className="w-full bg-background text-maple-900 min-h-screen py-24 md:py-32 px-5 md:px-10">
+      <div className="mx-auto max-w-5xl text-center mb-14 md:mb-20">
         <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold">
           Booking
         </p>
         <h1 className="font-serif text-[42px] sm:text-[56px] md:text-[68px] leading-[1.05] font-medium">
           Book Your <span className="italic text-rust-500">Experience</span>
         </h1>
-        <p className="font-sans mt-4 mx-auto max-w-md text-[14px] md:text-[15px] text-maple-900/70 leading-relaxed">
-          Pick your service, choose your date, and secure your slot with a 50% deposit.
+        <p className="font-sans mt-5 mx-auto max-w-md text-[15px] text-maple-900/75 leading-[1.8]">
+          Choose your service, date, and details — we&apos;ll confirm your slot on WhatsApp.
         </p>
       </div>
 
-      <Suspense fallback={<div className="text-center font-sans text-[14px] text-maple-900/60">Loading booking form...</div>}>
-        <BookingFormContent />
+      <Suspense fallback={<div className="text-center font-sans text-[14px] text-maple-900/60">Loading...</div>}>
+        <BookingExperience />
       </Suspense>
     </main>
   );
