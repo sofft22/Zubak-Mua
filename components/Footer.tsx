@@ -5,7 +5,7 @@ import { useState } from "react";
 import { LegalModal } from "./LegalModal";
 
 const WHATSAPP_NUMBER = "2349094471401"; // Zabak Mua WhatsApp
-const DEV_WHATSAPP = "2347072789513"; // Soft Dev WhatsApp
+const DEV_WHATSAPP = "2347072789513"; // Soft Dev WhatsApp (07072789513)
 const INSTAGRAM_HANDLE = "zabak.mua";
 const TIKTOK_HANDLE = "zabak.mua";
 
@@ -27,10 +27,10 @@ export function Footer() {
   )}`;
 
   const SERVICE_LINKS = [
-    { label: "Bridal Glam", href: "/services?category=bridal" },
-    { label: "Editorial & Photoshoot", href: "/services?category=editorial" },
-    { label: "Soft Glam / Everyday", href: "/services?category=soft-glam" },
-    { label: "Lashes & Brows", href: "/services?category=lashes" },
+    { label: "Studio Session Makeup", href: "/services?category=studio" },
+    { label: "Home Service", href: "/services?category=home-service" },
+    { label: "Bridal Makeup", href: "/services?category=bridal" },
+    { label: "Training", href: "/services?category=training" },
     { label: "View all services →", href: "/services" },
   ];
 
@@ -47,26 +47,26 @@ export function Footer() {
       <footer className="w-full bg-maple-900 pt-16 md:pt-20 pb-10 px-6 md:px-12 text-cream">
         <div className="mx-auto max-w-6xl">
 
-          {/* CENTERED BRAND ON MOBILE, LEFT-ANCHORED ON DESKTOP */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left mb-10 md:mb-12">
-            <Link href="/" className="flex items-baseline mb-1 md:mb-2">
+          {/* BRAND: centered on mobile, left on desktop */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left mb-12 md:mb-16">
+            <Link href="/" className="flex items-baseline mb-1.5">
               <span
-                className="text-[26px] md:text-[24px] uppercase leading-none tracking-[0.15em] text-cream"
+                className="text-[28px] md:text-[26px] uppercase leading-none tracking-[0.15em] text-cream"
                 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600 }}
               >
                 Zabak Mua
               </span>
             </Link>
             <p
-              className="text-[10px] uppercase tracking-[0.18em] md:tracking-[0.15em] mt-1 text-khaki-500"
+              className="text-[10px] uppercase tracking-[0.2em] mt-1 text-khaki-500"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Luxury Makeup Artistry
             </p>
           </div>
 
-          {/* SECTIONS: 2-COL SIDE-BY-SIDE ON MOBILE, 4-COL ON DESKTOP */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 md:gap-x-8 pb-10 md:pb-16">
+          {/* SECTIONS: 2-col side-by-side mobile, 4-col desktop */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-6 md:gap-x-8 pb-14 md:pb-16">
 
             {/* Services */}
             <div className="flex flex-col gap-3 items-start text-left">
@@ -116,7 +116,6 @@ export function Footer() {
               >
                 Policies
               </h4>
-
               <button
                 onClick={() => openLegal("policies")}
                 className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
@@ -141,7 +140,6 @@ export function Footer() {
               >
                 Socials
               </h4>
-
               <a
                 href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                 target="_blank"
@@ -151,7 +149,6 @@ export function Footer() {
               >
                 Instagram
               </a>
-
               <a
                 href={`https://tiktok.com/@${TIKTOK_HANDLE}`}
                 target="_blank"
@@ -161,7 +158,6 @@ export function Footer() {
               >
                 TikTok
               </a>
-
               <a
                 href={whatsappLink}
                 target="_blank"
@@ -175,10 +171,10 @@ export function Footer() {
 
           </div>
 
-                                      {/* BOTTOM BAR — SIDE BY SIDE ON MOBILE, EDITORIAL HIERARCHY */}
+          {/* BOTTOM BAR — SIDE BY SIDE ON MOBILE, EDITORIAL SIGNATURE */}
           <div className="border-t border-khaki-500/30 pt-6 flex flex-row items-center justify-between gap-3">
             <p
-              className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-khaki-100/65 text-left whitespace-nowrap"
+              className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.12em] text-khaki-100/65 text-left whitespace-nowrap"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               © {new Date().getFullYear()} Zabak Mua. All rights reserved.
