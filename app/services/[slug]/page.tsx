@@ -7,19 +7,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 const DATA: Record<string, any> = {
   studio: {
     title: "Studio Session Makeup",
-    eyebrow: "Studio Sessions",
+    eyebrow: "01 · Studio Sessions",
     subtitle: "Makeup looks tailored to suit you — choose your artist.",
-    note: "Optional add-on: Gele Tying (+₦10,000) for either option.",
+    note: "Optional add-on: Gele Tying (+₦10,000) can be added at booking.",
     items: [
       {
         id: "studio-head",
-        name: "Studio Session Makeup — Head Artist",
+        name: "Head Artist Session",
         price: "₦30,000",
         description: "Makeup look tailored to suit you, applied by the head artist.",
       },
       {
         id: "studio-artist",
-        name: "Studio Session Makeup — Studio Artist",
+        name: "Studio Artist Session",
         price: "₦20,000",
         description: "Makeup look tailored to suit you, applied by our studio artist.",
       },
@@ -27,7 +27,7 @@ const DATA: Record<string, any> = {
   },
   "home-service": {
     title: "Home Service",
-    eyebrow: "On-Location",
+    eyebrow: "02 · On-Location",
     subtitle: "We bring the full glam experience to your door.",
     note: "Travel fee applies depending on your location.",
     items: [
@@ -42,9 +42,9 @@ const DATA: Record<string, any> = {
   },
   bridal: {
     title: "Bridal Makeup",
-    eyebrow: "Bridal Artistry",
+    eyebrow: "03 · Bridal Artistry",
     subtitle: "Your wedding day, perfected.",
-    note: "Touch-up and gele can be added separately to selected packages.",
+    note: "Touch-up and gele can be added separately at booking.",
     items: [
       {
         id: "bridal-all-inclusive",
@@ -58,14 +58,14 @@ const DATA: Record<string, any> = {
         name: "White Wedding",
         price: "₦130,000",
         description:
-          "White wedding makeup for church joining ceremony (~2 hrs). Does not include touch-up; touch-up can be added separately.",
+          "White wedding makeup for church joining ceremony (~2 hrs). Touch-up can be added separately.",
       },
       {
         id: "bridal-traditional",
         name: "Traditional Wedding",
         price: "₦150,000",
         description:
-          "Traditional wedding makeup look for traditional ceremony. Does not include Gele or touch-up; can be added separately.",
+          "Traditional wedding makeup look. Does not include Gele or touch-up; both can be added separately.",
       },
       {
         id: "bridal-change-look",
@@ -79,36 +79,36 @@ const DATA: Record<string, any> = {
         name: "Touch Up",
         price: "On request",
         description:
-          "Refreshing and maintaining the bride’s existing makeup with minor corrections. Does not include creating a new makeup look. Waiting time applies.",
+          "Refreshing and maintaining the bride’s existing makeup with minor corrections. Waiting time applies.",
       },
     ],
   },
   training: {
     title: "Training",
-    eyebrow: "Academy",
+    eyebrow: "04 · Academy",
     subtitle: "Learn the artistry — from beginner to pro.",
     note: "Personal classes: 2 to 3 sessions recommended.",
     items: [
       {
         id: "training-professional",
         name: "Professional Makeup Training",
-        price: "1 Month ₦100,000 · 2 Months ₦150,000 · 3 Months ₦180,000",
+        price: "₦100,000 – ₦180,000",
         description:
-          "For complete beginners looking to build a strong foundation in makeup artistry and develop technical skills to work professionally. No prior experience required.",
+          "For complete beginners looking to build a strong foundation in makeup artistry. No prior experience required. 1 Month ₦100k · 2 Months ₦150k · 3 Months ₦180k.",
       },
       {
         id: "training-upgrade",
         name: "Upgrade Class",
-        price: "₦100,000 (2 weeks)",
+        price: "₦100,000",
         description:
-          "For professionals already in the makeup industry looking to refine their skill.",
+          "2-week intensive for professionals already in the makeup industry looking to refine their skill.",
       },
       {
         id: "training-personal",
         name: "Personal Makeup Class",
         price: "₦30,000 / session",
         description:
-          "If you are looking to create flawless makeup looks on yourself, this is for you. Charged per session — 2 to 3 sessions recommended (can add 2, 3, or 4+).",
+          "Create flawless makeup looks on yourself. Charged per session — 2 to 3 sessions recommended.",
       },
     ],
   },
@@ -159,40 +159,43 @@ export default function ServiceSubcategoryPage() {
         </div>
       </section>
 
-      {/* ITEMS */}
-      <section className="py-20 md:py-28 px-6 md:px-10">
-        <div className="mx-auto max-w-4xl flex flex-col gap-6">
+      {/* EDITORIAL MENU LIST */}
+      <section className="py-16 md:py-24 px-6 md:px-10">
+        <div className="mx-auto max-w-5xl flex flex-col border-t border-maple-900/15">
           {category.items.map((item: any) => (
-            <article
+            <div
               key={item.id}
-              className="bg-cream border border-maple-900/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8"
+              className="border-b border-maple-900/15 py-9 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-baseline"
             >
-              <div className="max-w-2xl">
-                <h2 className="font-serif text-[24px] md:text-[30px] text-maple-900 leading-tight font-medium mb-3">
+              <div className="md:col-span-5">
+                <h2 className="font-serif text-[24px] md:text-[30px] text-maple-900 leading-tight font-medium">
                   {item.name}
                 </h2>
+              </div>
+
+              <div className="md:col-span-5">
                 <p className="font-sans text-[14px] md:text-[15px] text-maple-900/75 leading-[1.8]">
                   {item.description}
                 </p>
               </div>
 
-              <div className="flex md:flex-col items-center md:items-end justify-between gap-4 shrink-0 pt-5 md:pt-0 border-t md:border-t-0 md:border-l border-maple-900/10 md:pl-8">
-                <span className="font-brand text-[16px] md:text-[18px] font-bold text-rust-500 text-right leading-snug">
+              <div className="md:col-span-2 flex md:flex-col md:items-end items-center justify-between gap-3 pt-2 md:pt-0">
+                <span className="font-brand text-[15px] md:text-[17px] font-bold text-rust-500 text-right leading-snug">
                   {item.price}
                 </span>
                 <Link
                   href={`/book?service=${item.id}`}
-                  className="inline-flex items-center gap-2 bg-rust-500 px-7 py-3.5 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-all whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-maple-900 hover:text-rust-500 transition-colors whitespace-nowrap"
                 >
-                  Book This
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  Book
+                  <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
-            </article>
+            </div>
           ))}
         </div>
 
-        {/* EDITORIAL NOTE — CLEAN, NO BOX */}
+        {/* EDITORIAL NOTE */}
         {category.note && (
           <div className="mx-auto max-w-xl mt-14 md:mt-18 text-center">
             <div className="mx-auto w-10 h-[1px] bg-rust-500/50 mb-4" />
