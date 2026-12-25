@@ -56,7 +56,10 @@ export default function AdminServicesPage() {
         </div>
 
         <button
-          onClick={() => { setEditingService(null); setIsModalOpen(true); }}
+          onClick={() => {
+            setEditingService(null);
+            setIsModalOpen(true);
+          }}
           className="inline-flex items-center gap-2 rounded-none bg-rust-500 px-6 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-cream transition-colors hover:bg-rust-700"
         >
           + Add Service
@@ -75,18 +78,29 @@ export default function AdminServicesPage() {
         <div className="bg-cream border border-maple-900/10">
           <ul className="flex flex-col">
             {services.map((s) => {
-              let minPrice = Number(s.basePrice) || 0;
+              let minPrice = Number(s.basePrice || 0);
               try {
-                const parsed = typeof s.options === "string" ? JSON.parse(s.options) : s.options;
+                const parsed =
+                  typeof s.options === "string"
+                    ? JSON.parse(s.options || "[]")
+                    : s.options;
                 if (Array.isArray(parsed) && parsed.length > 0) {
-                  minPrice = Math.min(...parsed.map((o: any) => Number(o.price) || 0));
+                  const optionMin = Math.min(
+                    ...parsed.map((o: any) => Number(o.price) || 0)
+                  );
+                  if (minPrice === 0 || optionMin < minPrice) {
+                    minPrice = optionMin;
+                  }
                 }
               } catch {}
 
               return (
                 <li
                   key={s.id}
-                  onClick={() => { setEditingService(s); setIsModalOpen(true); }}
+                  onClick={() => {
+                    setEditingService(s);
+                    setIsModalOpen(true);
+                  }}
                   className="group flex items-center justify-between border-b border-maple-900/10 last:border-0 py-5 px-6 hover:bg-khaki-100/60 cursor-pointer transition-colors"
                 >
                   <div>
@@ -100,9 +114,13 @@ export default function AdminServicesPage() {
 
                   <div className="flex items-center gap-6">
                     <div className="text-right hidden sm:block">
-                      <p className="font-brand text-[9px] font-bold uppercase tracking-widest text-maple-900/50">From</p>
+                      <p className="font-brand text-[9px] font-bold uppercase tracking-widest text-maple-900/50">
+                        From
+                      </p>
                       <p className="font-serif text-[16px] text-rust-500 font-medium">
-                        {minPrice > 0 ? `₦${minPrice.toLocaleString()}` : "On request"}
+                        {minPrice > 0
+                          ? `₦${minPrice.toLocaleString()}`
+                          : "On request"}
                       </p>
                     </div>
 
