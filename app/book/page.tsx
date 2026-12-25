@@ -469,26 +469,27 @@ function BookingExperience() {
 
         </div>
 
-        {/* RIGHT: SUMMARY (desktop side sticky, mobile full-bleed) */}
+        {/* RIGHT: SUMMARY — DESKTOP SIDE STICKY, MOBILE FULL-BLEED */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <form
             onSubmit={handleSubmit}
-            className="bg-maple-900 text-cream lg:border lg:border-khaki-500/20 w-screen relative left-1/2 -translate-x-1/2 lg:w-auto lg:left-0 lg:translate-x-0 px-6 py-10 lg:p-8"
+            className="bg-maple-900 text-cream lg:border lg:border-khaki-500/20 w-screen relative left-1/2 -translate-x-1/2 lg:w-auto lg:left-0 lg:translate-x-0 px-7 py-12 lg:p-10"
           >
-            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-1.5">
+            <p className="font-brand text-[9px] uppercase tracking-[0.32em] text-khaki-500 mb-2">
               Reservation Summary
             </p>
-            <h3 className="font-serif text-[26px] md:text-[30px] leading-[1.05] font-medium mb-6">
-              Your <span className="italic text-rust-500">Experience</span>
+            <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.05] font-medium mb-8">
+              Your <span className="italic text-cream/90">Experience</span>
             </h3>
 
-            <div className="flex flex-col gap-3 pb-5 border-b border-khaki-500/20 font-sans text-[13.5px] text-khaki-100/90">
+            {/* LINE ITEMS */}
+            <div className="flex flex-col gap-3 pb-7 border-b border-khaki-500/15 font-sans text-[13.5px] text-khaki-100/85">
               <div className="flex justify-between gap-4 items-start">
                 <span className="leading-snug">
                   {currentService.name}
                   {currentVariant ? ` (${currentVariant.label})` : ""}
                 </span>
-                <span className="font-brand text-[12.5px] font-semibold shrink-0">
+                <span className="font-brand text-[12.5px] text-cream shrink-0">
                   {formatNaira(basePrice)}
                 </span>
               </div>
@@ -497,7 +498,7 @@ function BookingExperience() {
                 const addon = currentService.addOns?.find((a) => a.id === id);
                 if (!addon) return null;
                 return (
-                  <div key={id} className="flex justify-between text-khaki-100/70">
+                  <div key={id} className="flex justify-between text-khaki-100/65">
                     <span>+ {addon.label}</span>
                     <span className="font-brand text-[12px] shrink-0">
                       +{formatNaira(addon.price)}
@@ -507,39 +508,41 @@ function BookingExperience() {
               })}
 
               {(!date || !time) && (
-                <p className="text-[11px] text-khaki-500/80 italic pt-1">
-                  Fill in your date & time to complete the reservation.
+                <p className="text-[11px] text-khaki-500/75 italic pt-1">
+                  Fill in your date & time above.
                 </p>
               )}
             </div>
 
-            <div className="py-5 flex flex-col gap-2.5 border-b border-khaki-500/20">
-              <div className="flex justify-between items-baseline font-sans text-[13.5px] text-khaki-100/75">
+            {/* TOTALS — calm, unified */}
+            <div className="py-7 flex flex-col gap-3 border-b border-khaki-500/15">
+              <div className="flex justify-between items-baseline font-sans text-[13.5px] text-khaki-100/70">
                 <span>Total</span>
                 <span>{formatNaira(total)}</span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500">
+                <span className="font-sans text-[13px] text-khaki-100/90">
                   50% Deposit Due
                 </span>
-                <span className="font-serif text-[20px] md:text-[22px] font-medium text-rust-500 leading-none">
+                <span className="font-serif text-[20px] text-cream leading-none">
                   {formatNaira(deposit)}
                 </span>
               </div>
             </div>
 
-            <label className="flex items-start gap-3 cursor-pointer my-5">
+            {/* POLICY */}
+            <label className="flex items-start gap-3 cursor-pointer my-7">
               <input
                 type="checkbox"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
                 className="mt-1 accent-rust-500 w-3.5 h-3.5"
               />
-              <span className="font-sans text-[11.5px] text-khaki-100/80 leading-relaxed">
-                I understand the 50% deposit is non-refundable and I agree to the{" "}
+              <span className="font-sans text-[11.5px] text-khaki-100/70 leading-relaxed">
+                I understand the 50% deposit is non-refundable and agree to the{" "}
                 <Link
                   href="/#faq"
-                  className="text-cream underline underline-offset-2 hover:text-rust-500 transition-colors"
+                  className="text-cream underline underline-offset-2"
                 >
                   booking terms
                 </Link>
@@ -547,21 +550,22 @@ function BookingExperience() {
               </span>
             </label>
 
+            {/* CTA — single accent */}
             <button
               type="submit"
               disabled={!agreed || submitting}
-              className="w-full bg-rust-500 py-3.5 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
+              className="w-full bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
               {submitting ? "Sending Request..." : "Request Reservation"}
             </button>
 
-            <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/60">
+            <p className="mt-5 text-center font-sans text-[11px] text-khaki-100/55">
               Or message us directly on{" "}
               <a
                 href="https://wa.me/2349094471401"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-rust-500 underline underline-offset-4 hover:text-cream transition-colors"
+                className="text-khaki-100/90 underline underline-offset-4 hover:text-cream transition-colors"
               >
                 WhatsApp
               </a>
