@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { LegalModal } from "./LegalModal";
 
-const WHATSAPP_NUMBER = "2349094471401"; // Zabak Mua WhatsApp
+const WHATSAPP_NUMBER = "2349050259268"; // Zabak Mua WhatsApp (09050259268)
 const DEV_WHATSAPP = "2347072789513"; // Soft Dev WhatsApp (07072789513)
-const INSTAGRAM_HANDLE = "zabak.mua";
-const TIKTOK_HANDLE = "zabak.mua";
+const INSTAGRAM_HANDLE = "zabak_mua";
+const TIKTOK_HANDLE = "zabak_mua";
 
 export function Footer() {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -27,10 +27,10 @@ export function Footer() {
   )}`;
 
   const SERVICE_LINKS = [
-    { label: "Studio Session Makeup", href: "/services?category=studio" },
-    { label: "Home Service", href: "/services?category=home-service" },
-    { label: "Bridal Makeup", href: "/services?category=bridal" },
-    { label: "Training", href: "/services?category=training" },
+    { label: "Studio Session Makeup", href: "/book?category=studio" },
+    { label: "Home Service", href: "/book?category=home-service" },
+    { label: "Bridal Makeup", href: "/book?category=bridal" },
+    { label: "Training", href: "/book?category=training" },
     { label: "View all services →", href: "/services" },
   ];
 
