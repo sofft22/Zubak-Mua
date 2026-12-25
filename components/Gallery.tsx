@@ -38,7 +38,6 @@ export function Gallery() {
     >
       <div className="mx-auto max-w-5xl">
 
-        {/* HEADER WITH VIEW FULL PORTFOLIO LINK */}
         <div className="mb-8 md:mb-10 flex flex-col items-center text-center gap-4">
           <div>
             <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-2 font-semibold">
@@ -53,24 +52,21 @@ export function Gallery() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-brand text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 hover:text-rust-500 transition-colors"
+            className="group inline-flex items-center gap-2 rounded-md font-brand text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 hover:text-rust-500 transition-colors"
           >
             <span className="border-b border-maple-900/40 pb-0.5 group-hover:border-rust-500 transition-colors">
               View Full Portfolio
             </span>
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         </div>
 
         <div className="flex flex-col gap-2 md:gap-2.5">
 
-          {/* ROW 1: BIG FULL WIDTH */}
           <button
             type="button"
             onClick={() => setActiveImage(GALLERY_IMAGES[0].src)}
-            className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-lg bg-maple-900 cursor-pointer"
+            className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-md bg-maple-900 cursor-pointer"
           >
             <Image
               src={GALLERY_IMAGES[0].src}
@@ -81,14 +77,13 @@ export function Gallery() {
             />
           </button>
 
-          {/* ROW 2: 2 SIDE BY SIDE */}
           <div className="grid grid-cols-2 gap-2 md:gap-2.5">
             {[1, 2].map((idx) => (
               <button
                 type="button"
                 key={idx}
                 onClick={() => setActiveImage(GALLERY_IMAGES[idx].src)}
-                className="relative w-full h-[240px] sm:h-[340px] md:h-[420px] overflow-hidden rounded-lg bg-maple-900 cursor-pointer"
+                className="relative w-full h-[240px] sm:h-[340px] md:h-[420px] overflow-hidden rounded-md bg-maple-900 cursor-pointer"
               >
                 <Image
                   src={GALLERY_IMAGES[idx].src}
@@ -101,14 +96,13 @@ export function Gallery() {
             ))}
           </div>
 
-          {/* ROW 3: 2 SIDE BY SIDE */}
           <div className="grid grid-cols-2 gap-2 md:gap-2.5">
             {[3, 4].map((idx) => (
               <button
                 type="button"
                 key={idx}
                 onClick={() => setActiveImage(GALLERY_IMAGES[idx].src)}
-                className="relative w-full h-[240px] sm:h-[340px] md:h-[420px] overflow-hidden rounded-lg bg-maple-900 cursor-pointer"
+                className="relative w-full h-[240px] sm:h-[340px] md:h-[420px] overflow-hidden rounded-md bg-maple-900 cursor-pointer"
               >
                 <Image
                   src={GALLERY_IMAGES[idx].src}
@@ -121,11 +115,10 @@ export function Gallery() {
             ))}
           </div>
 
-          {/* ROW 4: BIG FULL WIDTH */}
           <button
             type="button"
             onClick={() => setActiveImage(GALLERY_IMAGES[5].src)}
-            className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-lg bg-maple-900 cursor-pointer"
+            className="relative w-full h-[340px] sm:h-[440px] md:h-[540px] overflow-hidden rounded-md bg-maple-900 cursor-pointer"
           >
             <Image
               src={GALLERY_IMAGES[5].src}
@@ -139,7 +132,6 @@ export function Gallery() {
         </div>
       </div>
 
-      {/* CLEAN FULLSCREEN VIEW */}
       {activeImage && (
         <div
           className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
@@ -148,7 +140,7 @@ export function Gallery() {
           <img
             src={activeImage}
             alt="Zabak Mua"
-            className="max-w-full max-h-[92vh] object-contain select-none"
+            className="max-w-full max-h-[92vh] rounded-md object-contain select-none"
             onClick={(e) => e.stopPropagation()}
           />
         </div>
