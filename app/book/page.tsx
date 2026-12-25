@@ -19,6 +19,8 @@ type ServiceOption = {
   note?: string;
   addOns?: AddOn[];
   variants?: Variant[];
+  duration?: number;
+  blocksSlot?: number;
 };
 
 const WHATSAPP_NUMBER = "2349050259268";
@@ -41,6 +43,16 @@ function parseJsonArray(val: any): any[] {
   }
 }
 
+function addMinutesToTime(time: string, minutes: number) {
+  if (!time) return "";
+  const [h, m] = time.split(":").map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return "";
+  const total = h * 60 + m + minutes;
+  const endH = Math.floor(total / 60) % 24;
+  const endM = total % 60;
+  return `${String(endH).padStart(2, "0")}:${String(endM).padStart(2, "0")}`;
+}
+
 function BookingExperience() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
@@ -56,9 +68,12 @@ function BookingExperience() {
     training: "Training",
   };
 
-  const initialCategory = categoryParam ? categoryMap[categoryParam] || "Studio" : "Studio";
+  const initialCategory = categoryParam
+    ? categoryMap[categoryParam] || "Studio"
+    : "Studio";
 
-  const [activeCategory, setActiveCategory] = useState<ServiceOption["category"]>(initialCategory);
+  const [activeCategory, setActiveCategory] =
+    useState<ServiceOption["category"]>(initialCategory);
   const [serviceId, setServiceId] = useState<string>("");
   const [variantId, setVariantId] = useState("");
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
@@ -79,7 +94,6 @@ function BookingExperience() {
     setLegalModalOpen(true);
   };
 
-  // FETCH SERVICES FROM DB API
   useEffect(() => {
     fetch("/api/services")
       .then((res) => res.json())
@@ -101,11 +115,12 @@ function BookingExperience() {
               note: s.note || "",
               variants: parseJsonArray(s.options ?? s.variants),
               addOns: parseJsonArray(s.addOns ?? s.add_ons),
+              duration: Number(s.duration ?? 120),
+              blocksSlot: Number(s.blocksSlot ?? s.blocks_slot ?? 1),
             }));
 
           setServices(mapped);
 
-          // Select initial service from URL or first in category
           const matchedService =
             (serviceParam && mapped.find((x) => x.id === serviceParam)?.id) ||
             mapped.find((x) => x.category === initialCategory)?.id ||
@@ -119,7 +134,8 @@ function BookingExperience() {
   }, [serviceParam, initialCategory]);
 
   const categoryServices = services.filter((s) => s.category === activeCategory);
-  const currentService = services.find((s) => s.id === serviceId) || categoryServices[0] || services[0];
+  const currentService =
+    services.find((s) => s.id === serviceId) || categoryServices[0] || services[0];
   const currentVariant = currentService?.variants?.find((v) => v.id === variantId);
 
   useEffect(() => {
@@ -127,7 +143,9 @@ function BookingExperience() {
     setSelectedAddOns([]);
   }, [serviceId, currentService?.id]);
 
-  const basePrice = currentVariant ? currentVariant.price : currentService?.basePrice || 0;
+  const basePrice = currentVariant
+    ? currentVariant.price
+    : currentService?.basePrice || 0;
   const addOnsTotal = selectedAddOns.reduce((sum, id) => {
     const found = currentService?.addOns?.find((a) => a.id === id);
     return sum + (found?.price || 0);
@@ -135,6 +153,11 @@ function BookingExperience() {
 
   const total = basePrice + addOnsTotal;
   const deposit = Math.round(total / 2);
+
+  const computedEndTime =
+    currentService?.blocksSlot !== 0 && time
+      ? addMinutesToTime(time, currentService?.duration || 120)
+      : "";
 
   const toggleAddOn = (id: string) => {
     setSelectedAddOns((prev) =>
@@ -158,7 +181,7 @@ function BookingExperience() {
       `Hi Zabak Mua, I'd like to book and I'm sending my deposit receipt.\n\n` +
       `Service: ${currentService.name}${currentVariant ? ` (${currentVariant.label})` : ""}\n` +
       `Add-ons: ${addonLabels || "None"}\n` +
-      `Date & Time: ${date} at ${time}\n` +
+      `Date & Time: ${date} at ${time}${computedEndTime ? ` – ${computedEndTime}` : ""}\n` +
       `Total: ${formatNaira(total)}\n` +
       `50% Deposit: ${formatNaira(deposit)}\n\n` +
       `Name: ${name}\n` +
@@ -255,6 +278,15 @@ function BookingExperience() {
                     <span className="block font-brand text-[11px] font-bold text-rust-500 mt-2.5">
                       {item.priceLabel}
                     </span>
+                    {item.blocksSlot !== 0 && item.duration ? (
+                      <span className="block font-sans text-[11px] text-maple-900/50 mt-1">
+                        Duration: {Math.round((item.duration || 120) / 60)}h
+                      </span>
+                    ) : (
+                      <span className="block font-sans text-[11px] text-maple-900/50 mt-1">
+                        No appointment slot blocked
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -418,7 +450,7 @@ function BookingExperience() {
 
         </div>
 
-        {/* RIGHT: SUMMARY — DESKTOP SIDE STICKY, MOBILE FULL-BLEED */}
+        {/* RIGHT: SUMMARY */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <form
             onSubmit={handleWhatsAppSubmit}
@@ -431,7 +463,6 @@ function BookingExperience() {
               Your Experience
             </h3>
 
-            {/* LINE ITEMS */}
             <div className="flex flex-col gap-3 pb-7 border-b border-khaki-500/15 font-sans text-[13.5px] text-khaki-100/85">
               <div className="flex justify-between gap-4 items-start">
                 <span className="leading-snug">
@@ -457,7 +488,6 @@ function BookingExperience() {
               })}
             </div>
 
-            {/* TOTALS */}
             <div className="py-7 flex flex-col gap-3 border-b border-khaki-500/15">
               <div className="flex justify-between items-baseline font-sans text-[13.5px] text-khaki-100/70">
                 <span>Total</span>
@@ -473,7 +503,7 @@ function BookingExperience() {
               </div>
             </div>
 
-            {/* PROMINENT BANK DETAILS */}
+            {/* BANK DETAILS */}
             <div className="my-6 bg-cream/10 border border-khaki-500/25 p-4">
               <p className="font-brand text-[9px] uppercase tracking-[0.22em] text-rust-500 font-semibold mb-2.5">
                 Transfer Deposit To
@@ -490,7 +520,6 @@ function BookingExperience() {
               </p>
             </div>
 
-            {/* POLICY */}
             <label className="flex items-start gap-3 cursor-pointer mb-7">
               <input
                 type="checkbox"
@@ -514,7 +543,6 @@ function BookingExperience() {
               </span>
             </label>
 
-            {/* SINGLE CTA */}
             <button
               type="submit"
               disabled={!agreed || !currentService}
@@ -531,7 +559,6 @@ function BookingExperience() {
 
       </div>
 
-      {/* TERMS MODAL */}
       <LegalModal
         isOpen={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}
@@ -545,7 +572,6 @@ export default function BookPage() {
   return (
     <main className="w-full bg-background text-maple-900 min-h-screen">
 
-      {/* MINIMAL HERO BANNER */}
       <section
         id="book-hero"
         className="relative w-full h-[46vh] md:h-[54vh] min-h-[340px] bg-maple-900 overflow-hidden"
