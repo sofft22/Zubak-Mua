@@ -2,245 +2,150 @@
 
 import { useState } from "react";
 
-interface Props {
+type OptionRow = { id: string; label: string; price: number };
+type AddOnRow = { id: string; label: string; price: number };
+
+export function ServiceFormModal({
+  service,
+  onClose,
+  onSave,
+}: {
   service: any | null;
   onClose: () => void;
   onSave: () => void;
-}
+}) {
+  const parseArray = (val: any): any[] => {
+    try {
+      if (Array.isArray(val)) return val;
+      return JSON.parse(val || "[]");
+    } catch {
+      return [];
+    }
+  };
 
-export function ServiceFormModal({ service, onClose, onSave }: Props) {
   const [title, setTitle] = useState(service?.title || "");
-  const [category, setCategory] = useState(service?.category || "braids");
-  const [description, setDescription] = useState(service?.description || "");
-  const [inStock, setInStock] = useState(service ? service.inStock === 1 : true);
-
-  // OPTIONS STATE
-  const [options, setOptions] = useState<{ name: string; price: string; duration: string }[]>(() => {
-    if (!service || !service.options) return [{ name: "", price: "", duration: "60" }];
-    try {
-      const parsed = JSON.parse(service.options);
-      if (Array.isArray(parsed)) return parsed.map((o: any) => ({ 
-        name: o.name || "", 
-        price: o.price?.toString() || "",
-        duration: o.duration?.toString() || "60"
-      }));
-    } catch (e) {}
-    return [{ name: "", price: "", duration: "60" }];
-  });
-
-  // EXTRAS STATE
-  const [extras, setExtras] = useState<{ name: string; minPrice: string; maxPrice: string }[]>(() => {
-    if (!service || !service.extras) return [];
-    try {
-      const parsed = JSON.parse(service.extras);
-      if (Array.isArray(parsed)) return parsed.map((e: any) => ({ 
-        name: e.name || "", 
-        minPrice: e.minPrice?.toString() || "", 
-        maxPrice: e.maxPrice?.toString() || "" 
-      }));
-    } catch (e) {}
-    return [];
-  });
-  
+  const [category, setCategory] = useState(service?.category || "Studio");
+  const [basePrice, setBasePrice] = useState<number>(Number(service?.basePrice) || 0);
+  const [note, setNote] = useState(service?.note || "");
+  const [options, setOptions] = useState<OptionRow[]>(parseArray(service?.options));
+  const [addOns, setAddOns] = useState<AddOnRow[]>(parseArray(service?.addOns));
   const [saving, setSaving] = useState(false);
 
-  const handleSave = async () => {
-    if (!title.trim()) return alert("Title is required.");
+  const addOption = () => setOptions([...options, { id: `opt-${Date.now()}`, label: "", price: 0 }]);
+  const updateOption = (i: number, field: keyof OptionRow, value: any) => {
+    const copy = [...options];
+    copy[i] = { ...copy[i], [field]: field === "price" ? Number(value) : value };
+    setOptions(copy);
+  };
+  const removeOption = (i: number) => setOptions(options.filter((_, idx) => idx !== i));
+
+  const addAddOn = () => setAddOns([...addOns, { id: `add-${Date.now()}`, label: "", price: 0 }]);
+  const updateAddOn = (i: number, field: keyof AddOnRow, value: any) => {
+    const copy = [...addOns];
+    copy[i] = { ...copy[i], [field]: field === "price" ? Number(value) : value };
+    setAddOns(copy);
+  };
+  const removeAddOn = (i: number) => setAddOns(addOns.filter((_, idx) => idx !== i));
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     setSaving(true);
-    
-    const cleanOptions = options
-      .filter((o) => o.name.trim() !== "")
-      .map((o) => ({ 
-        name: o.name.trim(), 
-        price: o.price ? Number(o.price) : 0,
-        duration: o.duration ? Number(o.duration) : 60
-      }));
-
-    const cleanExtras = extras
-      .filter((e) => e.name.trim() !== "")
-      .map((e) => ({ 
-        name: e.name.trim(), 
-        minPrice: e.minPrice ? Number(e.minPrice) : 0, 
-        maxPrice: e.maxPrice ? Number(e.maxPrice) : 0 
-      }));
-
-    const payload = {
-      id: service?.id,
-      title: title.trim(),
-      category,
-      description: description.trim(),
-      options: cleanOptions,
-      extras: cleanExtras,
-      image: service?.image || "", // Keep existing image if any, but don't allow uploading
-      inStock,
-    };
-
-    const method = service ? "PUT" : "POST";
     try {
-      await fetch("/api/services", { method, body: JSON.stringify(payload) });
+      await fetch("/api/services", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: service?.id,
+          title,
+          category,
+          basePrice,
+          priceLabel: basePrice > 0 ? `₦${basePrice.toLocaleString()}` : "On request",
+          note,
+          options,
+          addOns,
+          inStock: 1,
+        }),
+      });
       onSave();
       onClose();
-    } catch (error) {
-      alert("Failed to save");
+    } catch (err) {
+      console.error(err);
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex bg-ink/60 backdrop-blur-sm sm:p-4 sm:items-center justify-center">
-      <div className="absolute inset-0 hidden sm:block" onClick={onClose} />
-      
-      <div className="relative flex flex-col bg-[#FAF7FE] shadow-2xl w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-[700px] sm:rounded-2xl overflow-y-auto">
-        
-        <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5 bg-[#FAF7FE] sticky top-0 z-10">
-          <h2 className="text-[24px] text-ink" style={{ fontFamily: "var(--font-cormorant), serif" }}>
-            {service ? "Edit Service" : "New Service"}
-          </h2>
-          <button onClick={onClose} className="text-ink/50 hover:text-ink transition-colors">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
-        </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" onClick={onClose}>
+      <div className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-cream text-maple-900 border border-maple-900/15 p-6 md:p-8 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className="absolute top-4 right-4 text-maple-900/50 hover:text-rust-500">✕</button>
+        <p className="font-brand text-[10px] uppercase tracking-[0.28em] text-rust-500 font-semibold mb-1">
+          {service ? "Edit Service" : "New Service"}
+        </p>
+        <h2 className="font-serif text-[28px] font-medium mb-6">
+          {service ? "Update Service" : "Add Service"}
+        </h2>
 
-        <div className="p-6 flex flex-col gap-6 pb-8">
-          
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-ink/60">Service Title</label>
-              <input value={title} onChange={e => setTitle(e.target.value)} type="text" placeholder="e.g. Knotless Braids" className="w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-[14px] text-ink outline-none focus:border-brand-700" />
-            </div>
-            <div>
-              <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-ink/60">Category</label>
-              <select value={category} onChange={e => setCategory(e.target.value)} className="w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-[14px] text-ink outline-none focus:border-brand-700">
-                <option value="braids">Braids & Twists</option>
-                <option value="locs">Locs & Maintenance</option>
-                <option value="installs">Installs & Styling</option>
-                <option value="beauty">Beauty</option>
-              </select>
-            </div>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <div>
+            <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-1">Service Title</label>
+            <input required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none" />
           </div>
 
           <div>
-            <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-ink/60">Description</label>
-            <input value={description} onChange={e => setDescription(e.target.value)} type="text" placeholder="Brief detail" className="w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-[14px] text-ink outline-none focus:border-brand-700" />
+            <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-1">Category</label>
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-white border border-maple-900/20 px-3 py-2 font-sans text-[14px] outline-none focus:border-rust-500">
+              <option value="Studio">Studio</option>
+              <option value="Home Service">Home Service</option>
+              <option value="Bridal">Bridal</option>
+              <option value="Training">Training</option>
+            </select>
           </div>
 
-          {/* OPTIONS */}
           <div>
-            <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-ink/60">Options, Prices & Durations</label>
-            <div className="flex flex-col gap-3">
-              {options.map((option, i) => (
-                <div key={i} className="flex flex-col sm:flex-row gap-2 items-start sm:items-center bg-white p-3 sm:p-0 rounded-lg sm:bg-transparent border border-ink/10 sm:border-0">
-                  
-                  <input 
-                    value={option.name} 
-                    onChange={e => { const n = [...options]; n[i].name = e.target.value; setOptions(n); }} 
-                    type="text" 
-                    placeholder='Option (e.g. Small Waist)' 
-                    className="w-full sm:flex-1 rounded-md border border-ink/20 bg-white px-4 py-2 text-[13px] outline-none focus:border-brand-700" 
-                  />
-                  
-                  <div className="flex gap-2 w-full sm:w-auto">
-                    <div className="relative flex-1 sm:w-[90px]">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-ink/50">£</span>
-                      <input 
-                        value={option.price} 
-                        onChange={e => { const n = [...options]; n[i].price = e.target.value; setOptions(n); }} 
-                        type="number" 
-                        placeholder="Price" 
-                        className="w-full rounded-md border border-ink/20 bg-white pl-7 pr-3 py-2 text-[13px] outline-none focus:border-brand-700" 
-                      />
-                    </div>
-                    
-                    <select 
-                      value={option.duration} 
-                      onChange={e => { const n = [...options]; n[i].duration = e.target.value; setOptions(n); }} 
-                      className="flex-1 sm:w-[140px] rounded-md border border-ink/20 bg-white px-2 py-2 text-[12px] outline-none focus:border-brand-700"
-                    >
-                      <option value="30">30 Mins</option>
-                      <option value="60">1 Hour</option>
-                      <option value="90">1.5 Hours</option>
-                      <option value="120">2 Hours</option>
-                      <option value="150">2.5 Hours</option>
-                      <option value="180">3 Hours</option>
-                      <option value="210">3.5 Hours</option>
-                      <option value="240">4 Hours</option>
-                      <option value="270">4.5 Hours</option>
-                      <option value="300">5 Hours</option>
-                      <option value="330">5.5 Hours</option>
-                      <option value="360">6 Hours</option>
-                      <option value="420">7 Hours</option>
-                      <option value="480">8 Hours</option>
-                      <option value="540">9 Hours</option>
-                      <option value="600">10 Hours</option>
-                      <option value="660">11 Hours</option>
-                      <option value="720">12 Hours</option>
-                      <option value="780">13 Hours</option>
-                      <option value="840">14 Hours</option>
-                      <option value="900">15 Hours</option>
-                      <option value="960">16 Hours</option>
-                      <option value="1020">17 Hours</option>
-                      <option value="1080">18 Hours</option>
-                      <option value="1140">19 Hours</option>
-                      <option value="1200">20 Hours</option>
-                      <option value="1260">21 Hours</option>
-                      <option value="1320">22 Hours</option>
-                      <option value="1380">23 Hours</option>
-                      <option value="1440">24 Hours</option>
-                    </select>
-
-                    <button onClick={() => setOptions(options.filter((_, idx) => idx !== i))} className="text-ink/40 hover:text-red-500 px-2 shrink-0">✕</button>
-                  </div>
-                </div>
-              ))}
-              <button onClick={() => setOptions([...options, { name: "", price: "", duration: "60" }])} className="text-[11px] font-bold uppercase tracking-wider text-brand-700 text-left mt-2 hover:underline">+ Add Option</button>
-            </div>
+            <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-1">Base Price (₦)</label>
+            <input type="number" value={basePrice} onChange={(e) => setBasePrice(Number(e.target.value))} className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none" />
           </div>
 
-          {/* EXTRAS */}
-          <div className="bg-white p-4 rounded-xl border border-brand-100">
-            <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-brand-700">Add-ons / Extras</label>
-            <p className="text-[11px] text-muted mb-4">These apply to all options above.</p>
-            
-            <div className="flex flex-col gap-3">
-              {extras.map((extra, i) => (
-                <div key={i} className="flex flex-col sm:flex-row gap-2 items-start sm:items-center">
-                  <input value={extra.name} onChange={e => { const n = [...extras]; n[i].name = e.target.value; setExtras(n); }} type="text" placeholder='e.g. Boho Curls' className="flex-1 w-full rounded-md border border-ink/20 bg-[#FAF7FE] px-4 py-2 text-[13px] outline-none focus:border-brand-700" />
-                  
-                  <div className="flex gap-2 w-full sm:w-auto">
-                    <div className="relative flex-1 sm:w-[90px]">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-ink/50">£ Min</span>
-                      <input value={extra.minPrice} onChange={e => { const n = [...extras]; n[i].minPrice = e.target.value; setExtras(n); }} type="number" placeholder="30" className="w-full rounded-md border border-ink/20 bg-[#FAF7FE] pl-12 pr-2 py-2 text-[13px] outline-none focus:border-brand-700" />
-                    </div>
-                    <div className="relative flex-1 sm:w-[90px]">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-ink/50">£ Max</span>
-                      <input value={extra.maxPrice} onChange={e => { const n = [...extras]; n[i].maxPrice = e.target.value; setExtras(n); }} type="number" placeholder="40" className="w-full rounded-md border border-ink/20 bg-[#FAF7FE] pl-12 pr-2 py-2 text-[13px] outline-none focus:border-brand-700" />
-                    </div>
-                    <button onClick={() => setExtras(extras.filter((_, idx) => idx !== i))} className="text-ink/40 hover:text-red-500 px-2 shrink-0">✕</button>
-                  </div>
-                </div>
-              ))}
-              <button onClick={() => setExtras([...extras, { name: "", minPrice: "", maxPrice: "" }])} className="text-[11px] font-bold uppercase tracking-wider text-brand-700 text-left mt-2 hover:underline">+ Add Extra</button>
-            </div>
+          <div>
+            <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-1">Note (optional)</label>
+            <input value={note} onChange={(e) => setNote(e.target.value)} className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none" />
           </div>
 
-          <div className="flex items-center justify-between border-y border-ink/10 py-4">
-            <div>
-              <p className="text-[14px] font-semibold text-ink">Visible on Website</p>
+          {/* VARIANTS / OPTIONS */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60">Variants / Options</label>
+              <button type="button" onClick={addOption} className="font-brand text-[9px] font-bold uppercase tracking-wider text-rust-500">+ Add Option</button>
             </div>
-            <button onClick={() => setInStock(!inStock)} className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${inStock ? "bg-brand-700" : "bg-ink/20"}`}>
-              <span className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${inStock ? "translate-x-[22px]" : "translate-x-0.5"}`} />
-            </button>
+            {options.map((opt, i) => (
+              <div key={opt.id} className="flex gap-2 mb-2">
+                <input placeholder="Label (e.g. 1 Month)" value={opt.label} onChange={(e) => updateOption(i, "label", e.target.value)} className="flex-1 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]" />
+                <input type="number" placeholder="Price" value={opt.price} onChange={(e) => updateOption(i, "price", e.target.value)} className="w-24 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]" />
+                <button type="button" onClick={() => removeOption(i)} className="text-red-500 text-[12px] px-2">✕</button>
+              </div>
+            ))}
           </div>
 
-        </div>
+          {/* ADD-ONS */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60">Add-ons</label>
+              <button type="button" onClick={addAddOn} className="font-brand text-[9px] font-bold uppercase tracking-wider text-rust-500">+ Add Add-on</button>
+            </div>
+            {addOns.map((a, i) => (
+              <div key={a.id} className="flex gap-2 mb-2">
+                <input placeholder="Label (e.g. Gele Tying)" value={a.label} onChange={(e) => updateAddOn(i, "label", e.target.value)} className="flex-1 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]" />
+                <input type="number" placeholder="Price" value={a.price} onChange={(e) => updateAddOn(i, "price", e.target.value)} className="w-24 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]" />
+                <button type="button" onClick={() => removeAddOn(i)} className="text-red-500 text-[12px] px-2">✕</button>
+              </div>
+            ))}
+          </div>
 
-        <div className="p-6 pb-8 sm:pb-6 bg-white border-t border-ink/10 shrink-0">
-          <button onClick={handleSave} disabled={saving} className="w-full rounded-full bg-brand-700 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-white transition-all hover:bg-brand-900 disabled:opacity-50">
-            {saving ? "Saving..." : service ? "Save Changes" : "Create Service"}
+          <button type="submit" disabled={saving} className="mt-3 w-full bg-rust-500 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors disabled:opacity-40">
+            {saving ? "Saving..." : "Save Service"}
           </button>
-        </div>
-
+        </form>
       </div>
     </div>
   );
