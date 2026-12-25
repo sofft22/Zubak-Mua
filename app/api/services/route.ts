@@ -22,15 +22,26 @@ export async function POST(request: Request) {
     const db = getDb();
 
     const id = body.id || `svc-${Date.now()}`;
-    const payload = {
+    const numericBase = Number(body.basePrice) || 0;
+    const priceLabel =
+      body.priceLabel ||
+      (numericBase > 0 ? `₦${numericBase.toLocaleString()}` : "On request");
+
+    const values = {
       id,
       title: body.title,
       category: body.category,
-      basePrice: Number(body.basePrice) || 0,
-      priceLabel: body.priceLabel || `₦${(Number(body.basePrice) || 0).toLocaleString()}`,
+      basePrice: numericBase,
+      priceLabel,
       note: body.note || "",
-      options: typeof body.options === "string" ? body.options : JSON.stringify(body.options || []),
-      addOns: typeof body.addOns === "string" ? body.addOns : JSON.stringify(body.addOns || []),
+      options:
+        typeof body.options === "string"
+          ? body.options
+          : JSON.stringify(body.options || []),
+      addOns:
+        typeof body.addOns === "string"
+          ? body.addOns
+          : JSON.stringify(body.addOns || []),
       inStock: body.inStock ?? 1,
       sortOrder: Number(body.sortOrder) || 0,
     };
@@ -38,9 +49,9 @@ export async function POST(request: Request) {
     const existing = await db.select().from(services).where(eq(services.id, id));
 
     if (existing.length > 0) {
-      await db.update(services).set(payload).where(eq(services.id, id));
+      await db.update(services).set(values).where(eq(services.id, id));
     } else {
-      await db.insert(services).values(payload);
+      await db.insert(services).values(values);
     }
 
     return NextResponse.json({ success: true, id });
