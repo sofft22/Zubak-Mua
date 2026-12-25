@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 const GALLERY_IMAGES = [
   { src: "/hero-1.jpg", title: "Signature Bridal", fit: "object-cover object-[center_20%]" },
@@ -11,6 +12,8 @@ const GALLERY_IMAGES = [
   { src: "/gallery-2.jpg", title: "Timeless Look", fit: "object-cover object-[center_25%]" },
   { src: "/gallery-3.jpg", title: "Perfected Skin", fit: "object-cover object-[center_20%]" },
 ];
+
+const INSTAGRAM_URL = "https://instagram.com/zabak_mua";
 
 export function Gallery() {
   const [activeImage, setActiveImage] = useState<string | null>(null);
@@ -35,14 +38,30 @@ export function Gallery() {
     >
       <div className="mx-auto max-w-5xl">
 
-        {/* HEADER */}
-        <div className="mb-8 md:mb-10 text-center">
-          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-2 font-semibold">
-            Portfolio
-          </p>
-          <h2 className="font-serif text-[34px] sm:text-[44px] md:text-[50px] text-maple-900 leading-tight font-medium">
-            The Style <span className="italic text-rust-500">Edit</span>
-          </h2>
+        {/* HEADER WITH VIEW FULL PORTFOLIO LINK */}
+        <div className="mb-8 md:mb-10 flex flex-col items-center text-center gap-4">
+          <div>
+            <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-2 font-semibold">
+              Portfolio
+            </p>
+            <h2 className="font-serif text-[34px] sm:text-[44px] md:text-[50px] text-maple-900 leading-tight font-medium">
+              The Style <span className="italic text-rust-500">Edit</span>
+            </h2>
+          </div>
+
+          <Link
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 font-brand text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 hover:text-rust-500 transition-colors"
+          >
+            <span className="border-b border-maple-900/40 pb-0.5 group-hover:border-rust-500 transition-colors">
+              View Full Portfolio
+            </span>
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
         </div>
 
         <div className="flex flex-col gap-2 md:gap-2.5">
