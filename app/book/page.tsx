@@ -54,6 +54,14 @@ function minutesToTime(mins: number) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
+function formatTime12(t: string) {
+  if (!t) return "";
+  const [h, m] = t.split(":").map(Number);
+  const suffix = h >= 12 ? "PM" : "AM";
+  const hour12 = h % 12 || 12;
+  return `${hour12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
 function BookingExperience() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
@@ -87,7 +95,6 @@ function BookingExperience() {
   const [notes, setNotes] = useState("");
   const [agreed, setAgreed] = useState(false);
 
-  // Availability / slots state
   const [slots, setSlots] = useState<string[]>([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [dayClosed, setDayClosed] = useState(false);
@@ -101,7 +108,8 @@ function BookingExperience() {
     setLegalModalOpen(true);
   };
 
-  // FETCH SERVICES
+  const todayStr = new Date().toISOString().split("T")[0];
+
   useEffect(() => {
     fetch("/api/services")
       .then((res) => res.json())
@@ -151,7 +159,6 @@ function BookingExperience() {
     setSelectedAddOns([]);
   }, [serviceId, currentService?.id]);
 
-  // FETCH AVAILABILITY & COMPUTE SLOTS WHEN DATE OR SERVICE CHANGES
   useEffect(() => {
     if (!date) {
       setSlots([]);
@@ -161,10 +168,17 @@ function BookingExperience() {
       return;
     }
 
+    if (date < todayStr) {
+      setSlots([]);
+      setDayClosed(false);
+      setTime("");
+      setAvailabilityNote("Past dates cannot be booked. Please choose today or a future date.");
+      return;
+    }
+
     const serviceDuration = currentService?.duration || 120;
     const blocksSlot = currentService?.blocksSlot !== 0;
 
-    // For Training (no slot blocking), just let them pick a time
     if (!blocksSlot) {
       setSlots([]);
       setDayClosed(false);
@@ -182,10 +196,9 @@ function BookingExperience() {
         const exception = data?.exception || null;
         const existingBookings = data?.bookings || [];
 
-        const dayOfWeek = new Date(`${date}T00:00:00`).getDay(); // 0 = Sun
+        const dayOfWeek = new Date(`${date}T00:00:00`).getDay();
         const schedule = weekly.find((w: any) => Number(w.id) === dayOfWeek);
 
-        // Check exception or schedule closed
         let isClosed = false;
         let openStart = "09:00";
         let openEnd = "18:00";
@@ -216,12 +229,11 @@ function BookingExperience() {
 
         setDayClosed(false);
 
-        // Generate candidate slots in 30-minute steps
         const startMin = timeToMinutes(openStart);
         const endMin = timeToMinutes(openEnd);
 
         const occupied = existingBookings
-          .filter((b: any) => b.status !== "Cancelled")
+          .filter((b: any) => b.status !== "Cancelled" && b.status !== "Declined")
           .map((b: any) => ({
             start: timeToMinutes(b.startTime || "00:00"),
             end: b.endTime
@@ -231,13 +243,11 @@ function BookingExperience() {
 
         const available: string[] = [];
         for (let t = startMin; t + serviceDuration <= endMin; t += 30) {
-          const slotStart = t;
-          const slotEnd = t + serviceDuration;
           const conflict = occupied.some(
-            (o) => slotStart < o.end && slotEnd > o.start
+            (o) => t < o.end && t + serviceDuration > o.start
           );
           if (!conflict) {
-            available.push(minutesToTime(slotStart));
+            available.push(minutesToTime(t));
           }
         }
 
@@ -250,7 +260,7 @@ function BookingExperience() {
         setAvailabilityNote("Could not load availability. Try another date.");
       })
       .finally(() => setSlotsLoading(false));
-  }, [date, currentService?.id, currentService?.duration, currentService?.blocksSlot]);
+  }, [date, currentService?.id, currentService?.duration, currentService?.blocksSlot, todayStr]);
 
   const basePrice = currentVariant
     ? currentVariant.price
@@ -277,6 +287,10 @@ function BookingExperience() {
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!agreed || !currentService) return;
+    if (date < todayStr) {
+      setAvailabilityNote("Past dates cannot be booked.");
+      return;
+    }
 
     const addonLabels = selectedAddOns
       .map((id) => {
@@ -510,6 +524,7 @@ function BookingExperience() {
                 <input
                   type="date"
                   required
+                  min={todayStr}
                   value={date}
                   onChange={(e) => {
                     setDate(e.target.value);
@@ -517,17 +532,23 @@ function BookingExperience() {
                   }}
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
                 />
+                <p className="mt-1 font-sans text-[11px] text-maple-900/45">
+                  Past dates are disabled
+                </p>
               </div>
 
-              {/* TIME: slot picker once date is selected, or plain time for Training */}
               <div>
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
-                  Preferred Time
+                  Available Time Slots
                 </label>
 
                 {!date ? (
                   <p className="font-sans text-[13px] text-maple-900/45 py-2">
                     Pick a date first
+                  </p>
+                ) : date < todayStr ? (
+                  <p className="font-sans text-[13px] text-red-600 py-2">
+                    Past date not allowed
                   </p>
                 ) : currentService?.blocksSlot === 0 ? (
                   <input
@@ -539,14 +560,14 @@ function BookingExperience() {
                   />
                 ) : slotsLoading ? (
                   <p className="font-sans text-[13px] text-maple-900/45 py-2">
-                    Checking available slots...
+                    Loading available slots...
                   </p>
                 ) : dayClosed ? (
                   <p className="font-sans text-[13px] text-red-600 py-2">
-                    Closed
+                    Closed on this day
                   </p>
                 ) : slots.length > 0 ? (
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="grid grid-cols-3 gap-2 pt-1 max-h-[180px] overflow-y-auto pr-1">
                     {slots.map((s) => {
                       const active = time === s;
                       return (
@@ -554,20 +575,20 @@ function BookingExperience() {
                           type="button"
                           key={s}
                           onClick={() => setTime(s)}
-                          className={`px-3 py-1.5 border font-sans text-[12.5px] transition-all ${
+                          className={`py-2 border font-sans text-[12.5px] text-center transition-all ${
                             active
                               ? "border-rust-500 bg-rust-500 text-cream font-semibold"
                               : "border-maple-900/20 bg-cream text-maple-900 hover:border-rust-500"
                           }`}
                         >
-                          {s}
+                          {formatTime12(s)}
                         </button>
                       );
                     })}
                   </div>
                 ) : (
                   <p className="font-sans text-[13px] text-red-600 py-2">
-                    No slots available
+                    No slots available for this date
                   </p>
                 )}
               </div>
@@ -705,7 +726,7 @@ function BookingExperience() {
 
             <button
               type="submit"
-              disabled={!agreed || !currentService}
+              disabled={!agreed || !currentService || !date || !time || date < todayStr}
               className="w-full bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
               Send Booking & Receipt on WhatsApp
