@@ -47,7 +47,6 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 40000,
     priceLabel: "₦40,000",
-    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 10000 },
       { id: "change-look", label: "Change of Look", price: 20000 },
@@ -60,7 +59,6 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 30000,
     priceLabel: "₦30,000",
-    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 10000 },
       { id: "change-look", label: "Change of Look", price: 20000 },
@@ -73,7 +71,6 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 70000,
     priceLabel: "₦70,000",
-    note: "Home service for 2 persons. You save ₦10,000.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 20000 },
       { id: "distant", label: "Distant Area Fee", price: 10000 },
@@ -85,7 +82,6 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 50000,
     priceLabel: "₦50,000",
-    note: "Home service for 2 persons by studio artist. You save ₦10,000.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 20000 },
       { id: "distant", label: "Distant Area Fee", price: 10000 },
@@ -97,7 +93,6 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 100000,
     priceLabel: "₦100,000",
-    note: "Group booking for 3 persons. You save ₦20,000.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 30000 },
       { id: "distant", label: "Distant Area Fee", price: 10000 },
@@ -226,8 +221,6 @@ function BookingExperience() {
   const [location, setLocation] = useState("");
   const [notes, setNotes] = useState("");
   const [agreed, setAgreed] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalType, setLegalType] = useState<"policies" | "privacy" | null>(null);
@@ -261,7 +254,10 @@ function BookingExperience() {
     );
   };
 
-  const buildWhatsAppMessage = () => {
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!agreed) return;
+
     const addonLabels = selectedAddOns
       .map((id) => {
         const a = currentService.addOns?.find((x) => x.id === id);
@@ -270,99 +266,23 @@ function BookingExperience() {
       .filter(Boolean)
       .join(", ");
 
-    return encodeURIComponent(
-      `Hi Zabak Mua! Here are my booking details and payment receipt:\n\n` +
-        `• Service: ${currentService.name}${currentVariant ? ` (${currentVariant.label})` : ""}\n` +
-        `• Add-ons: ${addonLabels || "None"}\n` +
-        `• Date & Time: ${date} at ${time}\n` +
-        `• Total: ${formatNaira(total)} | 50% Deposit: ${formatNaira(deposit)}\n\n` +
-        `Client Details:\n` +
-        `• Name: ${name}\n` +
-        `• Number: ${phone}\n` +
-        `• Detailed Location: ${location || "N/A (Studio)"}\n` +
-        `• Note for Artist: ${notes || "None"}\n\n` +
-        `I am sending the receipt right here on WhatsApp.\n` +
-        `Transfer to: 1487778976 — ACCESS BANK — Akanbi Zainab Bukola`
+    const message =
+      `Hi Zabak Mua, I'd like to book and I'm sending my deposit receipt.\n\n` +
+      `Service: ${currentService.name}${currentVariant ? ` (${currentVariant.label})` : ""}\n` +
+      `Add-ons: ${addonLabels || "None"}\n` +
+      `Date & Time: ${date} at ${time}\n` +
+      `Total: ${formatNaira(total)}\n` +
+      `50% Deposit: ${formatNaira(deposit)}\n\n` +
+      `Name: ${name}\n` +
+      `Number: ${phone}\n` +
+      `Location: ${location || "Studio"}\n` +
+      `Note: ${notes || "None"}`;
+
+    window.open(
+      `https://wa.me/2349094471401?text=${encodeURIComponent(message)}`,
+      "_blank"
     );
   };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!agreed) return;
-    setSubmitting(true);
-
-    try {
-      await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service: serviceId,
-          variant: variantId,
-          addOns: selectedAddOns,
-          total,
-          deposit,
-          date,
-          time,
-          name,
-          phone,
-          location,
-          notes,
-          depositAgreed: true,
-        }),
-      });
-      setSubmitted(true);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  if (submitted) {
-    return (
-      <div className="mx-auto max-w-xl text-center bg-cream border border-maple-900/10 p-10 md:p-14 my-16">
-        <div className="mx-auto w-12 h-12 rounded-full bg-rust-500 text-cream flex items-center justify-center mb-6">
-          <Check className="w-5 h-5" />
-        </div>
-        <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 mb-2 font-semibold">
-          Almost Done
-        </p>
-        <h2 className="font-serif text-[34px] md:text-[40px] text-maple-900 mb-4 font-medium">
-          Send your <span className="italic text-rust-500">receipt.</span>
-        </h2>
-        <p className="font-sans text-[14px] text-maple-900/75 leading-[1.8] mb-6">
-          Your booking details are ready. Transfer your 50% deposit ({formatNaira(deposit)}) and tap the button below to send your receipt directly to Zabak Mua on WhatsApp.
-        </p>
-
-        <div className="bg-background border border-maple-900/15 p-5 text-left font-sans text-[13px] text-maple-900/85 leading-relaxed mb-8">
-          <p className="font-brand text-[9px] uppercase tracking-[0.2em] text-rust-500 font-semibold mb-2">
-            Bank Details
-          </p>
-          <p><strong>Bank:</strong> ACCESS BANK</p>
-          <p><strong>Account Number:</strong> 1487778976</p>
-          <p><strong>Account Name:</strong> Akanbi Zainab Bukola</p>
-          <p><strong>Amount:</strong> {formatNaira(deposit)}</p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row justify-center gap-3">
-          <a
-            href={`https://wa.me/2349094471401?text=${buildWhatsAppMessage()}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-rust-500 px-8 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors"
-          >
-            Open WhatsApp & Send Receipt
-          </a>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center border border-maple-900/25 px-8 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 hover:bg-cream transition-colors"
-          >
-            Back to Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto max-w-6xl px-5 md:px-10 pb-16">
@@ -431,11 +351,6 @@ function BookingExperience() {
                         </span>
                       )}
                     </div>
-                    {item.note && (
-                      <span className="block font-sans text-[12px] text-maple-900/65 leading-snug mt-2">
-                        {item.note}
-                      </span>
-                    )}
                     <span className="block font-brand text-[11px] font-bold text-rust-500 mt-2.5">
                       {item.priceLabel}
                     </span>
@@ -445,7 +360,7 @@ function BookingExperience() {
             </div>
           </section>
 
-          {/* 03 · OPTIONS & ADD-ONS */}
+          {/* 03 · OPTIONS */}
           {(currentService.variants?.length || currentService.addOns?.length) ? (
             <section className="pb-9 border-b border-maple-900/15">
               <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold mb-5">
@@ -511,10 +426,10 @@ function BookingExperience() {
             </section>
           ) : null}
 
-          {/* 04 · DATE & DETAILS */}
-          <section className="pb-9 border-b border-maple-900/15">
+          {/* 04 · DETAILS */}
+          <section>
             <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold mb-5">
-              04 · Date & Details
+              04 · Your Details
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
@@ -580,7 +495,7 @@ function BookingExperience() {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="House address / estate / landmark (for home service only)"
+                  placeholder="House address / estate / landmark"
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
                 />
               </div>
@@ -593,34 +508,10 @@ function BookingExperience() {
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Occasion, inspiration, skin sensitivities, or special requests..."
+                  placeholder="Occasion, inspiration, skin sensitivities..."
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors resize-none"
                 />
               </div>
-            </div>
-          </section>
-
-          {/* 05 · PAYMENT INSTRUCTIONS */}
-          <section>
-            <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold mb-5">
-              05 · Payment
-            </p>
-
-            <div className="bg-cream border border-maple-900/15 p-6 md:p-7">
-              <p className="font-brand text-[9px] uppercase tracking-[0.22em] text-rust-500 font-semibold mb-3">
-                Transfer 50% Deposit To
-              </p>
-              <div className="font-sans text-[14.5px] text-maple-900 leading-[1.9]">
-                <p><strong>Account Number:</strong> 1487778976</p>
-                <p><strong>Bank:</strong> ACCESS BANK</p>
-                <p><strong>Account Name:</strong> Akanbi Zainab Bukola</p>
-                <p className="mt-3 pt-3 border-t border-maple-900/10 font-brand text-[12px] font-bold text-rust-500">
-                  Deposit Amount: {formatNaira(deposit)}
-                </p>
-              </div>
-              <p className="font-sans text-[12px] text-maple-900/65 leading-relaxed mt-4">
-                After transferring, send your receipt directly to Zabak Mua on WhatsApp using the button below.
-              </p>
             </div>
           </section>
 
@@ -629,7 +520,7 @@ function BookingExperience() {
         {/* RIGHT: SUMMARY — DESKTOP SIDE STICKY, MOBILE FULL-BLEED */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <form
-            onSubmit={handleSubmit}
+            onSubmit={handleWhatsAppSubmit}
             className="bg-maple-900 text-cream lg:border lg:border-khaki-500/20 w-screen relative left-1/2 -translate-x-1/2 lg:w-auto lg:left-0 lg:translate-x-0 px-7 py-12 lg:p-10"
           >
             <p className="font-brand text-[9px] uppercase tracking-[0.32em] text-khaki-500 mb-2">
@@ -663,12 +554,6 @@ function BookingExperience() {
                   </div>
                 );
               })}
-
-              {(!date || !time) && (
-                <p className="text-[11px] text-khaki-500/75 italic pt-1">
-                  Fill in your date & time above.
-                </p>
-              )}
             </div>
 
             {/* TOTALS */}
@@ -687,10 +572,10 @@ function BookingExperience() {
               </div>
             </div>
 
-            {/* BANK DETAILS MINI */}
-            <div className="py-5 border-b border-khaki-500/15 font-sans text-[11.5px] text-khaki-100/75 leading-relaxed">
+            {/* BANK DETAILS */}
+            <div className="py-5 border-b border-khaki-500/15 font-sans text-[12px] text-khaki-100/80 leading-relaxed">
               <p className="font-brand text-[9px] uppercase tracking-[0.2em] text-khaki-500 mb-1.5">
-                Bank Transfer
+                Transfer Deposit To
               </p>
               <p>1487778976 · ACCESS BANK</p>
               <p>Akanbi Zainab Bukola</p>
@@ -720,34 +605,24 @@ function BookingExperience() {
               </span>
             </label>
 
-            {/* PRIMARY CTA: SUBMIT FORM */}
+            {/* SINGLE CTA */}
             <button
               type="submit"
-              disabled={!agreed || submitting}
+              disabled={!agreed}
               className="w-full bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
-              {submitting ? "Sending Request..." : "Request Reservation"}
+              Send Booking & Receipt on WhatsApp
             </button>
 
-            {/* DIRECT WHATSAPP RECEIPT BUTTON */}
-            <a
-              href={`https://wa.me/2349094471401?text=${buildWhatsAppMessage()}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 w-full inline-flex items-center justify-center border border-khaki-500/40 py-3.5 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-cream hover:bg-cream/10 transition-colors"
-            >
-              Send Receipt & Details on WhatsApp
-            </a>
-
-            <p className="mt-5 text-center font-sans text-[11px] text-khaki-100/55">
-              Receipts are sent directly in WhatsApp chat.
+            <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/55 leading-relaxed">
+              Attach your transfer receipt in the WhatsApp chat.
             </p>
           </form>
         </div>
 
       </div>
 
-      {/* TERMS & CONDITIONS MODAL */}
+      {/* TERMS MODAL */}
       <LegalModal
         isOpen={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}
