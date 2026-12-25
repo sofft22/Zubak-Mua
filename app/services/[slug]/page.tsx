@@ -149,9 +149,9 @@ export default function ServiceSubcategoryPage() {
   return (
     <main className="w-full bg-background text-maple-900 min-h-screen">
 
-      {/* EDITORIAL HEADER */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 px-6 md:px-10 border-b border-maple-900/10">
-        <div className="mx-auto max-w-5xl">
+      {/* CENTERED EDITORIAL HEADER */}
+      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-6 md:px-10 border-b border-maple-900/10">
+        <div className="mx-auto max-w-4xl flex flex-col items-center text-center">
           <Link
             href="/services"
             className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.22em] text-maple-900/60 hover:text-rust-500 transition-colors mb-8"
@@ -163,7 +163,7 @@ export default function ServiceSubcategoryPage() {
           <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
             {category.eyebrow}
           </p>
-          <h1 className="font-serif text-[44px] sm:text-[58px] md:text-[68px] leading-[1.02] font-medium">
+          <h1 className="font-serif text-[44px] sm:text-[58px] md:text-[72px] leading-[1.02] font-medium">
             {category.title}
           </h1>
           <p className="font-sans mt-5 max-w-xl text-[15px] md:text-[16px] text-maple-900/75 leading-[1.8]">
@@ -181,7 +181,6 @@ export default function ServiceSubcategoryPage() {
               key={item.id}
               className="border-b border-maple-900/15 py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start"
             >
-              {/* TITLE + DESCRIPTION */}
               <div className="md:col-span-7">
                 <h2 className="font-serif text-[26px] md:text-[34px] text-maple-900 leading-[1.1] font-medium mb-3">
                   {item.name}
@@ -204,7 +203,6 @@ export default function ServiceSubcategoryPage() {
                 )}
               </div>
 
-              {/* PRICE + BOOK CTA */}
               <div className="md:col-span-5 flex md:flex-col md:items-end items-center justify-between gap-4 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-maple-900/10 md:pl-8">
                 <span className="font-brand text-[20px] md:text-[22px] font-bold text-rust-500 text-right">
                   {item.price}
