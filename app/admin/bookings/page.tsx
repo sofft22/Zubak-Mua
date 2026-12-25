@@ -73,7 +73,7 @@ export default function AdminBookingsPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-10 min-h-screen bg-background">
 
-      {/* HEADER */}
+      {/* HEADER + FILTER BAR */}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-maple-900/10 pb-6">
         <div>
           <p className="font-brand text-[10px] font-bold uppercase tracking-[0.25em] text-rust-500">
@@ -83,11 +83,10 @@ export default function AdminBookingsPage() {
             Bookings
           </h1>
           <p className="mt-1.5 font-sans text-[13px] text-maple-900/60">
-            Review requests, approve to lock the slot, or decline to free it.
+            Approve to lock the slot, or decline to free it.
           </p>
         </div>
 
-        {/* CLEAN FILTER BAR */}
         <div className="flex flex-wrap gap-2">
           {(["All", "Pending", "Confirmed", "Declined"] as FilterStatus[]).map((tab) => (
             <button
@@ -136,32 +135,34 @@ export default function AdminBookingsPage() {
             const status = b.status || "Pending";
 
             return (
-              <div
+              <article
                 key={b.id}
-                className="bg-cream border border-maple-900/10 p-6 md:p-7 flex flex-col gap-5"
+                className="bg-cream border border-maple-900/15 p-6 md:p-8 flex flex-col gap-6"
               >
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
-                  {/* DATE + DETAILS */}
-                  <div className="flex items-start gap-4">
-                    <div className="flex flex-col items-center justify-center h-16 w-16 bg-khaki-100 shrink-0 border border-maple-900/10">
-                      <span className="font-brand text-[9px] font-bold uppercase text-rust-500">
+                {/* TOP ROW: DATE + SERVICE + ACTIONS */}
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+
+                  <div className="flex items-start gap-5">
+                    {/* DATE BADGE */}
+                    <div className="flex flex-col items-center justify-center h-16 w-16 bg-background border border-maple-900/15 shrink-0">
+                      <span className="font-brand text-[9px] font-bold uppercase tracking-wider text-rust-500">
                         {b.date
                           ? new Date(`${b.date}T00:00:00`).toLocaleDateString("en-GB", {
                               month: "short",
                             })
                           : "—"}
                       </span>
-                      <span className="font-serif text-[22px] text-maple-900 leading-none mt-1">
+                      <span className="font-serif text-[24px] text-maple-900 leading-none mt-1">
                         {b.date ? new Date(`${b.date}T00:00:00`).getDate() : "—"}
                       </span>
                     </div>
 
+                    {/* TITLE + CLIENT */}
                     <div>
-                      <h3 className="font-serif text-[22px] text-maple-900 font-medium leading-snug">
+                      <h3 className="font-serif text-[24px] text-maple-900 font-medium leading-snug">
                         {b.serviceName}
                         {b.variant ? ` — ${b.variant}` : ""}
                       </h3>
-
                       <p className="font-sans text-[13.5px] text-maple-900/75 mt-1">
                         {b.customerName} ·{" "}
                         <a
@@ -173,25 +174,6 @@ export default function AdminBookingsPage() {
                           {b.phone}
                         </a>
                       </p>
-
-                      <div className="flex flex-wrap items-center gap-2 mt-2.5">
-                        <span className="bg-khaki-100 px-2.5 py-1 font-sans text-[11.5px] text-maple-900">
-                          {b.startTime}
-                          {b.endTime ? ` – ${b.endTime}` : ""}
-                        </span>
-
-                        <span
-                          className={`px-2.5 py-1 font-brand text-[9px] font-bold uppercase tracking-wider ${
-                            status === "Confirmed"
-                              ? "bg-green-100 text-green-800"
-                              : status === "Declined" || status === "Cancelled"
-                              ? "bg-red-100 text-red-700"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
-                        >
-                          {status}
-                        </span>
-                      </div>
                     </div>
                   </div>
 
@@ -205,7 +187,7 @@ export default function AdminBookingsPage() {
                         Approve
                       </button>
                     )}
-                    {status !== "Declined" && status !== "Cancelled" && (
+                    {status !== "Declined" && (
                       <button
                         onClick={() => updateStatus(b.id, "Declined")}
                         className="rounded-none border border-maple-900/25 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-maple-900 hover:bg-khaki-100 transition-colors"
@@ -222,8 +204,28 @@ export default function AdminBookingsPage() {
                   </div>
                 </div>
 
-                {/* EXTRA DETAILS */}
-                <div className="pt-4 border-t border-maple-900/10 grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans text-[13px] text-maple-900/80">
+                {/* MIDDLE STRIP: TIME + STATUS */}
+                <div className="flex flex-wrap items-center gap-2.5 pb-5 border-b border-maple-900/10">
+                  <span className="bg-background border border-maple-900/15 px-3 py-1 font-sans text-[12px] text-maple-900">
+                    {b.startTime}
+                    {b.endTime ? ` – ${b.endTime}` : ""}
+                  </span>
+
+                  <span
+                    className={`px-3 py-1 font-brand text-[9px] font-bold uppercase tracking-[0.16em] ${
+                      status === "Confirmed"
+                        ? "bg-rust-500/15 text-rust-700"
+                        : status === "Declined"
+                        ? "bg-red-100 text-red-700"
+                        : "bg-khaki-100 text-maple-900/75"
+                    }`}
+                  >
+                    {status}
+                  </span>
+                </div>
+
+                {/* DETAILS GRID */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 font-sans text-[13.5px] text-maple-900/85">
                   {parsedAddons.length > 0 && (
                     <div>
                       <span className="block font-brand text-[9px] uppercase tracking-[0.18em] text-maple-900/50 mb-1">
@@ -272,7 +274,7 @@ export default function AdminBookingsPage() {
                     </div>
                   )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
