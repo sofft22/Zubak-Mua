@@ -3,7 +3,8 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Check, ArrowLeft, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { Check, Sparkles } from "lucide-react";
 
 type AddOn = { id: string; label: string; price: number };
 type Variant = { id: string; label: string; price: number };
@@ -221,7 +222,7 @@ function BookingExperience() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-xl text-center bg-cream border border-maple-900/10 p-10 md:p-14">
+      <div className="mx-auto max-w-xl text-center bg-cream border border-maple-900/10 p-10 md:p-14 my-16">
         <div className="mx-auto w-12 h-12 rounded-full bg-rust-500 text-cream flex items-center justify-center mb-6">
           <Check className="w-5 h-5" />
         </div>
@@ -246,31 +247,29 @@ function BookingExperience() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-6xl px-5 md:px-10 pb-20">
 
-      <Link
-        href="/services"
-        className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-maple-900/60 hover:text-rust-500 transition-colors mb-8"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" />
-        Back to Services
-      </Link>
+      {/* SECTIONED FLOW */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* LEFT COLUMN: STEPS 01 & 02 */}
+        <div className="lg:col-span-7 flex flex-col gap-14">
 
-        {/* LEFT */}
-        <div className="lg:col-span-7 flex flex-col gap-12">
-
-          <div>
-            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
-              01 · Choose Experience
-            </p>
-            <h2 className="font-serif text-[28px] md:text-[36px] text-maple-900 font-medium mb-6">
-              Select your <span className="italic text-rust-500">service</span>
-            </h2>
+          {/* ================= STEP 01 ================= */}
+          <section className="pb-12 border-b border-maple-900/15">
+            <div className="flex items-baseline justify-between gap-4 mb-6">
+              <div>
+                <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-1.5">
+                  01 · Choose Experience
+                </p>
+                <h2 className="font-serif text-[30px] md:text-[38px] text-maple-900 leading-[1.06] font-medium">
+                  Select your <span className="italic text-rust-500">service</span>
+                </h2>
+              </div>
+            </div>
 
             {/* CATEGORY TABS */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap gap-2 mb-7">
               {CATEGORIES.map((cat) => (
                 <button
                   type="button"
@@ -322,7 +321,7 @@ function BookingExperience() {
 
             {/* VARIANTS */}
             {currentService.variants && currentService.variants.length > 0 && (
-              <div className="mt-6 pt-6 border-t border-maple-900/10">
+              <div className="mt-7 pt-6 border-t border-maple-900/10">
                 <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-maple-900/60 mb-3">
                   Select Duration / Sessions
                 </p>
@@ -350,7 +349,7 @@ function BookingExperience() {
 
             {/* ADD-ONS */}
             {currentService.addOns && currentService.addOns.length > 0 && (
-              <div className="mt-6 pt-6 border-t border-maple-900/10">
+              <div className="mt-7 pt-6 border-t border-maple-900/10">
                 <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-maple-900/60 mb-3">
                   Enhance Your Experience (Optional)
                 </p>
@@ -379,18 +378,20 @@ function BookingExperience() {
                 </div>
               </div>
             )}
-          </div>
+          </section>
 
-          {/* DETAILS */}
-          <div>
-            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
-              02 · Your Details
-            </p>
-            <h2 className="font-serif text-[28px] md:text-[36px] text-maple-900 font-medium mb-6">
-              When & <span className="italic text-rust-500">who?</span>
-            </h2>
+          {/* ================= STEP 02 ================= */}
+          <section>
+            <div className="mb-7">
+              <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-1.5">
+                02 · Your Details
+              </p>
+              <h2 className="font-serif text-[30px] md:text-[38px] text-maple-900 leading-[1.06] font-medium">
+                When & <span className="italic text-rust-500">who?</span>
+              </h2>
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
               <div>
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
                   Full Name
@@ -458,94 +459,119 @@ function BookingExperience() {
                 />
               </div>
             </div>
-          </div>
+          </section>
 
         </div>
 
-        {/* STICKY SUMMARY */}
+        {/* ================= STEP 03 · SUMMARY ================= */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <form onSubmit={handleSubmit} className="bg-maple-900 text-cream p-7 md:p-9 border border-khaki-500/20">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-maple-900 text-cream p-7 md:p-9 border border-khaki-500/25"
+          >
+            <div className="flex items-center justify-between gap-4 mb-1">
+              <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold">
+                03 · Reservation Summary
+              </p>
+              <span className="font-brand text-[9px] uppercase tracking-[0.2em] text-khaki-500/70">
+                {selectedAddOns.length > 0
+                  ? `${selectedAddOns.length} add-on${selectedAddOns.length > 1 ? "s" : ""}`
+                  : "Base"}
+              </span>
+            </div>
 
-            <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-1">
-              Reservation Summary
-            </p>
-            <h3 className="font-serif text-[26px] md:text-[30px] font-medium mb-6">
+            <h3 className="font-serif text-[30px] md:text-[34px] leading-[1.05] font-medium mb-8">
               Your <span className="italic text-rust-500">Experience</span>
             </h3>
 
-            <div className="flex flex-col gap-3 pb-6 border-b border-khaki-500/20 font-sans text-[13.5px] text-khaki-100/90">
-              <div className="flex justify-between gap-4">
-                <span>
+            {/* LINE ITEMS */}
+            <div className="flex flex-col gap-3.5 pb-7 border-b border-khaki-500/20 font-sans text-[14px] text-khaki-100/90">
+              <div className="flex justify-between gap-4 items-start">
+                <span className="leading-snug">
                   {currentService.name}
                   {currentVariant ? ` (${currentVariant.label})` : ""}
                 </span>
-                <span className="shrink-0">{formatNaira(basePrice)}</span>
+                <span className="font-brand text-[13px] font-semibold shrink-0 pt-0.5">
+                  {formatNaira(basePrice)}
+                </span>
               </div>
 
               {selectedAddOns.map((id) => {
                 const addon = currentService.addOns?.find((a) => a.id === id);
                 if (!addon) return null;
                 return (
-                  <div key={id} className="flex justify-between text-khaki-100/75">
+                  <div key={id} className="flex justify-between text-khaki-100/70">
                     <span>+ {addon.label}</span>
-                    <span className="shrink-0">{formatNaira(addon.price)}</span>
+                    <span className="font-brand text-[12px] shrink-0">
+                      +{formatNaira(addon.price)}
+                    </span>
                   </div>
                 );
               })}
 
               {(!date || !time) && (
-                <p className="text-[11px] text-khaki-500/80 italic pt-2">
+                <p className="text-[11.5px] text-khaki-500/80 italic pt-2">
                   Fill in your date & time to complete the reservation.
                 </p>
               )}
             </div>
 
-            <div className="py-6 flex flex-col gap-2 border-b border-khaki-500/20">
-              <div className="flex justify-between font-sans text-[14px] text-khaki-100/80">
+            {/* TOTALS */}
+            <div className="py-7 flex flex-col gap-3 border-b border-khaki-500/20">
+              <div className="flex justify-between items-baseline font-sans text-[14px] text-khaki-100/75">
                 <span>Total</span>
                 <span>{formatNaira(total)}</span>
               </div>
-              <div className="flex justify-between font-brand text-[15px] font-bold text-rust-500">
-                <span>50% Deposit Due</span>
-                <span>{formatNaira(deposit)}</span>
+              <div className="flex justify-between items-baseline">
+                <span className="font-brand text-[11px] font-bold uppercase tracking-[0.18em] text-rust-500">
+                  50% Deposit Due
+                </span>
+                <span className="font-serif text-[28px] md:text-[32px] font-medium text-rust-500 leading-none">
+                  {formatNaira(deposit)}
+                </span>
               </div>
             </div>
 
-            <label className="flex items-start gap-3 cursor-pointer my-6">
+            {/* POLICY CHECKBOX */}
+            <label className="flex items-start gap-3 cursor-pointer my-7">
               <input
                 type="checkbox"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-1 accent-rust-500"
+                className="mt-1 accent-rust-500 w-4 h-4"
               />
-              <span className="font-sans text-[11.5px] text-khaki-100/80 leading-relaxed">
+              <span className="font-sans text-[12px] text-khaki-100/80 leading-relaxed">
                 I understand the 50% deposit is non-refundable and I agree to the{" "}
-                <Link href="/#faq" className="text-cream underline underline-offset-2">
+                <Link
+                  href="/#faq"
+                  className="text-cream underline underline-offset-2 hover:text-rust-500 transition-colors"
+                >
                   booking terms
-                </Link>.
+                </Link>
+                .
               </span>
             </label>
 
+            {/* CTA */}
             <button
               type="submit"
               disabled={!agreed || submitting}
-              className="w-full bg-rust-500 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full bg-rust-500 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.22em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
-              {submitting ? "Sending..." : "Request Reservation"}
+              {submitting ? "Sending Request..." : "Request Reservation"}
             </button>
 
-            <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/60">
+            <p className="mt-5 text-center font-sans text-[11.5px] text-khaki-100/60">
               Or message us directly on{" "}
               <a
                 href="https://wa.me/2349094471401"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-rust-500 underline underline-offset-4"
+                className="text-rust-500 underline underline-offset-4 hover:text-cream transition-colors"
               >
                 WhatsApp
               </a>
             </p>
-
           </form>
         </div>
 
@@ -556,22 +582,36 @@ function BookingExperience() {
 
 export default function BookPage() {
   return (
-    <main className="w-full bg-background text-maple-900 min-h-screen py-24 md:py-32 px-5 md:px-10">
-      <div className="mx-auto max-w-5xl text-center mb-14 md:mb-20">
-        <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.35em] text-rust-500 mb-4 font-semibold">
-          Booking
-        </p>
-        <h1 className="font-serif text-[42px] sm:text-[56px] md:text-[68px] leading-[1.05] font-medium">
-          Book Your <span className="italic text-rust-500">Experience</span>
-        </h1>
-        <p className="font-sans mt-5 mx-auto max-w-md text-[15px] text-maple-900/75 leading-[1.8]">
-          Choose your service, date, and details — we&apos;ll confirm your slot on WhatsApp.
-        </p>
+    <main className="w-full bg-background text-maple-900 min-h-screen">
+
+      {/* HERO BANNER WITH MINIMAL TEXT */}
+      <section
+        id="book-hero"
+        className="relative w-full h-[48vh] md:h-[58vh] min-h-[360px] bg-maple-900 overflow-hidden"
+      >
+        <Image
+          src="/hero.jpeg"
+          alt="Zabak Mua Booking"
+          fill
+          priority
+          className="object-cover object-[center_20%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-maple-900/90 via-maple-900/40 to-maple-900/20" />
+
+        <div className="relative z-10 flex h-full items-center justify-center px-6 md:px-10">
+          <h1 className="font-serif text-[44px] sm:text-[62px] md:text-[76px] text-cream leading-[1.02] font-medium tracking-tight text-center drop-shadow-[0_2px_20px_rgba(58,34,20,0.55)]">
+            Book Your <span className="italic text-rust-500">Experience</span>
+          </h1>
+        </div>
+      </section>
+
+      {/* BOOKING FLOW */}
+      <div className="pt-14 md:pt-20">
+        <Suspense fallback={<div className="text-center font-sans text-[14px] text-maple-900/60 py-16">Loading...</div>}>
+          <BookingExperience />
+        </Suspense>
       </div>
 
-      <Suspense fallback={<div className="text-center font-sans text-[14px] text-maple-900/60">Loading...</div>}>
-        <BookingExperience />
-      </Suspense>
     </main>
   );
 }
