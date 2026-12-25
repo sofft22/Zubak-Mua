@@ -9,9 +9,8 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const date = searchParams.get("date");
-    
     const db = getDb();
-    
+
     if (date) {
       const dayBookings = await db.select().from(bookings).where(eq(bookings.date, date));
       const dayException = await db.select().from(availabilityExceptions).where(eq(availabilityExceptions.date, date));
@@ -20,12 +19,12 @@ export async function GET(request: Request) {
       return NextResponse.json({
         bookings: dayBookings,
         exception: dayException.length > 0 ? dayException[0] : null,
-        weeklySchedule: schedule 
+        weeklySchedule: schedule,
       });
-    } else {
-      const allBookings = await db.select().from(bookings);
-      return NextResponse.json(allBookings);
     }
+
+    const allBookings = await db.select().from(bookings);
+    return NextResponse.json(allBookings);
   } catch (error: any) {
     console.error("GET BOOKINGS ERROR:", error.message);
     return NextResponse.json({ bookings: [], exception: null, weeklySchedule: [] });
@@ -36,19 +35,23 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const db = getDb();
-    
-    console.log("Attempting to save booking:", body);
 
     await db.insert(bookings).values({
       id: `bkg-${Date.now()}`,
-      serviceId: body.serviceId,
-      serviceName: body.serviceName,
-      customerName: body.customerName,
-      phone: body.phone,
+      serviceId: body.serviceId || "",
+      serviceName: body.serviceName || "",
+      variant: body.variant || "",
+      addOns: typeof body.addOns === "string" ? body.addOns : JSON.stringify(body.addOns || []),
+      total: Number(body.total) || 0,
+      deposit: Number(body.deposit) || 0,
+      customerName: body.customerName || body.name || "",
+      phone: body.phone || "",
       email: body.email || "",
-      date: body.date,
-      startTime: body.startTime,
-      endTime: body.endTime,
+      date: body.date || "",
+      startTime: body.startTime || body.time || "",
+      endTime: body.endTime || "",
+      location: body.location || "",
+      notes: body.notes || "",
       status: "Pending",
       createdAt: new Date().toISOString(),
     });
@@ -64,8 +67,9 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
     const db = getDb();
-    
-    await db.update(bookings)
+
+    await db
+      .update(bookings)
       .set({ status: body.status })
       .where(eq(bookings.id, body.id));
 
@@ -84,7 +88,6 @@ export async function DELETE(request: Request) {
 
     const db = getDb();
     await db.delete(bookings).where(eq(bookings.id, id));
-    
     return NextResponse.json({ success: true });
   } catch (error: any) {
     console.error("DELETE BOOKING ERROR:", error.message);
