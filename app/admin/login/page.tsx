@@ -6,9 +6,8 @@ export default function AdminLoginPage() {
   return (
     <main className="min-h-screen w-full bg-background text-maple-900 flex items-center justify-center px-5 py-16">
 
-      <div className="w-full max-w-md bg-cream border border-maple-900/15 p-8 md:p-10 shadow-[0_16px_50px_rgba(58,34,20,0.08)]">
+      <div className="w-full max-w-md rounded-md bg-cream border border-maple-900/15 p-8 md:p-10 shadow-[0_16px_50px_rgba(58,34,20,0.08)]">
 
-        {/* BRAND HEADER */}
         <div className="text-center mb-8">
           <p className="font-brand text-[10px] uppercase tracking-[0.35em] text-rust-500 font-semibold mb-2">
             Zabak Mua
