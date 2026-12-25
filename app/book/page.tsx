@@ -15,11 +15,13 @@ type ServiceOption = {
   category: "Studio" | "Home Service" | "Bridal" | "Training";
   basePrice: number;
   priceLabel: string;
+  note?: string;
   addOns?: AddOn[];
   variants?: Variant[];
 };
 
 const SERVICES: ServiceOption[] = [
+  // ---------------- STUDIO ----------------
   {
     id: "studio-head",
     name: "Studio Session — Head Artist",
@@ -36,14 +38,72 @@ const SERVICES: ServiceOption[] = [
     priceLabel: "₦20,000",
     addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
   },
+
+  // ---------------- HOME SERVICE ----------------
   {
-    id: "home-service",
-    name: "Home Service Makeup",
+    id: "home-head",
+    name: "Home Service — Head Artist",
     category: "Home Service",
-    basePrice: 0,
-    priceLabel: "On request",
-    addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
+    basePrice: 40000,
+    priceLabel: "₦40,000",
+    note: "For distant areas/outskirts, add the Distant Area Fee. Planning an outfit change? Add Change of Look.",
+    addOns: [
+      { id: "gele", label: "Gele Tying", price: 10000 },
+      { id: "change-look", label: "Change of Look", price: 20000 },
+      { id: "distant", label: "Distant Area Fee", price: 10000 },
+    ],
   },
+  {
+    id: "home-artist",
+    name: "Home Service — Studio Artist",
+    category: "Home Service",
+    basePrice: 30000,
+    priceLabel: "₦30,000",
+    note: "For distant areas/outskirts, add the Distant Area Fee. Planning an outfit change? Add Change of Look.",
+    addOns: [
+      { id: "gele", label: "Gele Tying", price: 10000 },
+      { id: "change-look", label: "Change of Look", price: 20000 },
+      { id: "distant", label: "Distant Area Fee", price: 10000 },
+    ],
+  },
+  {
+    id: "home-group2-head",
+    name: "Group Booking for 2 — Head Artist",
+    category: "Home Service",
+    basePrice: 70000,
+    priceLabel: "₦70,000",
+    note: "Home service for 2 persons. You save ₦10,000.",
+    addOns: [
+      { id: "gele", label: "Gele Tying", price: 20000 },
+      { id: "distant", label: "Distant Area Fee", price: 10000 },
+    ],
+  },
+  {
+    id: "home-group2-artist",
+    name: "Group Booking for 2 — Studio Artist",
+    category: "Home Service",
+    basePrice: 50000,
+    priceLabel: "₦50,000",
+    note: "Home service for 2 persons by studio artist. You save ₦10,000.",
+    addOns: [
+      { id: "gele", label: "Gele Tying", price: 20000 },
+      { id: "distant", label: "Distant Area Fee", price: 10000 },
+    ],
+  },
+  {
+    id: "home-group3-head",
+    name: "Group Booking for 3 — Head Artist",
+    category: "Home Service",
+    basePrice: 100000,
+    priceLabel: "₦100,000",
+    note: "Group booking for 3 persons. You save ₦20,000.",
+    addOns: [
+      { id: "gele", label: "Gele Tying", price: 30000 },
+      { id: "distant", label: "Distant Area Fee", price: 10000 },
+    ],
+  },
+
+  // ---------------- BRIDAL ----------------
   {
     id: "bridal-all-inclusive",
     name: "All-Inclusive Bridal",
@@ -88,6 +148,8 @@ const SERVICES: ServiceOption[] = [
     basePrice: 20000,
     priceLabel: "On request",
   },
+
+  // ---------------- TRAINING ----------------
   {
     id: "training-professional",
     name: "Professional Makeup Training",
@@ -315,7 +377,12 @@ function BookingExperience() {
                         </span>
                       )}
                     </div>
-                    <span className="block font-brand text-[11px] font-bold text-rust-500 mt-2">
+                    {item.note && (
+                      <span className="block font-sans text-[12px] text-maple-900/65 leading-snug mt-2">
+                        {item.note}
+                      </span>
+                    )}
+                    <span className="block font-brand text-[11px] font-bold text-rust-500 mt-2.5">
                       {item.priceLabel}
                     </span>
                   </button>
@@ -460,7 +527,7 @@ function BookingExperience() {
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Tell us about the occasion, look you want, or any sensitivities..."
+                  placeholder="Tell us about the occasion, look you want, or your location for home service..."
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors resize-none"
                 />
               </div>
