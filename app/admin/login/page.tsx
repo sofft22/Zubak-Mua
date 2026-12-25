@@ -1,22 +1,31 @@
+"use client";
+
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF7FE] px-6">
-      <div className="w-full max-w-md rounded-2xl border border-brand-100 bg-white p-8 md:p-10 shadow-xl shadow-brand-900/5">
-        
-        <div className="mb-8 text-center">
-          <h1 className="text-[32px] font-normal text-ink tracking-[0.1em]" style={{ fontFamily: "var(--font-cormorant), serif" }}>
-            M.A LUXURY
-          </h1>
-          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-700" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-            Admin Portal
+    <main className="min-h-screen w-full bg-background text-maple-900 flex items-center justify-center px-5 py-16">
+
+      <div className="w-full max-w-md bg-cream border border-maple-900/15 p-8 md:p-10 shadow-[0_16px_50px_rgba(58,34,20,0.08)]">
+
+        {/* BRAND HEADER */}
+        <div className="text-center mb-8">
+          <p className="font-brand text-[10px] uppercase tracking-[0.35em] text-rust-500 font-semibold mb-2">
+            Zabak Mua
           </p>
+          <h1 className="font-serif text-[36px] sm:text-[42px] leading-[1.05] text-maple-900 font-medium">
+            Admin <span className="italic text-rust-500">Portal</span>
+          </h1>
         </div>
 
         <AdminLoginForm />
 
+        <p className="mt-8 text-center font-sans text-[11px] text-maple-900/55">
+          Authorized access only
+        </p>
+
       </div>
-    </div>
+
+    </main>
   );
 }
