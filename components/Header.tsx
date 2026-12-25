@@ -52,7 +52,6 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
-  // Show header only after scrolling past the Hero on Home OR the banner on /services or /book
   useEffect(() => {
     const isHome = pathname === "/";
     const isServices = pathname === "/services";
@@ -111,7 +110,6 @@ export function Header() {
           showHeader ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        {/* ANNOUNCEMENT BANNER */}
         {showBanner && (
           <div className="w-full flex h-[32px] items-center justify-center relative overflow-hidden text-maple-900">
             <div className="flex-1 overflow-hidden relative h-full flex items-center">
@@ -134,7 +132,7 @@ export function Header() {
           </div>
         )}
 
-        {/* DESKTOP HEADER */}
+        {/* DESKTOP */}
         <div className="mx-auto hidden h-[72px] w-full max-w-7xl grid-cols-3 items-center px-8 lg:grid">
           <div className="flex justify-start">
             <Link href="/" className="flex items-center">
@@ -174,12 +172,12 @@ export function Header() {
                   </Link>
 
                   {item.dropdown && isDropdownOpen && (
-                    <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-60 flex flex-col gap-1 rounded-xl bg-cream p-2 shadow-xl border border-maple-900/10 transition-all duration-200">
+                    <div className="absolute top-[60px] left-1/2 -translate-x-1/2 w-60 flex flex-col gap-1 rounded-md bg-cream p-2 shadow-xl border border-maple-900/10 transition-all duration-200">
                       {item.dropdown.map((sub) => (
                         <Link
                           key={sub.label}
                           href={sub.href}
-                          className="rounded-lg px-4 py-2.5 font-sans text-[12px] font-medium text-maple-900 hover:bg-khaki-100 transition-colors"
+                          className="rounded-md px-4 py-2.5 font-sans text-[12px] font-medium text-maple-900 hover:bg-khaki-100 transition-colors"
                         >
                           {sub.label}
                         </Link>
@@ -196,7 +194,7 @@ export function Header() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 font-brand text-[10px] font-bold uppercase tracking-[0.15em] transition-all bg-rust-500 text-cream hover:bg-rust-700"
+              className="hidden md:inline-flex items-center gap-2 rounded-md px-4 py-2 font-brand text-[10px] font-bold uppercase tracking-[0.15em] transition-all bg-rust-500 text-cream hover:bg-rust-700"
             >
               <WhatsAppIcon />
               Ask a Question
@@ -204,7 +202,7 @@ export function Header() {
           </div>
         </div>
 
-        {/* MOBILE HEADER */}
+        {/* MOBILE */}
         <div className="mx-auto flex h-[56px] w-full max-w-7xl items-center justify-between px-5 lg:hidden">
           <div className="flex w-16 items-center justify-start">
             <button
@@ -245,9 +243,9 @@ export function Header() {
           </div>
         </div>
 
-        {/* MOBILE DROPDOWN MENU */}
+        {/* MOBILE DROPDOWN */}
         <div
-          className={`absolute left-4 right-4 z-50 overflow-hidden rounded-2xl bg-cream shadow-2xl transition-all duration-300 ease-in-out lg:hidden border border-maple-900/10 ${
+          className={`absolute left-4 right-4 z-50 overflow-hidden rounded-md bg-cream shadow-2xl transition-all duration-300 ease-in-out lg:hidden border border-maple-900/10 ${
             mobileMenuOpen
               ? "max-h-[85vh] opacity-100 translate-y-0"
               : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
@@ -264,7 +262,7 @@ export function Header() {
                     <>
                       <button
                         onClick={() => setMobileServicesOpen(!isDropdownOpen)}
-                        className="flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100 w-full text-left"
+                        className="flex items-center justify-between rounded-md px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100 w-full text-left"
                       >
                         {item.label}
                         <svg
@@ -288,7 +286,7 @@ export function Header() {
                               key={sub.label}
                               href={sub.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="rounded-lg px-4 py-3 font-sans text-[12px] font-medium text-maple-900/70 transition-colors hover:text-maple-900 hover:bg-khaki-100"
+                              className="rounded-md px-4 py-3 font-sans text-[12px] font-medium text-maple-900/70 transition-colors hover:text-maple-900 hover:bg-khaki-100"
                             >
                               {sub.label}
                             </Link>
@@ -300,7 +298,7 @@ export function Header() {
                     <Link
                       href={item.href || "#"}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100"
+                      className="flex items-center justify-between rounded-md px-4 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.1em] text-maple-900 transition-colors hover:bg-khaki-100"
                     >
                       {item.label}
                     </Link>
@@ -314,7 +312,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-rust-500 px-4 py-4 font-brand text-[12px] font-bold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-rust-700"
+              className="mt-2 flex items-center justify-center gap-2 rounded-md bg-rust-500 px-4 py-4 font-brand text-[12px] font-bold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-rust-700"
             >
               <WhatsAppIcon />
               Ask a Question
@@ -323,7 +321,6 @@ export function Header() {
         </div>
       </header>
 
-      {/* MOBILE OVERLAY */}
       <div
         className={`fixed inset-0 z-30 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
