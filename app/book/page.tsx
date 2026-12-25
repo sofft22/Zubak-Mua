@@ -21,6 +21,8 @@ type ServiceOption = {
   variants?: Variant[];
 };
 
+const WHATSAPP_NUMBER = "2349050259268";
+
 const SERVICES: ServiceOption[] = [
   // STUDIO
   {
@@ -47,6 +49,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 40000,
     priceLabel: "₦40,000",
+    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 10000 },
       { id: "change-look", label: "Change of Look", price: 20000 },
@@ -59,6 +62,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 30000,
     priceLabel: "₦30,000",
+    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 10000 },
       { id: "change-look", label: "Change of Look", price: 20000 },
@@ -71,6 +75,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 70000,
     priceLabel: "₦70,000",
+    note: "Home service for 2 persons. You save ₦10,000.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 20000 },
       { id: "distant", label: "Distant Area Fee", price: 10000 },
@@ -82,6 +87,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 50000,
     priceLabel: "₦50,000",
+    note: "Home service for 2 persons by studio artist. You save ₦10,000.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 20000 },
       { id: "distant", label: "Distant Area Fee", price: 10000 },
@@ -93,6 +99,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 100000,
     priceLabel: "₦100,000",
+    note: "Group booking for 3 persons. You save ₦20,000.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 30000 },
       { id: "distant", label: "Distant Area Fee", price: 10000 },
@@ -279,7 +286,7 @@ function BookingExperience() {
       `Note: ${notes || "None"}`;
 
     window.open(
-      `https://wa.me/2349094471401?text=${encodeURIComponent(message)}`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
       "_blank"
     );
   };
@@ -572,17 +579,25 @@ function BookingExperience() {
               </div>
             </div>
 
-            {/* BANK DETAILS */}
-            <div className="py-5 border-b border-khaki-500/15 font-sans text-[12px] text-khaki-100/80 leading-relaxed">
-              <p className="font-brand text-[9px] uppercase tracking-[0.2em] text-khaki-500 mb-1.5">
+            {/* PROMINENT BANK DETAILS */}
+            <div className="my-6 bg-cream/10 border border-khaki-500/25 p-4">
+              <p className="font-brand text-[9px] uppercase tracking-[0.22em] text-rust-500 font-semibold mb-2.5">
                 Transfer Deposit To
               </p>
-              <p>1487778976 · ACCESS BANK</p>
-              <p>Akanbi Zainab Bukola</p>
+              <div className="font-sans text-[13.5px] text-cream leading-[1.85]">
+                <p className="font-brand text-[15px] font-bold tracking-wider text-cream">
+                  1487778976
+                </p>
+                <p className="text-khaki-100/85">ACCESS BANK</p>
+                <p className="text-khaki-100/85">Akanbi Zainab Bukola</p>
+              </div>
+              <p className="font-sans text-[11px] text-khaki-100/60 leading-relaxed mt-3 pt-2.5 border-t border-khaki-500/20">
+                Send receipt directly on WhatsApp after transferring.
+              </p>
             </div>
 
             {/* POLICY */}
-            <label className="flex items-start gap-3 cursor-pointer my-7">
+            <label className="flex items-start gap-3 cursor-pointer mb-7">
               <input
                 type="checkbox"
                 checked={agreed}
