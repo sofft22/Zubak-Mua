@@ -12,8 +12,14 @@ export async function GET(request: Request) {
     const db = getDb();
 
     if (date) {
-      const dayBookings = await db.select().from(bookings).where(eq(bookings.date, date));
-      const dayException = await db.select().from(availabilityExceptions).where(eq(availabilityExceptions.date, date));
+      const dayBookings = await db
+        .select()
+        .from(bookings)
+        .where(eq(bookings.date, date));
+      const dayException = await db
+        .select()
+        .from(availabilityExceptions)
+        .where(eq(availabilityExceptions.date, date));
       const schedule = await db.select().from(weeklySchedule);
 
       return NextResponse.json({
@@ -41,7 +47,10 @@ export async function POST(request: Request) {
       serviceId: body.serviceId || "",
       serviceName: body.serviceName || "",
       variant: body.variant || "",
-      addOns: typeof body.addOns === "string" ? body.addOns : JSON.stringify(body.addOns || []),
+      addOns:
+        typeof body.addOns === "string"
+          ? body.addOns
+          : JSON.stringify(body.addOns || []),
       total: Number(body.total) || 0,
       deposit: Number(body.deposit) || 0,
       customerName: body.customerName || body.name || "",
