@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { LegalModal } from "./LegalModal";
 
-const WHATSAPP_NUMBER = "2349050259268"; // Zabak Mua WhatsApp (09050259268)
-const DEV_WHATSAPP = "2347072789513"; // Soft Dev WhatsApp (07072789513)
+const WHATSAPP_NUMBER = "2349050259268";
+const DEV_WHATSAPP = "2347072789513";
 const INSTAGRAM_HANDLE = "zabak_mua";
 const TIKTOK_HANDLE = "zabak_mua";
 
@@ -47,7 +47,6 @@ export function Footer() {
       <footer className="w-full bg-maple-900 pt-16 md:pt-20 pb-10 px-6 md:px-12 text-cream">
         <div className="mx-auto max-w-6xl">
 
-          {/* BRAND: centered on mobile, left on desktop */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left mb-12 md:mb-16">
             <Link href="/" className="flex items-baseline mb-1.5">
               <span
@@ -57,23 +56,15 @@ export function Footer() {
                 Zabak Mua
               </span>
             </Link>
-            <p
-              className="text-[10px] uppercase tracking-[0.2em] mt-1 text-khaki-500"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
+            <p className="text-[10px] uppercase tracking-[0.2em] mt-1 text-khaki-500">
               Luxury Makeup Artistry
             </p>
           </div>
 
-          {/* SECTIONS: 2-col side-by-side mobile, 4-col desktop */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-6 md:gap-x-8 pb-14 md:pb-16">
 
-            {/* Services */}
             <div className="flex flex-col gap-3 items-start text-left">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500">
                 Services
               </h4>
               {SERVICE_LINKS.map((item) => (
@@ -81,19 +72,14 @@ export function Footer() {
                   key={item.label}
                   href={item.href}
                   className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
 
-            {/* Explore */}
             <div className="flex flex-col gap-3 items-start text-left">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500">
                 Explore
               </h4>
               {INFO_LINKS.map((item) => (
@@ -101,43 +87,32 @@ export function Footer() {
                   key={item.label}
                   href={item.href}
                   className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
 
-            {/* Policies */}
             <div className="flex flex-col gap-3 items-start text-left">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500">
                 Policies
               </h4>
               <button
                 onClick={() => openLegal("policies")}
                 className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Terms & Conditions
               </button>
               <button
                 onClick={() => openLegal("privacy")}
                 className="text-left text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Privacy Policy
               </button>
             </div>
 
-            {/* Socials */}
             <div className="flex flex-col gap-3 items-start text-left">
-              <h4
-                className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] mb-1 text-rust-500">
                 Socials
               </h4>
               <a
@@ -145,7 +120,6 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 Instagram
               </a>
@@ -154,7 +128,6 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 TikTok
               </a>
@@ -163,7 +136,6 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[12px] text-khaki-100/75 hover:text-cream transition-colors"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 WhatsApp
               </a>
@@ -171,12 +143,8 @@ export function Footer() {
 
           </div>
 
-          {/* BOTTOM BAR — SIDE BY SIDE ON MOBILE, EDITORIAL SIGNATURE */}
           <div className="border-t border-khaki-500/30 pt-6 flex flex-row items-center justify-between gap-3">
-            <p
-              className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.12em] text-khaki-100/65 text-left whitespace-nowrap"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
-            >
+            <p className="text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.12em] text-khaki-100/65 text-left whitespace-nowrap">
               © {new Date().getFullYear()} Zabak Mua. All rights reserved.
             </p>
 
