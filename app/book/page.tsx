@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { LegalModal } from "@/components/LegalModal";
 
 type AddOn = { id: string; label: string; price: number };
@@ -89,6 +89,8 @@ function BookingExperience() {
 
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [timeDropdownOpen, setTimeDropdownOpen] = useState(false);
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
@@ -167,6 +169,7 @@ function BookingExperience() {
       setIsFullDayOption(false);
       setAvailabilityNote("");
       setTime("");
+      setTimeDropdownOpen(false);
       return;
     }
 
@@ -247,17 +250,16 @@ function BookingExperience() {
               : timeToMinutes(b.startTime || "00:00") + serviceDuration,
           }));
 
-        // Long bridal services (e.g. 10h) that exceed normal day length = Full Day Booking
         if (serviceDuration > dayLength) {
           setIsFullDayOption(true);
           const fullDayFree = !occupied.some(
             (o) => startMin < o.end && endMin > o.start
           );
           if (fullDayFree) {
-            setSlots([openStart]); // single "Full Day" slot starting at open
+            setSlots([openStart]);
             setTime(openStart);
             setAvailabilityNote(
-              `This is a full-day service (${Math.round(serviceDuration / 60)} hours) — runs beyond regular closing time.`
+              `Full-day service (${Math.round(serviceDuration / 60)} hours) — runs beyond regular closing time.`
             );
           } else {
             setSlots([]);
@@ -554,6 +556,7 @@ function BookingExperience() {
                   onChange={(e) => {
                     setDate(e.target.value);
                     setTime("");
+                    setTimeDropdownOpen(false);
                   }}
                   className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
@@ -562,9 +565,10 @@ function BookingExperience() {
                 </p>
               </div>
 
-              <div>
+              {/* CLEAN TIME SELECTOR */}
+              <div className="relative">
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
-                  {isFullDayOption ? "Full-Day Booking" : "Available Time Slots"}
+                  {isFullDayOption ? "Full-Day Booking" : "Select Time"}
                 </label>
 
                 {!date ? (
@@ -585,45 +589,66 @@ function BookingExperience() {
                   />
                 ) : slotsLoading ? (
                   <div className="w-full bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/50">
-                    Loading available slots...
+                    Loading times...
                   </div>
                 ) : dayClosed ? (
                   <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
                     Closed on this day
                   </div>
+                ) : isFullDayOption && slots.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setTime(slots[0])}
+                    className="w-full border border-rust-500 bg-rust-500 text-cream px-4 py-3.5 font-brand text-[10.5px] font-bold uppercase tracking-[0.18em] hover:bg-rust-700 transition-colors"
+                  >
+                    Full Day Booking — {formatTime12(slots[0])} Start
+                  </button>
                 ) : slots.length > 0 ? (
-                  isFullDayOption ? (
+                  <>
                     <button
                       type="button"
-                      onClick={() => setTime(slots[0])}
-                      className="w-full border border-rust-500 bg-rust-500 text-cream px-4 py-3.5 font-brand text-[10.5px] font-bold uppercase tracking-[0.18em] hover:bg-rust-700 transition-colors"
+                      onClick={() => setTimeDropdownOpen((o) => !o)}
+                      className="w-full bg-cream border border-maple-900/20 px-4 py-3 flex items-center justify-between font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500"
                     >
-                      Full Day Booking — {formatTime12(slots[0])} Start
+                      <span className={time ? "text-maple-900" : "text-maple-900/40"}>
+                        {time ? formatTime12(time) : "Choose an available time"}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-maple-900/50 transition-transform ${
+                          timeDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
-                  ) : (
-                    <div className="bg-cream border border-maple-900/20 p-2.5 grid grid-cols-3 gap-2 max-h-[190px] overflow-y-auto">
-                      {slots.map((s) => {
-                        const active = time === s;
-                        return (
-                          <button
-                            type="button"
-                            key={s}
-                            onClick={() => setTime(s)}
-                            className={`py-2 border font-sans text-[12.5px] text-center transition-all ${
-                              active
-                                ? "border-rust-500 bg-rust-500 text-cream font-semibold"
-                                : "border-maple-900/15 bg-background/60 text-maple-900 hover:border-rust-500"
-                            }`}
-                          >
-                            {formatTime12(s)}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )
+
+                    {timeDropdownOpen && (
+                      <div className="absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto bg-cream border border-maple-900/20 shadow-xl">
+                        {slots.map((s) => {
+                          const active = time === s;
+                          return (
+                            <button
+                              type="button"
+                              key={s}
+                              onClick={() => {
+                                setTime(s);
+                                setTimeDropdownOpen(false);
+                              }}
+                              className={`w-full text-left px-4 py-2.5 font-sans text-[13.5px] transition-colors flex items-center justify-between ${
+                                active
+                                  ? "bg-rust-500 text-cream font-semibold"
+                                  : "text-maple-900 hover:bg-khaki-100"
+                              }`}
+                            >
+                              {formatTime12(s)}
+                              {active && <Check className="w-3.5 h-3.5" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
-                    No slots available for this date
+                    No times available for this date
                   </div>
                 )}
               </div>
