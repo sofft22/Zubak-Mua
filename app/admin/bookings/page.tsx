@@ -92,7 +92,7 @@ export default function AdminBookingsPage() {
             <button
               key={tab}
               onClick={() => setFilter(tab)}
-              className={`px-4 py-2 font-brand text-[10px] uppercase tracking-[0.16em] border transition-all ${
+              className={`rounded-md px-4 py-2 font-brand text-[10px] uppercase tracking-[0.16em] border transition-all ${
                 filter === tab
                   ? "bg-maple-900 text-cream border-maple-900"
                   : "bg-transparent text-maple-900/65 border-maple-900/20 hover:border-maple-900/50"
@@ -110,7 +110,7 @@ export default function AdminBookingsPage() {
           <div className="h-6 w-6 animate-spin rounded-full border-2 border-khaki-500 border-t-rust-500" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-20 text-center bg-cream border border-maple-900/10">
+        <div className="py-20 text-center bg-cream border border-maple-900/10 rounded-md">
           <p className="font-serif text-[22px] text-maple-900/70">
             No {filter === "All" ? "" : filter.toLowerCase()} bookings
           </p>
@@ -137,14 +137,14 @@ export default function AdminBookingsPage() {
             return (
               <article
                 key={b.id}
-                className="bg-cream border border-maple-900/15 p-6 md:p-8 flex flex-col gap-6"
+                className="bg-cream border border-maple-900/15 rounded-md p-6 md:p-8 flex flex-col gap-6"
               >
-                {/* TOP ROW: DATE + SERVICE + ACTIONS */}
+                {/* TOP ROW */}
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
 
                   <div className="flex items-start gap-5">
                     {/* DATE BADGE */}
-                    <div className="flex flex-col items-center justify-center h-16 w-16 bg-background border border-maple-900/15 shrink-0">
+                    <div className="flex flex-col items-center justify-center h-16 w-16 bg-background border border-maple-900/15 rounded-md shrink-0">
                       <span className="font-brand text-[9px] font-bold uppercase tracking-wider text-rust-500">
                         {b.date
                           ? new Date(`${b.date}T00:00:00`).toLocaleDateString("en-GB", {
@@ -157,7 +157,6 @@ export default function AdminBookingsPage() {
                       </span>
                     </div>
 
-                    {/* TITLE + CLIENT */}
                     <div>
                       <h3 className="font-serif text-[24px] text-maple-900 font-medium leading-snug">
                         {b.serviceName}
@@ -182,7 +181,7 @@ export default function AdminBookingsPage() {
                     {status !== "Confirmed" && (
                       <button
                         onClick={() => updateStatus(b.id, "Confirmed")}
-                        className="rounded-none bg-rust-500 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-cream hover:bg-rust-700 transition-colors"
+                        className="rounded-md bg-rust-500 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-cream hover:bg-rust-700 transition-colors"
                       >
                         Approve
                       </button>
@@ -190,29 +189,29 @@ export default function AdminBookingsPage() {
                     {status !== "Declined" && (
                       <button
                         onClick={() => updateStatus(b.id, "Declined")}
-                        className="rounded-none border border-maple-900/25 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-maple-900 hover:bg-khaki-100 transition-colors"
+                        className="rounded-md border border-maple-900/25 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-maple-900 hover:bg-khaki-100 transition-colors"
                       >
                         Decline
                       </button>
                     )}
                     <button
                       onClick={() => deleteBooking(b.id)}
-                      className="rounded-none border border-red-200 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-red-600 hover:bg-red-50 transition-colors"
+                      className="rounded-md border border-red-200 px-5 py-2.5 font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-red-600 hover:bg-red-50 transition-colors"
                     >
                       Delete
                     </button>
                   </div>
                 </div>
 
-                {/* MIDDLE STRIP: TIME + STATUS */}
+                {/* MIDDLE STRIP */}
                 <div className="flex flex-wrap items-center gap-2.5 pb-5 border-b border-maple-900/10">
-                  <span className="bg-background border border-maple-900/15 px-3 py-1 font-sans text-[12px] text-maple-900">
+                  <span className="rounded-md bg-background border border-maple-900/15 px-3 py-1 font-sans text-[12px] text-maple-900">
                     {b.startTime}
                     {b.endTime ? ` – ${b.endTime}` : ""}
                   </span>
 
                   <span
-                    className={`px-3 py-1 font-brand text-[9px] font-bold uppercase tracking-[0.16em] ${
+                    className={`rounded-md px-3 py-1 font-brand text-[9px] font-bold uppercase tracking-[0.16em] ${
                       status === "Confirmed"
                         ? "bg-rust-500/15 text-rust-700"
                         : status === "Declined"
