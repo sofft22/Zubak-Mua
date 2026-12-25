@@ -56,10 +56,8 @@ export default function ServicesPage() {
           className="object-cover object-[center_20%]"
         />
 
-        {/* SOFT DARK MAPLE OVERLAY FOR READABILITY */}
         <div className="absolute inset-0 bg-gradient-to-t from-maple-900/90 via-maple-900/40 to-maple-900/20" />
 
-        {/* CENTERED HEADLINE */}
         <div className="relative z-10 flex h-full items-center justify-center px-6 md:px-10">
           <h1 className="font-serif text-[46px] sm:text-[64px] md:text-[80px] text-cream leading-[1.02] font-medium tracking-tight text-center drop-shadow-[0_2px_20px_rgba(58,34,20,0.55)]">
             The Glam <span className="italic text-rust-500">Menu</span>
@@ -67,14 +65,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* EDITORIAL CATEGORY ROWS */}
+      {/* EDITORIAL CATEGORY ROWS — DIRECT TO BOOKING */}
       <section className="py-16 md:py-24 px-6 md:px-10">
         <div className="mx-auto max-w-5xl flex flex-col border-t border-maple-900/15">
 
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
-              href={`/services/${cat.slug}`}
+              href={`/book?category=${cat.slug}`}
               className="group border-b border-maple-900/15 py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start transition-colors hover:bg-cream/50 px-3 md:px-5 -mx-3 md:-mx-5"
             >
               <div className="md:col-span-1 flex items-center md:items-start justify-between md:justify-start">
