@@ -20,7 +20,7 @@ export function Hero() {
         />
       </div>
 
-      {/* WARM GRADIENT OVERLAY */}
+      {/* WARM GRADIENT OVERLAY — deeper bottom for crisp text */}
       <div className="absolute inset-0 z-20 bg-gradient-to-t from-maple-900/95 via-maple-900/35 to-transparent" />
 
       {/* CONTENT — CENTERED & ANCHORED TO BOTTOM */}
@@ -37,11 +37,11 @@ export function Hero() {
             <span className="italic text-cream">Perfected.</span>
           </h1>
 
-          {/* SINGLE SHARP CTA → SERVICES PAGE */}
+          {/* SINGLE SHARP CTA */}
           <div className="flex items-center justify-center animate-fade-up-delayed">
             <Link
               href="/services"
-              className="inline-flex items-center justify-center rounded-none bg-rust-500 px-10 md:px-16 py-4 text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em] text-cream transition-all duration-300 hover:bg-rust-700 hover:scale-[1.03]"
+              className="inline-flex items-center justify-center rounded-md bg-rust-500 px-10 md:px-16 py-4 text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em] text-cream transition-all duration-300 hover:bg-rust-700 hover:scale-[1.03]"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Book Your Experience
