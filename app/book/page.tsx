@@ -43,14 +43,15 @@ function parseJsonArray(val: any): any[] {
   }
 }
 
-function addMinutesToTime(time: string, minutes: number) {
-  if (!time) return "";
-  const [h, m] = time.split(":").map(Number);
-  if (Number.isNaN(h) || Number.isNaN(m)) return "";
-  const total = h * 60 + m + minutes;
-  const endH = Math.floor(total / 60) % 24;
-  const endM = total % 60;
-  return `${String(endH).padStart(2, "0")}:${String(endM).padStart(2, "0")}`;
+function timeToMinutes(t: string) {
+  const [h, m] = t.split(":").map(Number);
+  return (h || 0) * 60 + (m || 0);
+}
+
+function minutesToTime(mins: number) {
+  const h = Math.floor(mins / 60) % 24;
+  const m = mins % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
 function BookingExperience() {
@@ -86,6 +87,12 @@ function BookingExperience() {
   const [notes, setNotes] = useState("");
   const [agreed, setAgreed] = useState(false);
 
+  // Availability / slots state
+  const [slots, setSlots] = useState<string[]>([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [dayClosed, setDayClosed] = useState(false);
+  const [availabilityNote, setAvailabilityNote] = useState("");
+
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalType, setLegalType] = useState<"policies" | "privacy" | null>(null);
 
@@ -94,6 +101,7 @@ function BookingExperience() {
     setLegalModalOpen(true);
   };
 
+  // FETCH SERVICES
   useEffect(() => {
     fetch("/api/services")
       .then((res) => res.json())
@@ -143,6 +151,107 @@ function BookingExperience() {
     setSelectedAddOns([]);
   }, [serviceId, currentService?.id]);
 
+  // FETCH AVAILABILITY & COMPUTE SLOTS WHEN DATE OR SERVICE CHANGES
+  useEffect(() => {
+    if (!date) {
+      setSlots([]);
+      setDayClosed(false);
+      setAvailabilityNote("");
+      setTime("");
+      return;
+    }
+
+    const serviceDuration = currentService?.duration || 120;
+    const blocksSlot = currentService?.blocksSlot !== 0;
+
+    // For Training (no slot blocking), just let them pick a time
+    if (!blocksSlot) {
+      setSlots([]);
+      setDayClosed(false);
+      setAvailabilityNote("Training sessions are arranged separately — enter your preferred time.");
+      return;
+    }
+
+    setSlotsLoading(true);
+    setAvailabilityNote("");
+
+    fetch(`/api/bookings?date=${date}`)
+      .then((res) => res.json())
+      .then((data) => {
+        const weekly = data?.weeklySchedule || [];
+        const exception = data?.exception || null;
+        const existingBookings = data?.bookings || [];
+
+        const dayOfWeek = new Date(`${date}T00:00:00`).getDay(); // 0 = Sun
+        const schedule = weekly.find((w: any) => Number(w.id) === dayOfWeek);
+
+        // Check exception or schedule closed
+        let isClosed = false;
+        let openStart = "09:00";
+        let openEnd = "18:00";
+
+        if (exception) {
+          if (Number(exception.isOpen) === 0) {
+            isClosed = true;
+          } else {
+            openStart = exception.startTime || "09:00";
+            openEnd = exception.endTime || "18:00";
+          }
+        } else if (schedule) {
+          if (Number(schedule.isOpen) === 0) {
+            isClosed = true;
+          } else {
+            openStart = schedule.startTime || "09:00";
+            openEnd = schedule.endTime || "18:00";
+          }
+        }
+
+        if (isClosed) {
+          setDayClosed(true);
+          setSlots([]);
+          setTime("");
+          setAvailabilityNote("Closed on this date. Please choose another day.");
+          return;
+        }
+
+        setDayClosed(false);
+
+        // Generate candidate slots in 30-minute steps
+        const startMin = timeToMinutes(openStart);
+        const endMin = timeToMinutes(openEnd);
+
+        const occupied = existingBookings
+          .filter((b: any) => b.status !== "Cancelled")
+          .map((b: any) => ({
+            start: timeToMinutes(b.startTime || "00:00"),
+            end: b.endTime
+              ? timeToMinutes(b.endTime)
+              : timeToMinutes(b.startTime || "00:00") + serviceDuration,
+          }));
+
+        const available: string[] = [];
+        for (let t = startMin; t + serviceDuration <= endMin; t += 30) {
+          const slotStart = t;
+          const slotEnd = t + serviceDuration;
+          const conflict = occupied.some(
+            (o) => slotStart < o.end && slotEnd > o.start
+          );
+          if (!conflict) {
+            available.push(minutesToTime(slotStart));
+          }
+        }
+
+        setSlots(available);
+        if (available.length === 0) {
+          setAvailabilityNote("No available slots for this duration on this date.");
+        }
+      })
+      .catch(() => {
+        setAvailabilityNote("Could not load availability. Try another date.");
+      })
+      .finally(() => setSlotsLoading(false));
+  }, [date, currentService?.id, currentService?.duration, currentService?.blocksSlot]);
+
   const basePrice = currentVariant
     ? currentVariant.price
     : currentService?.basePrice || 0;
@@ -156,7 +265,7 @@ function BookingExperience() {
 
   const computedEndTime =
     currentService?.blocksSlot !== 0 && time
-      ? addMinutesToTime(time, currentService?.duration || 120)
+      ? minutesToTime(timeToMinutes(time) + (currentService?.duration || 120))
       : "";
 
   const toggleAddOn = (id: string) => {
@@ -402,23 +511,74 @@ function BookingExperience() {
                   type="date"
                   required
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => {
+                    setDate(e.target.value);
+                    setTime("");
+                  }}
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
                 />
               </div>
 
+              {/* TIME: slot picker once date is selected, or plain time for Training */}
               <div>
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
                   Preferred Time
                 </label>
-                <input
-                  type="time"
-                  required
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
-                />
+
+                {!date ? (
+                  <p className="font-sans text-[13px] text-maple-900/45 py-2">
+                    Pick a date first
+                  </p>
+                ) : currentService?.blocksSlot === 0 ? (
+                  <input
+                    type="time"
+                    required
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
+                  />
+                ) : slotsLoading ? (
+                  <p className="font-sans text-[13px] text-maple-900/45 py-2">
+                    Checking available slots...
+                  </p>
+                ) : dayClosed ? (
+                  <p className="font-sans text-[13px] text-red-600 py-2">
+                    Closed
+                  </p>
+                ) : slots.length > 0 ? (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {slots.map((s) => {
+                      const active = time === s;
+                      return (
+                        <button
+                          type="button"
+                          key={s}
+                          onClick={() => setTime(s)}
+                          className={`px-3 py-1.5 border font-sans text-[12.5px] transition-all ${
+                            active
+                              ? "border-rust-500 bg-rust-500 text-cream font-semibold"
+                              : "border-maple-900/20 bg-cream text-maple-900 hover:border-rust-500"
+                          }`}
+                        >
+                          {s}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="font-sans text-[13px] text-red-600 py-2">
+                    No slots available
+                  </p>
+                )}
               </div>
+
+              {availabilityNote && date && (
+                <div className="sm:col-span-2">
+                  <p className="font-sans text-[12px] text-maple-900/65 italic">
+                    {availabilityNote}
+                  </p>
+                </div>
+              )}
 
               <div className="sm:col-span-2">
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
