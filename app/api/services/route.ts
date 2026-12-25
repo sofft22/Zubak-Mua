@@ -27,6 +27,8 @@ export async function POST(request: Request) {
       body.priceLabel ||
       (numericBase > 0 ? `₦${numericBase.toLocaleString()}` : "On request");
 
+    const isTraining = body.category === "Training";
+
     const values = {
       id,
       title: body.title,
@@ -44,6 +46,8 @@ export async function POST(request: Request) {
           : JSON.stringify(body.addOns || []),
       inStock: body.inStock ?? 1,
       sortOrder: Number(body.sortOrder) || 0,
+      duration: isTraining ? 0 : Number(body.duration) || 120,
+      blocksSlot: isTraining ? 0 : body.blocksSlot === 0 ? 0 : 1,
     };
 
     const existing = await db.select().from(services).where(eq(services.id, id));
