@@ -478,8 +478,8 @@ function BookingExperience() {
             <p className="font-brand text-[9px] uppercase tracking-[0.32em] text-khaki-500 mb-2">
               Reservation Summary
             </p>
-            <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.05] font-medium mb-8">
-              Your <span className="italic text-cream/90">Experience</span>
+            <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.05] font-medium mb-8 text-cream">
+              Your Experience
             </h3>
 
             {/* LINE ITEMS */}
@@ -514,17 +514,17 @@ function BookingExperience() {
               )}
             </div>
 
-            {/* TOTALS — calm, unified */}
+            {/* TOTALS */}
             <div className="py-7 flex flex-col gap-3 border-b border-khaki-500/15">
               <div className="flex justify-between items-baseline font-sans text-[13.5px] text-khaki-100/70">
                 <span>Total</span>
                 <span>{formatNaira(total)}</span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="font-sans text-[13px] text-khaki-100/90">
+                <span className="font-sans text-[13.5px] text-rust-500 font-medium">
                   50% Deposit Due
                 </span>
-                <span className="font-serif text-[20px] text-cream leading-none">
+                <span className="font-serif text-[22px] text-rust-500 leading-none">
                   {formatNaira(deposit)}
                 </span>
               </div>
@@ -550,7 +550,7 @@ function BookingExperience() {
               </span>
             </label>
 
-            {/* CTA — single accent */}
+            {/* CTA */}
             <button
               type="submit"
               disabled={!agreed || submitting}
