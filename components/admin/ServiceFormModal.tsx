@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type OptionRow = { id: string; label: string; price: number };
 type AddOnRow = { id: string; label: string; price: number };
@@ -35,7 +35,21 @@ export function ServiceFormModal({
   const [note, setNote] = useState(service?.note || "");
   const [options, setOptions] = useState<OptionRow[]>(parsedOptions);
   const [addOns, setAddOns] = useState<AddOnRow[]>(parseArray(service?.addOns));
+  const [duration, setDuration] = useState<number>(Number(service?.duration) || 120);
+  const [blocksSlot, setBlocksSlot] = useState<number>(
+    service?.blocksSlot === 0 || service?.category === "Training" ? 0 : 1
+  );
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (category === "Training") {
+      setBlocksSlot(0);
+      setDuration(0);
+    } else {
+      if (blocksSlot === 0) setBlocksSlot(1);
+      if (duration === 0) setDuration(120);
+    }
+  }, [category]);
 
   const addOption = () =>
     setOptions([...options, { id: `opt-${Date.now()}`, label: "", price: 0 }]);
@@ -83,6 +97,8 @@ export function ServiceFormModal({
           options,
           addOns,
           inStock: 1,
+          duration,
+          blocksSlot,
         }),
       });
       onSave();
@@ -156,6 +172,43 @@ export function ServiceFormModal({
               className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
             />
           </div>
+
+          {category !== "Training" && (
+            <>
+              <div>
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-1">
+                  Duration (minutes)
+                </label>
+                <input
+                  type="number"
+                  value={duration}
+                  onChange={(e) => setDuration(Number(e.target.value))}
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
+                />
+                <p className="mt-1 font-sans text-[11px] text-maple-900/50">
+                  Studio/Home = 120 · White/Trad Bridal = 300 · All-Inclusive = 600
+                </p>
+              </div>
+
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={blocksSlot === 1}
+                  onChange={(e) => setBlocksSlot(e.target.checked ? 1 : 0)}
+                  className="accent-rust-500"
+                />
+                <span className="font-sans text-[13px] text-maple-900/80">
+                  Blocks calendar slot when booked
+                </span>
+              </label>
+            </>
+          )}
+
+          {category === "Training" && (
+            <p className="font-sans text-[12px] text-maple-900/60 bg-khaki-100 border border-maple-900/10 px-3 py-2">
+              Training does not block appointment slots.
+            </p>
+          )}
 
           <div>
             <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-1">
