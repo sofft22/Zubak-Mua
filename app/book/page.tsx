@@ -81,6 +81,13 @@ const SERVICES: ServiceOption[] = [
     priceLabel: "₦20,000",
   },
   {
+    id: "bridal-touch-up",
+    name: "Touch Up",
+    category: "Bridal",
+    basePrice: 20000,
+    priceLabel: "On request",
+  },
+  {
     id: "training-professional",
     name: "Professional Makeup Training",
     category: "Training",
@@ -125,10 +132,24 @@ const formatNaira = (n: number) => `₦${n.toLocaleString()}`;
 
 function BookingExperience() {
   const searchParams = useSearchParams();
-  const initialService = searchParams.get("service") || "studio-head";
+  const categoryParam = searchParams.get("category");
+  const serviceParam = searchParams.get("service");
+
+  const categoryMap: Record<string, ServiceOption["category"]> = {
+    studio: "Studio",
+    "home-service": "Home Service",
+    bridal: "Bridal",
+    training: "Training",
+  };
+
+  const initialCategory = categoryParam ? categoryMap[categoryParam] || "Studio" : "Studio";
+  const initialService =
+    serviceParam ||
+    SERVICES.find((s) => s.category === initialCategory)?.id ||
+    "studio-head";
 
   const [activeCategory, setActiveCategory] = useState<ServiceOption["category"]>(
-    SERVICES.find((s) => s.id === initialService)?.category || "Studio"
+    SERVICES.find((s) => s.id === initialService)?.category || initialCategory
   );
   const [serviceId, setServiceId] = useState(initialService);
   const [variantId, setVariantId] = useState("");
@@ -150,7 +171,7 @@ function BookingExperience() {
   useEffect(() => {
     setVariantId(currentService.variants?.[0]?.id || "");
     setSelectedAddOns([]);
-  }, [serviceId]); // fixed dependency
+  }, [serviceId]);
 
   const basePrice = currentVariant ? currentVariant.price : currentService.basePrice;
   const addOnsTotal = selectedAddOns.reduce((sum, id) => {
@@ -240,7 +261,6 @@ function BookingExperience() {
         {/* LEFT */}
         <div className="lg:col-span-7 flex flex-col gap-12">
 
-          {/* 1. SERVICE */}
           <div>
             <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
               01 · Choose Experience
@@ -249,6 +269,7 @@ function BookingExperience() {
               Select your <span className="italic text-rust-500">service</span>
             </h2>
 
+            {/* CATEGORY TABS */}
             <div className="flex flex-wrap gap-2 mb-6">
               {CATEGORIES.map((cat) => (
                 <button
@@ -266,6 +287,7 @@ function BookingExperience() {
               ))}
             </div>
 
+            {/* SERVICE CARDS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {categoryServices.map((item) => {
                 const active = serviceId === item.id;
@@ -298,6 +320,7 @@ function BookingExperience() {
               })}
             </div>
 
+            {/* VARIANTS */}
             {currentService.variants && currentService.variants.length > 0 && (
               <div className="mt-6 pt-6 border-t border-maple-900/10">
                 <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-maple-900/60 mb-3">
@@ -325,6 +348,7 @@ function BookingExperience() {
               </div>
             )}
 
+            {/* ADD-ONS */}
             {currentService.addOns && currentService.addOns.length > 0 && (
               <div className="mt-6 pt-6 border-t border-maple-900/10">
                 <p className="font-brand text-[10px] uppercase tracking-[0.2em] text-maple-900/60 mb-3">
@@ -357,7 +381,7 @@ function BookingExperience() {
             )}
           </div>
 
-          {/* 2. DETAILS */}
+          {/* DETAILS */}
           <div>
             <p className="font-brand text-[10px] uppercase tracking-[0.3em] text-rust-500 font-semibold mb-2">
               02 · Your Details
@@ -438,7 +462,7 @@ function BookingExperience() {
 
         </div>
 
-        {/* RIGHT: STICKY SUMMARY */}
+        {/* STICKY SUMMARY */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <form onSubmit={handleSubmit} className="bg-maple-900 text-cream p-7 md:p-9 border border-khaki-500/20">
 
