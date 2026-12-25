@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 const CATEGORIES = [
@@ -42,18 +43,32 @@ export default function ServicesPage() {
   return (
     <main className="w-full bg-background text-maple-900 min-h-screen">
 
-      {/* PAGE HEADER */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-6 md:px-10 border-b border-maple-900/10">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
-            Services
-          </p>
-          <h1 className="font-serif text-[46px] sm:text-[62px] md:text-[78px] leading-[1.02] font-medium tracking-tight">
-            The Glam <span className="italic text-rust-500">Menu</span>
-          </h1>
-          <p className="font-sans mt-6 mx-auto max-w-lg text-[15px] md:text-[16px] text-maple-900/75 leading-[1.8]">
-            Studio sessions, home service, bridal artistry, and professional training — crafted for your moment.
-          </p>
+      {/* HERO IMAGE HEADER */}
+      <section className="relative w-full h-[52vh] md:h-[64vh] min-h-[400px] bg-maple-900 overflow-hidden">
+        <Image
+          src="/hero.jpeg"
+          alt="Zabak Mua Services"
+          fill
+          priority
+          className="object-cover object-[center_20%]"
+        />
+
+        {/* DARK MAPLE GRADIENT OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-t from-maple-900/95 via-maple-900/50 to-maple-900/30" />
+
+        {/* CENTERED HEADER OVER IMAGE */}
+        <div className="relative z-10 flex h-full items-center justify-center px-6 md:px-10">
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
+              Services
+            </p>
+            <h1 className="font-serif text-[46px] sm:text-[62px] md:text-[78px] text-cream leading-[1.02] font-medium tracking-tight">
+              The Glam <span className="italic text-rust-500">Menu</span>
+            </h1>
+            <p className="font-sans mt-5 mx-auto max-w-lg text-[14px] md:text-[16px] text-khaki-100/85 leading-[1.8]">
+              Studio sessions, home service, bridal artistry, and professional training — crafted for your moment.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -67,7 +82,6 @@ export default function ServicesPage() {
               href={`/services/${cat.slug}`}
               className="group border-b border-maple-900/15 py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start transition-colors hover:bg-cream/50 px-3 md:px-5 -mx-3 md:-mx-5"
             >
-              {/* NUMBER + MOBILE PRICE */}
               <div className="md:col-span-1 flex items-center md:items-start justify-between md:justify-start">
                 <span className="font-brand text-[11px] tracking-[0.22em] text-rust-500 font-semibold">
                   {cat.number}
@@ -77,21 +91,18 @@ export default function ServicesPage() {
                 </span>
               </div>
 
-              {/* TITLE */}
               <div className="md:col-span-5">
                 <h2 className="font-serif text-[30px] sm:text-[38px] md:text-[44px] text-maple-900 leading-[1.06] font-medium">
                   {cat.name}
                 </h2>
               </div>
 
-              {/* DESCRIPTION */}
               <div className="md:col-span-4">
                 <p className="font-sans text-[14px] text-maple-900/75 leading-[1.8]">
                   {cat.description}
                 </p>
               </div>
 
-              {/* PRICE + ARROW */}
               <div className="md:col-span-2 flex md:flex-col md:items-end items-center justify-between gap-3 pt-2 md:pt-0">
                 <span className="hidden md:inline-block font-brand text-[10px] font-bold uppercase tracking-[0.15em] text-maple-900/60 text-right">
                   {cat.priceHint}
