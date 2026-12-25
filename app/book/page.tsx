@@ -96,6 +96,7 @@ function BookingExperience() {
   const [location, setLocation] = useState("");
   const [notes, setNotes] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const [slots, setSlots] = useState<string[]>([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
@@ -311,21 +312,59 @@ function BookingExperience() {
     );
   };
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+  const handleWhatsAppSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!agreed || !currentService) return;
+    if (!agreed || !currentService || submitting) return;
     if (date < todayStr) {
       setAvailabilityNote("Past dates cannot be booked.");
       return;
     }
 
-    const addonLabels = selectedAddOns
-      .map((id) => {
-        const a = currentService.addOns?.find((x) => x.id === id);
-        return a ? `${a.label} (+${formatNaira(a.price)})` : null;
-      })
-      .filter(Boolean)
+    setSubmitting(true);
+
+    const selectedAddonObjects = selectedAddOns
+      .map((id) => currentService.addOns?.find((x) => x.id === id))
+      .filter(Boolean);
+
+    const addonLabels = selectedAddonObjects
+      .map((a: any) => `${a.label} (+${formatNaira(a.price)})`)
       .join(", ");
+
+    const payload = {
+      serviceId: currentService.id,
+      serviceName: currentService.name,
+      variant: currentVariant?.label || "",
+      addOns: selectedAddonObjects,
+      total,
+      deposit,
+      customerName: name,
+      phone,
+      date,
+      startTime: time,
+      endTime: computedEndTime,
+      location,
+      notes,
+    };
+
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json();
+      if (!res.ok) {
+        console.error("Booking save failed:", result);
+        alert("Could not save booking: " + (result.error || "Unknown error"));
+        setSubmitting(false);
+        return;
+      }
+    } catch (err) {
+      console.error("Failed to save booking:", err);
+      alert("Network error saving booking");
+      setSubmitting(false);
+      return;
+    }
 
     const message =
       `Hi Zabak Mua, I'd like to book and I'm sending my deposit receipt.\n\n` +
@@ -343,6 +382,8 @@ function BookingExperience() {
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
       "_blank"
     );
+
+    setSubmitting(false);
   };
 
   if (loadingServices) {
@@ -785,10 +826,10 @@ function BookingExperience() {
 
             <button
               type="submit"
-              disabled={!agreed || !currentService || !date || !time || date < todayStr}
+              disabled={!agreed || !currentService || !date || !time || date < todayStr || submitting}
               className="w-full bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
-              Send Booking & Receipt on WhatsApp
+              {submitting ? "Saving Booking..." : "Send Booking & Receipt on WhatsApp"}
             </button>
 
             <p className="mt-4 text-center font-sans text-[11px] text-khaki-100/55 leading-relaxed">
