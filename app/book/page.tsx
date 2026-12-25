@@ -420,7 +420,7 @@ function BookingExperience() {
                   type="button"
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2.5 font-brand text-[10px] uppercase tracking-[0.16em] border transition-all ${
+                  className={`rounded-md px-4 py-2.5 font-brand text-[10px] uppercase tracking-[0.16em] border transition-all ${
                     activeCategory === cat
                       ? "bg-maple-900 text-cream border-maple-900"
                       : "bg-transparent text-maple-900/70 border-maple-900/20 hover:border-maple-900/50"
@@ -445,7 +445,7 @@ function BookingExperience() {
                     type="button"
                     key={item.id}
                     onClick={() => setServiceId(item.id)}
-                    className={`text-left p-5 border transition-all ${
+                    className={`rounded-md text-left p-5 border transition-all ${
                       active
                         ? "bg-cream border-rust-500 shadow-[0_8px_30px_rgba(181,80,47,0.08)]"
                         : "bg-cream/50 border-maple-900/10 hover:border-maple-900/30"
@@ -504,7 +504,7 @@ function BookingExperience() {
                           type="button"
                           key={v.id}
                           onClick={() => setVariantId(v.id)}
-                          className={`px-4 py-2.5 border font-sans text-[13px] transition-all ${
+                          className={`rounded-md px-4 py-2.5 border font-sans text-[13px] transition-all ${
                             active
                               ? "border-rust-500 bg-rust-500/5 text-rust-500 font-semibold"
                               : "border-maple-900/15 bg-cream text-maple-900"
@@ -531,7 +531,7 @@ function BookingExperience() {
                           type="button"
                           key={addon.id}
                           onClick={() => toggleAddOn(addon.id)}
-                          className={`inline-flex items-center gap-2 px-4 py-2.5 border font-sans text-[13px] transition-all ${
+                          className={`rounded-md inline-flex items-center gap-2 px-4 py-2.5 border font-sans text-[13px] transition-all ${
                             active
                               ? "border-rust-500 bg-rust-500 text-cream"
                               : "border-maple-900/15 bg-cream text-maple-900 hover:border-maple-900/40"
@@ -567,7 +567,7 @@ function BookingExperience() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
+                  className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
               </div>
 
@@ -581,7 +581,7 @@ function BookingExperience() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+234..."
-                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
+                  className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
               </div>
 
@@ -599,7 +599,7 @@ function BookingExperience() {
                     setTime("");
                     setTimeDropdownOpen(false);
                   }}
-                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
+                  className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
                 <p className="mt-1.5 font-sans text-[11px] text-maple-900/50">
                   Past dates are disabled
@@ -613,11 +613,11 @@ function BookingExperience() {
                 </label>
 
                 {!date ? (
-                  <div className="w-full bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/45">
+                  <div className="w-full rounded-md bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/45">
                     Pick a date first
                   </div>
                 ) : date < todayStr ? (
-                  <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
+                  <div className="w-full rounded-md bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
                     Past date not allowed
                   </div>
                 ) : currentService?.blocksSlot === 0 ? (
@@ -626,21 +626,21 @@ function BookingExperience() {
                     required
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
+                    className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                   />
                 ) : slotsLoading ? (
-                  <div className="w-full bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/50">
+                  <div className="w-full rounded-md bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/50">
                     Loading times...
                   </div>
                 ) : dayClosed ? (
-                  <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
+                  <div className="w-full rounded-md bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
                     Closed on this day
                   </div>
                 ) : isFullDayOption && slots.length > 0 ? (
                   <button
                     type="button"
                     onClick={() => setTime(slots[0])}
-                    className="w-full border border-rust-500 bg-rust-500 text-cream px-4 py-3.5 font-brand text-[10.5px] font-bold uppercase tracking-[0.18em] hover:bg-rust-700 transition-colors"
+                    className="w-full rounded-md border border-rust-500 bg-rust-500 text-cream px-4 py-3.5 font-brand text-[10.5px] font-bold uppercase tracking-[0.18em] hover:bg-rust-700 transition-colors"
                   >
                     Full Day Booking — {formatTime12(slots[0])} Start
                   </button>
@@ -649,7 +649,7 @@ function BookingExperience() {
                     <button
                       type="button"
                       onClick={() => setTimeDropdownOpen((o) => !o)}
-                      className="w-full bg-cream border border-maple-900/20 px-4 py-3 flex items-center justify-between font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500"
+                      className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 flex items-center justify-between font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500"
                     >
                       <span className={time ? "text-maple-900" : "text-maple-900/40"}>
                         {time ? formatTime12(time) : "Choose an available time"}
@@ -662,7 +662,7 @@ function BookingExperience() {
                     </button>
 
                     {timeDropdownOpen && (
-                      <div className="absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto bg-cream border border-maple-900/20 shadow-xl">
+                      <div className="absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-md bg-cream border border-maple-900/20 shadow-xl">
                         {slots.map((s) => {
                           const active = time === s;
                           return (
@@ -688,7 +688,7 @@ function BookingExperience() {
                     )}
                   </>
                 ) : (
-                  <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
+                  <div className="w-full rounded-md bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
                     No times available for this date
                   </div>
                 )}
@@ -711,7 +711,7 @@ function BookingExperience() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="House address / estate / landmark"
-                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
+                  className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
               </div>
 
@@ -724,7 +724,7 @@ function BookingExperience() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Occasion, inspiration, skin sensitivities..."
-                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25 resize-none"
+                  className="w-full rounded-md bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25 resize-none"
                 />
               </div>
             </div>
@@ -736,7 +736,7 @@ function BookingExperience() {
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <form
             onSubmit={handleWhatsAppSubmit}
-            className="bg-maple-900 text-cream lg:border lg:border-khaki-500/20 w-screen relative left-1/2 -translate-x-1/2 lg:w-auto lg:left-0 lg:translate-x-0 px-7 py-12 lg:p-10"
+            className="rounded-md bg-maple-900 text-cream lg:border lg:border-khaki-500/20 w-screen relative left-1/2 -translate-x-1/2 lg:w-auto lg:left-0 lg:translate-x-0 px-7 py-12 lg:p-10"
           >
             <p className="font-brand text-[9px] uppercase tracking-[0.32em] text-khaki-500 mb-2">
               Reservation Summary
@@ -785,7 +785,7 @@ function BookingExperience() {
               </div>
             </div>
 
-            <div className="my-6 bg-cream/10 border border-khaki-500/25 p-4">
+            <div className="my-6 rounded-md bg-cream/10 border border-khaki-500/25 p-4">
               <p className="font-brand text-[9px] uppercase tracking-[0.22em] text-rust-500 font-semibold mb-2.5">
                 Transfer Deposit To
               </p>
@@ -827,7 +827,7 @@ function BookingExperience() {
             <button
               type="submit"
               disabled={!agreed || !currentService || !date || !time || date < todayStr || submitting}
-              className="w-full bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
+              className="w-full rounded-md bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
               {submitting ? "Saving Booking..." : "Send Booking & Receipt on WhatsApp"}
             </button>
