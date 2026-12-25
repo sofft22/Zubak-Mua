@@ -22,171 +22,6 @@ type ServiceOption = {
 };
 
 const WHATSAPP_NUMBER = "2349050259268";
-
-const SERVICES: ServiceOption[] = [
-  // STUDIO
-  {
-    id: "studio-head",
-    name: "Studio Session — Head Artist",
-    category: "Studio",
-    basePrice: 30000,
-    priceLabel: "₦30,000",
-    addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
-  },
-  {
-    id: "studio-artist",
-    name: "Studio Session — Studio Artist",
-    category: "Studio",
-    basePrice: 20000,
-    priceLabel: "₦20,000",
-    addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
-  },
-
-  // HOME SERVICE
-  {
-    id: "home-head",
-    name: "Home Service — Head Artist",
-    category: "Home Service",
-    basePrice: 40000,
-    priceLabel: "₦40,000",
-    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
-    addOns: [
-      { id: "gele", label: "Gele Tying", price: 10000 },
-      { id: "change-look", label: "Change of Look", price: 20000 },
-      { id: "distant", label: "Distant Area Fee", price: 10000 },
-    ],
-  },
-  {
-    id: "home-artist",
-    name: "Home Service — Studio Artist",
-    category: "Home Service",
-    basePrice: 30000,
-    priceLabel: "₦30,000",
-    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
-    addOns: [
-      { id: "gele", label: "Gele Tying", price: 10000 },
-      { id: "change-look", label: "Change of Look", price: 20000 },
-      { id: "distant", label: "Distant Area Fee", price: 10000 },
-    ],
-  },
-  {
-    id: "home-group2-head",
-    name: "Group Booking for 2 — Head Artist",
-    category: "Home Service",
-    basePrice: 70000,
-    priceLabel: "₦70,000",
-    note: "Home service for 2 persons. You save ₦10,000.",
-    addOns: [
-      { id: "gele", label: "Gele Tying", price: 20000 },
-      { id: "distant", label: "Distant Area Fee", price: 10000 },
-    ],
-  },
-  {
-    id: "home-group2-artist",
-    name: "Group Booking for 2 — Studio Artist",
-    category: "Home Service",
-    basePrice: 50000,
-    priceLabel: "₦50,000",
-    note: "Home service for 2 persons by studio artist. You save ₦10,000.",
-    addOns: [
-      { id: "gele", label: "Gele Tying", price: 20000 },
-      { id: "distant", label: "Distant Area Fee", price: 10000 },
-    ],
-  },
-  {
-    id: "home-group3-head",
-    name: "Group Booking for 3 — Head Artist",
-    category: "Home Service",
-    basePrice: 100000,
-    priceLabel: "₦100,000",
-    note: "Group booking for 3 persons. You save ₦20,000.",
-    addOns: [
-      { id: "gele", label: "Gele Tying", price: 30000 },
-      { id: "distant", label: "Distant Area Fee", price: 10000 },
-    ],
-  },
-
-  // BRIDAL
-  {
-    id: "bridal-all-inclusive",
-    name: "All-Inclusive Bridal",
-    category: "Bridal",
-    basePrice: 200000,
-    priceLabel: "₦200,000",
-  },
-  {
-    id: "bridal-white",
-    name: "White Wedding",
-    category: "Bridal",
-    basePrice: 130000,
-    priceLabel: "₦130,000",
-    addOns: [
-      { id: "touch-up", label: "Touch Up", price: 20000 },
-      { id: "gele", label: "Gele Tying", price: 10000 },
-    ],
-  },
-  {
-    id: "bridal-traditional",
-    name: "Traditional Wedding",
-    category: "Bridal",
-    basePrice: 150000,
-    priceLabel: "₦150,000",
-    addOns: [
-      { id: "touch-up", label: "Touch Up", price: 20000 },
-      { id: "gele", label: "Gele Tying", price: 10000 },
-      { id: "change-look", label: "Change of Look", price: 20000 },
-    ],
-  },
-  {
-    id: "bridal-change-look",
-    name: "Change of Look",
-    category: "Bridal",
-    basePrice: 20000,
-    priceLabel: "₦20,000",
-  },
-  {
-    id: "bridal-touch-up",
-    name: "Touch Up",
-    category: "Bridal",
-    basePrice: 20000,
-    priceLabel: "On request",
-  },
-
-  // TRAINING
-  {
-    id: "training-professional",
-    name: "Professional Makeup Training",
-    category: "Training",
-    basePrice: 100000,
-    priceLabel: "from ₦100,000",
-    variants: [
-      { id: "1mo", label: "1 Month", price: 100000 },
-      { id: "2mo", label: "2 Months", price: 150000 },
-      { id: "3mo", label: "3 Months", price: 180000 },
-    ],
-  },
-  {
-    id: "training-upgrade",
-    name: "Upgrade Class (2 Weeks)",
-    category: "Training",
-    basePrice: 100000,
-    priceLabel: "₦100,000",
-  },
-  {
-    id: "training-personal",
-    name: "Personal Makeup Class",
-    category: "Training",
-    basePrice: 30000,
-    priceLabel: "₦30,000 / session",
-    variants: [
-      { id: "1-session", label: "1 Session", price: 30000 },
-      { id: "2-sessions", label: "2 Sessions", price: 60000 },
-      { id: "3-sessions", label: "3 Sessions", price: 90000 },
-      { id: "4-sessions", label: "4 Sessions", price: 120000 },
-    ],
-  },
-];
-
 const CATEGORIES: ServiceOption["category"][] = [
   "Studio",
   "Home Service",
@@ -196,10 +31,23 @@ const CATEGORIES: ServiceOption["category"][] = [
 
 const formatNaira = (n: number) => `₦${n.toLocaleString()}`;
 
+function parseJsonArray(val: any): any[] {
+  try {
+    if (Array.isArray(val)) return val;
+    if (!val) return [];
+    return JSON.parse(val);
+  } catch {
+    return [];
+  }
+}
+
 function BookingExperience() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
   const serviceParam = searchParams.get("service");
+
+  const [services, setServices] = useState<ServiceOption[]>([]);
+  const [loadingServices, setLoadingServices] = useState(true);
 
   const categoryMap: Record<string, ServiceOption["category"]> = {
     studio: "Studio",
@@ -209,15 +57,9 @@ function BookingExperience() {
   };
 
   const initialCategory = categoryParam ? categoryMap[categoryParam] || "Studio" : "Studio";
-  const initialService =
-    serviceParam ||
-    SERVICES.find((s) => s.category === initialCategory)?.id ||
-    "studio-head";
 
-  const [activeCategory, setActiveCategory] = useState<ServiceOption["category"]>(
-    SERVICES.find((s) => s.id === initialService)?.category || initialCategory
-  );
-  const [serviceId, setServiceId] = useState(initialService);
+  const [activeCategory, setActiveCategory] = useState<ServiceOption["category"]>(initialCategory);
+  const [serviceId, setServiceId] = useState<string>("");
   const [variantId, setVariantId] = useState("");
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
 
@@ -237,18 +79,57 @@ function BookingExperience() {
     setLegalModalOpen(true);
   };
 
-  const categoryServices = SERVICES.filter((s) => s.category === activeCategory);
-  const currentService = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
-  const currentVariant = currentService.variants?.find((v) => v.id === variantId);
+  // FETCH SERVICES FROM DB API
+  useEffect(() => {
+    fetch("/api/services")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const mapped: ServiceOption[] = data
+            .filter((s: any) => s.inStock !== 0)
+            .map((s: any) => ({
+              id: s.id,
+              name: s.title || s.name || "Service",
+              category: (s.category as ServiceOption["category"]) || "Studio",
+              basePrice: Number(s.basePrice ?? s.base_price ?? 0),
+              priceLabel:
+                s.priceLabel ||
+                s.price_label ||
+                (Number(s.basePrice ?? s.base_price) > 0
+                  ? `₦${Number(s.basePrice ?? s.base_price).toLocaleString()}`
+                  : "On request"),
+              note: s.note || "",
+              variants: parseJsonArray(s.options ?? s.variants),
+              addOns: parseJsonArray(s.addOns ?? s.add_ons),
+            }));
+
+          setServices(mapped);
+
+          // Select initial service from URL or first in category
+          const matchedService =
+            (serviceParam && mapped.find((x) => x.id === serviceParam)?.id) ||
+            mapped.find((x) => x.category === initialCategory)?.id ||
+            mapped[0]?.id ||
+            "";
+          setServiceId(matchedService);
+        }
+      })
+      .catch((err) => console.error("Failed to fetch services:", err))
+      .finally(() => setLoadingServices(false));
+  }, [serviceParam, initialCategory]);
+
+  const categoryServices = services.filter((s) => s.category === activeCategory);
+  const currentService = services.find((s) => s.id === serviceId) || categoryServices[0] || services[0];
+  const currentVariant = currentService?.variants?.find((v) => v.id === variantId);
 
   useEffect(() => {
-    setVariantId(currentService.variants?.[0]?.id || "");
+    setVariantId(currentService?.variants?.[0]?.id || "");
     setSelectedAddOns([]);
-  }, [serviceId]);
+  }, [serviceId, currentService?.id]);
 
-  const basePrice = currentVariant ? currentVariant.price : currentService.basePrice;
+  const basePrice = currentVariant ? currentVariant.price : currentService?.basePrice || 0;
   const addOnsTotal = selectedAddOns.reduce((sum, id) => {
-    const found = currentService.addOns?.find((a) => a.id === id);
+    const found = currentService?.addOns?.find((a) => a.id === id);
     return sum + (found?.price || 0);
   }, 0);
 
@@ -263,7 +144,7 @@ function BookingExperience() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!agreed) return;
+    if (!agreed || !currentService) return;
 
     const addonLabels = selectedAddOns
       .map((id) => {
@@ -290,6 +171,14 @@ function BookingExperience() {
       "_blank"
     );
   };
+
+  if (loadingServices) {
+    return (
+      <div className="flex justify-center py-24">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-khaki-500 border-t-rust-500" />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-5 md:px-10 pb-16">
@@ -358,6 +247,11 @@ function BookingExperience() {
                         </span>
                       )}
                     </div>
+                    {item.note && (
+                      <span className="block font-sans text-[12px] text-maple-900/65 leading-snug mt-2">
+                        {item.note}
+                      </span>
+                    )}
                     <span className="block font-brand text-[11px] font-bold text-rust-500 mt-2.5">
                       {item.priceLabel}
                     </span>
@@ -368,7 +262,7 @@ function BookingExperience() {
           </section>
 
           {/* 03 · OPTIONS */}
-          {(currentService.variants?.length || currentService.addOns?.length) ? (
+          {(currentService?.variants?.length || currentService?.addOns?.length) ? (
             <section className="pb-9 border-b border-maple-900/15">
               <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold mb-5">
                 03 · Options
@@ -541,7 +435,7 @@ function BookingExperience() {
             <div className="flex flex-col gap-3 pb-7 border-b border-khaki-500/15 font-sans text-[13.5px] text-khaki-100/85">
               <div className="flex justify-between gap-4 items-start">
                 <span className="leading-snug">
-                  {currentService.name}
+                  {currentService?.name || "Select a service"}
                   {currentVariant ? ` (${currentVariant.label})` : ""}
                 </span>
                 <span className="font-brand text-[12.5px] text-cream shrink-0">
@@ -550,7 +444,7 @@ function BookingExperience() {
               </div>
 
               {selectedAddOns.map((id) => {
-                const addon = currentService.addOns?.find((a) => a.id === id);
+                const addon = currentService?.addOns?.find((a) => a.id === id);
                 if (!addon) return null;
                 return (
                   <div key={id} className="flex justify-between text-khaki-100/65">
@@ -623,7 +517,7 @@ function BookingExperience() {
             {/* SINGLE CTA */}
             <button
               type="submit"
-              disabled={!agreed}
+              disabled={!agreed || !currentService}
               className="w-full bg-rust-500 py-4 font-brand text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700 disabled:opacity-35 disabled:cursor-not-allowed"
             >
               Send Booking & Receipt on WhatsApp
