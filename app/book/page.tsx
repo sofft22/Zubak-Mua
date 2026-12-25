@@ -99,6 +99,7 @@ function BookingExperience() {
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [dayClosed, setDayClosed] = useState(false);
   const [availabilityNote, setAvailabilityNote] = useState("");
+  const [isFullDayOption, setIsFullDayOption] = useState(false);
 
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalType, setLegalType] = useState<"policies" | "privacy" | null>(null);
@@ -163,6 +164,7 @@ function BookingExperience() {
     if (!date) {
       setSlots([]);
       setDayClosed(false);
+      setIsFullDayOption(false);
       setAvailabilityNote("");
       setTime("");
       return;
@@ -171,6 +173,7 @@ function BookingExperience() {
     if (date < todayStr) {
       setSlots([]);
       setDayClosed(false);
+      setIsFullDayOption(false);
       setTime("");
       setAvailabilityNote("Past dates cannot be booked. Please choose today or a future date.");
       return;
@@ -182,12 +185,14 @@ function BookingExperience() {
     if (!blocksSlot) {
       setSlots([]);
       setDayClosed(false);
+      setIsFullDayOption(false);
       setAvailabilityNote("Training sessions are arranged separately — enter your preferred time.");
       return;
     }
 
     setSlotsLoading(true);
     setAvailabilityNote("");
+    setIsFullDayOption(false);
 
     fetch(`/api/bookings?date=${date}`)
       .then((res) => res.json())
@@ -231,6 +236,7 @@ function BookingExperience() {
 
         const startMin = timeToMinutes(openStart);
         const endMin = timeToMinutes(openEnd);
+        const dayLength = endMin - startMin;
 
         const occupied = existingBookings
           .filter((b: any) => b.status !== "Cancelled" && b.status !== "Declined")
@@ -240,6 +246,25 @@ function BookingExperience() {
               ? timeToMinutes(b.endTime)
               : timeToMinutes(b.startTime || "00:00") + serviceDuration,
           }));
+
+        // Long bridal services (e.g. 10h) that exceed normal day length = Full Day Booking
+        if (serviceDuration > dayLength) {
+          setIsFullDayOption(true);
+          const fullDayFree = !occupied.some(
+            (o) => startMin < o.end && endMin > o.start
+          );
+          if (fullDayFree) {
+            setSlots([openStart]); // single "Full Day" slot starting at open
+            setTime(openStart);
+            setAvailabilityNote(
+              `This is a full-day service (${Math.round(serviceDuration / 60)} hours) — runs beyond regular closing time.`
+            );
+          } else {
+            setSlots([]);
+            setAvailabilityNote("Date already has another booking — please choose another day.");
+          }
+          return;
+        }
 
         const available: string[] = [];
         for (let t = startMin; t + serviceDuration <= endMin; t += 30) {
@@ -488,9 +513,9 @@ function BookingExperience() {
               04 · Your Details
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
               <div>
-                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
                   Name
                 </label>
                 <input
@@ -499,12 +524,12 @@ function BookingExperience() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
+                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
               </div>
 
               <div>
-                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
                   Number
                 </label>
                 <input
@@ -513,12 +538,12 @@ function BookingExperience() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+234..."
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
+                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
               </div>
 
               <div>
-                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
                   Preferred Date
                 </label>
                 <input
@@ -530,79 +555,89 @@ function BookingExperience() {
                     setDate(e.target.value);
                     setTime("");
                   }}
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
+                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
-                <p className="mt-1 font-sans text-[11px] text-maple-900/45">
+                <p className="mt-1.5 font-sans text-[11px] text-maple-900/50">
                   Past dates are disabled
                 </p>
               </div>
 
               <div>
-                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
-                  Available Time Slots
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
+                  {isFullDayOption ? "Full-Day Booking" : "Available Time Slots"}
                 </label>
 
                 {!date ? (
-                  <p className="font-sans text-[13px] text-maple-900/45 py-2">
+                  <div className="w-full bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/45">
                     Pick a date first
-                  </p>
+                  </div>
                 ) : date < todayStr ? (
-                  <p className="font-sans text-[13px] text-red-600 py-2">
+                  <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
                     Past date not allowed
-                  </p>
+                  </div>
                 ) : currentService?.blocksSlot === 0 ? (
                   <input
                     type="time"
                     required
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 focus:border-rust-500 outline-none transition-colors"
+                    className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                   />
                 ) : slotsLoading ? (
-                  <p className="font-sans text-[13px] text-maple-900/45 py-2">
+                  <div className="w-full bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13.5px] text-maple-900/50">
                     Loading available slots...
-                  </p>
-                ) : dayClosed ? (
-                  <p className="font-sans text-[13px] text-red-600 py-2">
-                    Closed on this day
-                  </p>
-                ) : slots.length > 0 ? (
-                  <div className="grid grid-cols-3 gap-2 pt-1 max-h-[180px] overflow-y-auto pr-1">
-                    {slots.map((s) => {
-                      const active = time === s;
-                      return (
-                        <button
-                          type="button"
-                          key={s}
-                          onClick={() => setTime(s)}
-                          className={`py-2 border font-sans text-[12.5px] text-center transition-all ${
-                            active
-                              ? "border-rust-500 bg-rust-500 text-cream font-semibold"
-                              : "border-maple-900/20 bg-cream text-maple-900 hover:border-rust-500"
-                          }`}
-                        >
-                          {formatTime12(s)}
-                        </button>
-                      );
-                    })}
                   </div>
+                ) : dayClosed ? (
+                  <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
+                    Closed on this day
+                  </div>
+                ) : slots.length > 0 ? (
+                  isFullDayOption ? (
+                    <button
+                      type="button"
+                      onClick={() => setTime(slots[0])}
+                      className="w-full border border-rust-500 bg-rust-500 text-cream px-4 py-3.5 font-brand text-[10.5px] font-bold uppercase tracking-[0.18em] hover:bg-rust-700 transition-colors"
+                    >
+                      Full Day Booking — {formatTime12(slots[0])} Start
+                    </button>
+                  ) : (
+                    <div className="bg-cream border border-maple-900/20 p-2.5 grid grid-cols-3 gap-2 max-h-[190px] overflow-y-auto">
+                      {slots.map((s) => {
+                        const active = time === s;
+                        return (
+                          <button
+                            type="button"
+                            key={s}
+                            onClick={() => setTime(s)}
+                            className={`py-2 border font-sans text-[12.5px] text-center transition-all ${
+                              active
+                                ? "border-rust-500 bg-rust-500 text-cream font-semibold"
+                                : "border-maple-900/15 bg-background/60 text-maple-900 hover:border-rust-500"
+                            }`}
+                          >
+                            {formatTime12(s)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )
                 ) : (
-                  <p className="font-sans text-[13px] text-red-600 py-2">
+                  <div className="w-full bg-red-50/60 border border-red-200 px-4 py-3 font-sans text-[13.5px] text-red-600">
                     No slots available for this date
-                  </p>
+                  </div>
                 )}
               </div>
 
               {availabilityNote && date && (
                 <div className="sm:col-span-2">
-                  <p className="font-sans text-[12px] text-maple-900/65 italic">
+                  <p className="font-sans text-[12.5px] text-maple-900/65 italic">
                     {availabilityNote}
                   </p>
                 </div>
               )}
 
               <div className="sm:col-span-2">
-                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
                   Detailed Location (if Home Service)
                 </label>
                 <input
@@ -610,12 +645,12 @@ function BookingExperience() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="House address / estate / landmark"
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
+                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/65 mb-2">
                   Note for Artist
                 </label>
                 <textarea
@@ -623,7 +658,7 @@ function BookingExperience() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Occasion, inspiration, skin sensitivities..."
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors resize-none"
+                  className="w-full bg-cream border border-maple-900/20 px-4 py-3 font-sans text-[14.5px] text-maple-900 placeholder:text-maple-900/35 outline-none transition-colors focus:border-rust-500 focus:ring-1 focus:ring-rust-500/25 resize-none"
                 />
               </div>
             </div>
@@ -684,7 +719,6 @@ function BookingExperience() {
               </div>
             </div>
 
-            {/* BANK DETAILS */}
             <div className="my-6 bg-cream/10 border border-khaki-500/25 p-4">
               <p className="font-brand text-[9px] uppercase tracking-[0.22em] text-rust-500 font-semibold mb-2.5">
                 Transfer Deposit To
