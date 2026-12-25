@@ -22,7 +22,7 @@ type ServiceOption = {
 };
 
 const SERVICES: ServiceOption[] = [
-  // ---------------- STUDIO ----------------
+  // STUDIO
   {
     id: "studio-head",
     name: "Studio Session — Head Artist",
@@ -40,7 +40,7 @@ const SERVICES: ServiceOption[] = [
     addOns: [{ id: "gele", label: "Gele Tying", price: 10000 }],
   },
 
-  // ---------------- HOME SERVICE ----------------
+  // HOME SERVICE
   {
     id: "home-head",
     name: "Home Service — Head Artist",
@@ -104,7 +104,7 @@ const SERVICES: ServiceOption[] = [
     ],
   },
 
-  // ---------------- BRIDAL ----------------
+  // BRIDAL
   {
     id: "bridal-all-inclusive",
     name: "All-Inclusive Bridal",
@@ -150,7 +150,7 @@ const SERVICES: ServiceOption[] = [
     priceLabel: "On request",
   },
 
-  // ---------------- TRAINING ----------------
+  // TRAINING
   {
     id: "training-professional",
     name: "Professional Makeup Training",
@@ -223,12 +223,13 @@ function BookingExperience() {
   const [time, setTime] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
   const [notes, setNotes] = useState("");
+  const [receiptName, setReceiptName] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // Legal modal state for Terms & Conditions
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalType, setLegalType] = useState<"policies" | "privacy" | null>(null);
 
@@ -280,7 +281,9 @@ function BookingExperience() {
           time,
           name,
           phone,
+          location,
           notes,
+          receiptName,
           depositAgreed: true,
         }),
       });
@@ -290,6 +293,32 @@ function BookingExperience() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  // Prefilled WhatsApp message with all details + bank transfer confirmation
+  const buildWhatsAppMessage = () => {
+    const addonLabels = selectedAddOns
+      .map((id) => {
+        const a = currentService.addOns?.find((x) => x.id === id);
+        return a ? `${a.label} (+${formatNaira(a.price)})` : null;
+      })
+      .filter(Boolean)
+      .join(", ");
+
+    return encodeURIComponent(
+      `Hi Zabak Mua! I have completed my booking deposit transfer.\n\n` +
+        `• Service: ${currentService.name}${currentVariant ? ` (${currentVariant.label})` : ""}\n` +
+        `• Add-ons: ${addonLabels || "None"}\n` +
+        `• Date & Time: ${date} at ${time}\n` +
+        `• Total: ${formatNaira(total)} | 50% Deposit: ${formatNaira(deposit)}\n\n` +
+        `Client Details:\n` +
+        `• Name: ${name}\n` +
+        `• Number: ${phone}\n` +
+        `• Detailed Location (Home Service): ${location || "N/A (Studio)"}\n` +
+        `• Note for Artist: ${notes || "None"}\n` +
+        `• Receipt attached: ${receiptName || "Yes"}\n\n` +
+        `Transfer to: 1487778976 — ACCESS BANK — Akanbi Zainab Bukola`
+    );
   };
 
   if (submitted) {
@@ -304,16 +333,37 @@ function BookingExperience() {
         <h2 className="font-serif text-[34px] md:text-[40px] text-maple-900 mb-4 font-medium">
           We&apos;ve got your <span className="italic text-rust-500">request.</span>
         </h2>
-        <p className="font-sans text-[14px] text-maple-900/75 leading-[1.8] mb-8">
+        <p className="font-sans text-[14px] text-maple-900/75 leading-[1.8] mb-6">
           Your request for <strong>{currentService.name}</strong> on <strong>{date}</strong> at <strong>{time}</strong> has been received.
-          We&apos;ll message you on WhatsApp shortly with your deposit link ({formatNaira(deposit)}).
+          Remember to send your <strong>{formatNaira(deposit)}</strong> deposit transfer receipt to WhatsApp if you haven&apos;t already.
         </p>
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center bg-rust-500 px-10 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors"
-        >
-          Back to Home
-        </Link>
+
+        <div className="bg-background border border-maple-900/15 p-5 text-left font-sans text-[13px] text-maple-900/85 leading-relaxed mb-8">
+          <p className="font-brand text-[9px] uppercase tracking-[0.2em] text-rust-500 font-semibold mb-2">
+            Bank Details for Deposit
+          </p>
+          <p><strong>Bank:</strong> ACCESS BANK</p>
+          <p><strong>Account Number:</strong> 1487778976</p>
+          <p><strong>Account Name:</strong> Akanbi Zainab Bukola</p>
+          <p><strong>Amount:</strong> {formatNaira(deposit)}</p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row justify-center gap-3">
+          <a
+            href={`https://wa.me/2349094471401?text=${buildWhatsAppMessage()}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center bg-rust-500 px-8 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors"
+          >
+            Send Receipt on WhatsApp
+          </a>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center border border-maple-900/25 px-8 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-maple-900 hover:bg-cream transition-colors"
+          >
+            Back to Home
+          </Link>
+        </div>
       </div>
     );
   }
@@ -467,30 +517,30 @@ function BookingExperience() {
             </section>
           ) : null}
 
-          {/* 04 · DETAILS */}
-          <section>
+          {/* 04 · DATE & DETAILS */}
+          <section className="pb-9 border-b border-maple-900/15">
             <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold mb-5">
-              04 · Details
+              04 · Date & Details
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
               <div>
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
-                  Full Name
+                  Name
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder="Your full name"
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
-                  WhatsApp / Phone
+                  Number
                 </label>
                 <input
                   type="tel"
@@ -530,16 +580,67 @@ function BookingExperience() {
 
               <div className="sm:col-span-2">
                 <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
-                  Notes / Occasion (Optional)
+                  Detailed Location (if Home Service)
+                </label>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="House address / estate / landmark (for home service only)"
+                  className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                  Note for Artist
                 </label>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Tell us about the occasion, look you want, or your location for home service..."
+                  placeholder="Occasion, inspiration, skin sensitivities, or special requests..."
                   className="w-full bg-transparent border-b border-maple-900/25 py-2.5 font-sans text-[15px] text-maple-900 placeholder:text-maple-900/35 focus:border-rust-500 outline-none transition-colors resize-none"
                 />
               </div>
+            </div>
+          </section>
+
+          {/* 05 · PAYMENT & RECEIPT */}
+          <section>
+            <p className="font-brand text-[10px] uppercase tracking-[0.32em] text-rust-500 font-semibold mb-5">
+              05 · Payment & Receipt
+            </p>
+
+            <div className="bg-cream border border-maple-900/15 p-6 md:p-7 mb-6">
+              <p className="font-brand text-[9px] uppercase tracking-[0.22em] text-rust-500 font-semibold mb-3">
+                Send 50% Deposit To
+              </p>
+              <div className="font-sans text-[14.5px] text-maple-900 leading-[1.9]">
+                <p><strong>Account Number:</strong> 1487778976</p>
+                <p><strong>Bank:</strong> ACCESS BANK</p>
+                <p><strong>Account Name:</strong> Akanbi Zainab Bukola</p>
+                <p className="mt-3 pt-3 border-t border-maple-900/10 font-brand text-[12px] font-bold text-rust-500">
+                  Deposit Amount Due: {formatNaira(deposit)}
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-brand text-[9px] uppercase tracking-[0.2em] text-maple-900/60 mb-2">
+                Upload Payment Receipt (Optional — can also send via WhatsApp)
+              </label>
+              <input
+                type="file"
+                accept="image/*,.pdf"
+                onChange={(e) => setReceiptName(e.target.files?.[0]?.name || "")}
+                className="w-full bg-cream/60 border border-maple-900/15 px-4 py-3 font-sans text-[13px] text-maple-900 outline-none focus:border-rust-500"
+              />
+              {receiptName && (
+                <p className="mt-2 font-sans text-[12px] text-rust-500">
+                  Selected: {receiptName}
+                </p>
+              )}
             </div>
           </section>
 
@@ -606,6 +707,15 @@ function BookingExperience() {
               </div>
             </div>
 
+            {/* BANK DETAILS MINI */}
+            <div className="py-5 border-b border-khaki-500/15 font-sans text-[11.5px] text-khaki-100/75 leading-relaxed">
+              <p className="font-brand text-[9px] uppercase tracking-[0.2em] text-khaki-500 mb-1.5">
+                Transfer Deposit To
+              </p>
+              <p>1487778976 · ACCESS BANK</p>
+              <p>Akanbi Zainab Bukola</p>
+            </div>
+
             {/* POLICY */}
             <label className="flex items-start gap-3 cursor-pointer my-7">
               <input
@@ -640,9 +750,9 @@ function BookingExperience() {
             </button>
 
             <p className="mt-5 text-center font-sans text-[11px] text-khaki-100/55">
-              Or message us directly on{" "}
+              Or send your receipt directly on{" "}
               <a
-                href="https://wa.me/2349094471401"
+                href={`https://wa.me/2349094471401?text=${buildWhatsAppMessage()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-khaki-100/90 underline underline-offset-4 hover:text-cream transition-colors"
@@ -685,17 +795,4 @@ export default function BookPage() {
 
         <div className="relative z-10 flex h-full items-center justify-center px-6 md:px-10">
           <h1 className="font-serif text-[42px] sm:text-[58px] md:text-[72px] text-cream leading-[1.02] font-medium tracking-tight text-center drop-shadow-[0_2px_20px_rgba(58,34,20,0.55)]">
-            Book Your <span className="italic text-rust-500">Experience</span>
-          </h1>
-        </div>
-      </section>
-
-      <div className="pt-12 md:pt-16">
-        <Suspense fallback={<div className="text-center font-sans text-[14px] text-maple-900/60 py-16">Loading...</div>}>
-          <BookingExperience />
-        </Suspense>
-      </div>
-
-    </main>
-  );
-}
+            Book Your <span className="italic text-rust-500">
