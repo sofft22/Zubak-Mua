@@ -116,7 +116,7 @@ export function ServiceFormModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-cream text-maple-900 border border-maple-900/15 p-6 md:p-8 shadow-2xl"
+        className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-md bg-cream text-maple-900 border border-maple-900/15 p-6 md:p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -141,7 +141,7 @@ export function ServiceFormModal({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
+              className="w-full rounded-md bg-background border border-maple-900/20 px-3 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
             />
           </div>
 
@@ -152,7 +152,7 @@ export function ServiceFormModal({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-white border border-maple-900/20 px-3 py-2 font-sans text-[14px] outline-none focus:border-rust-500"
+              className="w-full rounded-md bg-background border border-maple-900/20 px-3 py-2 font-sans text-[14px] outline-none focus:border-rust-500"
             >
               <option value="Studio">Studio</option>
               <option value="Home Service">Home Service</option>
@@ -169,7 +169,7 @@ export function ServiceFormModal({
               type="number"
               value={basePrice}
               onChange={(e) => setBasePrice(Number(e.target.value))}
-              className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
+              className="w-full rounded-md bg-background border border-maple-900/20 px-3 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
             />
           </div>
 
@@ -183,7 +183,7 @@ export function ServiceFormModal({
                   type="number"
                   value={duration}
                   onChange={(e) => setDuration(Number(e.target.value))}
-                  className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
+                  className="w-full rounded-md bg-background border border-maple-900/20 px-3 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
                 />
                 <p className="mt-1 font-sans text-[11px] text-maple-900/50">
                   Studio/Home = 120 · White/Trad Bridal = 300 · All-Inclusive = 600
@@ -205,7 +205,7 @@ export function ServiceFormModal({
           )}
 
           {category === "Training" && (
-            <p className="font-sans text-[12px] text-maple-900/60 bg-khaki-100 border border-maple-900/10 px-3 py-2">
+            <p className="font-sans text-[12px] text-maple-900/60 rounded-md bg-khaki-100 border border-maple-900/10 px-3 py-2">
               Training does not block appointment slots.
             </p>
           )}
@@ -217,7 +217,7 @@ export function ServiceFormModal({
             <input
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full bg-transparent border-b border-maple-900/25 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
+              className="w-full rounded-md bg-background border border-maple-900/20 px-3 py-2 font-sans text-[14px] focus:border-rust-500 outline-none"
             />
           </div>
 
@@ -240,14 +240,14 @@ export function ServiceFormModal({
                   placeholder="Label (e.g. 1 Month)"
                   value={opt.label}
                   onChange={(e) => updateOption(i, "label", e.target.value)}
-                  className="flex-1 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]"
+                  className="flex-1 rounded-md bg-background border border-maple-900/20 px-2 py-1.5 text-[13px]"
                 />
                 <input
                   type="number"
                   placeholder="Price"
                   value={opt.price}
                   onChange={(e) => updateOption(i, "price", e.target.value)}
-                  className="w-24 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]"
+                  className="w-24 rounded-md bg-background border border-maple-900/20 px-2 py-1.5 text-[13px]"
                 />
                 <button
                   type="button"
@@ -279,14 +279,14 @@ export function ServiceFormModal({
                   placeholder="Label (e.g. Gele Tying)"
                   value={a.label}
                   onChange={(e) => updateAddOn(i, "label", e.target.value)}
-                  className="flex-1 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]"
+                  className="flex-1 rounded-md bg-background border border-maple-900/20 px-2 py-1.5 text-[13px]"
                 />
                 <input
                   type="number"
                   placeholder="Price"
                   value={a.price}
                   onChange={(e) => updateAddOn(i, "price", e.target.value)}
-                  className="w-24 bg-white border border-maple-900/20 px-2 py-1.5 text-[13px]"
+                  className="w-24 rounded-md bg-background border border-maple-900/20 px-2 py-1.5 text-[13px]"
                 />
                 <button
                   type="button"
@@ -302,7 +302,7 @@ export function ServiceFormModal({
           <button
             type="submit"
             disabled={saving}
-            className="mt-3 w-full bg-rust-500 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors disabled:opacity-40"
+            className="mt-3 w-full rounded-md bg-rust-500 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-700 transition-colors disabled:opacity-40"
           >
             {saving ? "Saving..." : "Save Service"}
           </button>
