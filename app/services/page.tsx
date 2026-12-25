@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 const CATEGORIES = [
@@ -43,8 +44,11 @@ export default function ServicesPage() {
   return (
     <main className="w-full bg-background text-maple-900 min-h-screen">
 
-      {/* HERO IMAGE HEADER */}
-      <section className="relative w-full h-[52vh] md:h-[64vh] min-h-[400px] bg-maple-900 overflow-hidden">
+      {/* CLEAN HERO BANNER — HEADER SHOWS ONLY AFTER SCROLLING PAST THIS */}
+      <section
+        id="services-hero"
+        className="relative w-full h-[52vh] md:h-[64vh] min-h-[400px] bg-maple-900 overflow-hidden"
+      >
         <Image
           src="/hero.jpeg"
           alt="Zabak Mua Services"
@@ -53,22 +57,14 @@ export default function ServicesPage() {
           className="object-cover object-[center_20%]"
         />
 
-        {/* DARK MAPLE GRADIENT OVERLAY */}
-        <div className="absolute inset-0 bg-gradient-to-t from-maple-900/95 via-maple-900/50 to-maple-900/30" />
+        {/* SOFT OVERLAY FOR READABILITY */}
+        <div className="absolute inset-0 bg-gradient-to-t from-maple-900/90 via-maple-900/30 to-transparent" />
 
-        {/* CENTERED HEADER OVER IMAGE */}
-        <div className="relative z-10 flex h-full items-center justify-center px-6 md:px-10">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
-              Services
-            </p>
-            <h1 className="font-serif text-[46px] sm:text-[62px] md:text-[78px] text-cream leading-[1.02] font-medium tracking-tight">
-              The Glam <span className="italic text-rust-500">Menu</span>
-            </h1>
-            <p className="font-sans mt-5 mx-auto max-w-lg text-[14px] md:text-[16px] text-khaki-100/85 leading-[1.8]">
-              Studio sessions, home service, bridal artistry, and professional training — crafted for your moment.
-            </p>
-          </div>
+        {/* SINGLE CLEAN HEADLINE */}
+        <div className="relative z-10 flex h-full items-end pb-10 md:pb-16 justify-center px-6 md:px-10">
+          <h1 className="font-serif text-[46px] sm:text-[64px] md:text-[80px] text-cream leading-[1.02] font-medium tracking-tight text-center drop-shadow-[0_2px_20px_rgba(58,34,20,0.55)]">
+            The Glam <span className="italic text-rust-500">Menu</span>
+          </h1>
         </div>
       </section>
 
