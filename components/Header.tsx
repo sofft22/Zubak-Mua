@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const WHATSAPP_NUMBER = "2349094471401";
+const WHATSAPP_NUMBER = "2349050259268";
 
 function whatsappLink() {
   const text = "Hi Zabak Mua! I'd love to ask a question about booking a glam session.";
@@ -52,16 +52,22 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
-  // Show header immediately after scrolling past the Hero
+  // Show header only after scrolling past the Hero on Home OR the banner on /services or /book
   useEffect(() => {
     const isHome = pathname === "/";
-    if (!isHome) {
+    const isServices = pathname === "/services";
+    const isBook = pathname === "/book";
+
+    if (!isHome && !isServices && !isBook) {
       setShowHeader(true);
       return;
     }
 
     const handleScroll = () => {
-      const hero = document.getElementById("hero");
+      const hero =
+        document.getElementById("hero") ||
+        document.getElementById("services-hero") ||
+        document.getElementById("book-hero");
       if (!hero) {
         setShowHeader(window.scrollY > 80);
         return;
@@ -84,10 +90,10 @@ export function Header() {
       label: "Services",
       href: "/services",
       dropdown: [
-        { label: "Studio Session Makeup", href: "/services?category=studio" },
-        { label: "Home Service", href: "/services?category=home-service" },
-        { label: "Bridal Makeup", href: "/services?category=bridal" },
-        { label: "Training", href: "/services?category=training" },
+        { label: "Studio Session Makeup", href: "/book?category=studio" },
+        { label: "Home Service", href: "/book?category=home-service" },
+        { label: "Bridal Makeup", href: "/book?category=bridal" },
+        { label: "Training", href: "/book?category=training" },
       ],
     },
     { label: "Gallery", href: "/#gallery" },
