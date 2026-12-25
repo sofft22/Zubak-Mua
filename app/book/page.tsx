@@ -4,7 +4,8 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
+import { LegalModal } from "@/components/LegalModal";
 
 type AddOn = { id: string; label: string; price: number };
 type Variant = { id: string; label: string; price: number };
@@ -46,7 +47,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 40000,
     priceLabel: "₦40,000",
-    note: "For distant areas/outskirts, add the Distant Area Fee. Planning an outfit change? Add Change of Look.",
+    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 10000 },
       { id: "change-look", label: "Change of Look", price: 20000 },
@@ -59,7 +60,7 @@ const SERVICES: ServiceOption[] = [
     category: "Home Service",
     basePrice: 30000,
     priceLabel: "₦30,000",
-    note: "For distant areas/outskirts, add the Distant Area Fee. Planning an outfit change? Add Change of Look.",
+    note: "Distant areas/outskirts: add Distant Area Fee. Outfit change: add Change of Look.",
     addOns: [
       { id: "gele", label: "Gele Tying", price: 10000 },
       { id: "change-look", label: "Change of Look", price: 20000 },
@@ -226,6 +227,15 @@ function BookingExperience() {
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  // Legal modal state for Terms & Conditions
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalType, setLegalType] = useState<"policies" | "privacy" | null>(null);
+
+  const openLegal = (type: "policies" | "privacy") => {
+    setLegalType(type);
+    setLegalModalOpen(true);
+  };
 
   const categoryServices = SERVICES.filter((s) => s.category === activeCategory);
   const currentService = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
@@ -444,7 +454,6 @@ function BookingExperience() {
                               : "border-maple-900/15 bg-cream text-maple-900 hover:border-maple-900/40"
                           }`}
                         >
-                          <Sparkles className="w-3.5 h-3.5" />
                           {addon.label}
                           <span className="font-brand text-[11px] font-bold opacity-90">
                             +{formatNaira(addon.price)}
@@ -607,12 +616,16 @@ function BookingExperience() {
               />
               <span className="font-sans text-[11.5px] text-khaki-100/70 leading-relaxed">
                 I understand the 50% deposit is non-refundable and agree to the{" "}
-                <Link
-                  href="/#faq"
-                  className="text-cream underline underline-offset-2"
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openLegal("policies");
+                  }}
+                  className="text-cream underline underline-offset-2 hover:text-rust-500 transition-colors"
                 >
                   booking terms
-                </Link>
+                </button>
                 .
               </span>
             </label>
@@ -641,6 +654,13 @@ function BookingExperience() {
         </div>
 
       </div>
+
+      {/* TERMS & CONDITIONS MODAL */}
+      <LegalModal
+        isOpen={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+        type={legalType}
+      />
     </div>
   );
 }
