@@ -8,7 +8,6 @@ const CATEGORIES = [
     number: "01",
     slug: "studio",
     name: "Studio Session Makeup",
-    tagline: "Tailored to suit you",
     priceHint: "From ₦20,000",
     description:
       "A full luxury glam session at the studio — skin prep, tailored base, lashes, and a long-lasting finish ready for photos and events.",
@@ -17,7 +16,6 @@ const CATEGORIES = [
     number: "02",
     slug: "home-service",
     name: "Home Service",
-    tagline: "We come to you",
     priceHint: "On request",
     description:
       "Full makeup artistry at your home, hotel, or venue. Ideal for birthdays, dinners, bridal parties, and busy schedules.",
@@ -26,7 +24,6 @@ const CATEGORIES = [
     number: "03",
     slug: "bridal",
     name: "Bridal Makeup",
-    tagline: "Your wedding day, perfected",
     priceHint: "From ₦130,000",
     description:
       "Luxury bridal artistry for white weddings, traditional ceremonies, and all-inclusive full-day bridal coverage.",
@@ -35,7 +32,6 @@ const CATEGORIES = [
     number: "04",
     slug: "training",
     name: "Training",
-    tagline: "Learn the artistry",
     priceHint: "From ₦30,000",
     description:
       "Professional, upgrade, and personal makeup classes designed to build technical skill, confidence, and industry-ready finishing.",
@@ -71,8 +67,8 @@ export default function ServicesPage() {
               href={`/services/${cat.slug}`}
               className="group border-b border-maple-900/15 py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start transition-colors hover:bg-cream/50 px-3 md:px-5 -mx-3 md:-mx-5"
             >
-              {/* NUMBER + TAG */}
-              <div className="md:col-span-2 flex items-center md:items-start justify-between md:justify-start gap-3">
+              {/* NUMBER + MOBILE PRICE */}
+              <div className="md:col-span-1 flex items-center md:items-start justify-between md:justify-start">
                 <span className="font-brand text-[11px] tracking-[0.22em] text-rust-500 font-semibold">
                   {cat.number}
                 </span>
@@ -81,11 +77,8 @@ export default function ServicesPage() {
                 </span>
               </div>
 
-              {/* TITLE BLOCK */}
+              {/* TITLE */}
               <div className="md:col-span-5">
-                <p className="font-brand text-[10px] uppercase tracking-[0.25em] text-rust-500 font-semibold mb-2">
-                  {cat.tagline}
-                </p>
                 <h2 className="font-serif text-[30px] sm:text-[38px] md:text-[44px] text-maple-900 leading-[1.06] font-medium">
                   {cat.name}
                 </h2>
@@ -99,7 +92,7 @@ export default function ServicesPage() {
               </div>
 
               {/* PRICE + ARROW */}
-              <div className="md:col-span-1 flex md:flex-col md:items-end items-center justify-between gap-3 pt-2 md:pt-0">
+              <div className="md:col-span-2 flex md:flex-col md:items-end items-center justify-between gap-3 pt-2 md:pt-0">
                 <span className="hidden md:inline-block font-brand text-[10px] font-bold uppercase tracking-[0.15em] text-maple-900/60 text-right">
                   {cat.priceHint}
                 </span>
@@ -113,7 +106,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* STRONG BOOKING CTA BANNER */}
+      {/* BOTTOM BOOKING CTA */}
       <section className="w-full bg-maple-900 pt-20 pb-16 md:pt-24 md:pb-20 px-6 md:px-12 border-t border-khaki-500/20 text-cream">
         <div className="mx-auto max-w-4xl text-center">
           <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
