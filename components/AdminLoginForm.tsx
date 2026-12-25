@@ -31,7 +31,7 @@ export function AdminLoginForm() {
           onChange={(e) => setUsername(e.target.value)}
           type="text"
           placeholder="Enter username"
-          className="w-full rounded-none border border-maple-900/20 bg-cream px-4 py-3.5 font-sans text-[14px] text-maple-900 outline-none transition-colors focus:border-rust-500"
+          className="w-full rounded-md border border-maple-900/20 bg-background px-4 py-3.5 font-sans text-[14px] text-maple-900 outline-none transition-colors focus:border-rust-500"
           required
         />
       </div>
@@ -45,7 +45,7 @@ export function AdminLoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           type="password"
           placeholder="Enter password"
-          className="w-full rounded-none border border-maple-900/20 bg-cream px-4 py-3.5 font-sans text-[14px] text-maple-900 outline-none transition-colors focus:border-rust-500"
+          className="w-full rounded-md border border-maple-900/20 bg-background px-4 py-3.5 font-sans text-[14px] text-maple-900 outline-none transition-colors focus:border-rust-500"
           required
         />
       </div>
@@ -58,7 +58,7 @@ export function AdminLoginForm() {
 
       <button
         type="submit"
-        className="mt-2 w-full rounded-none bg-rust-500 py-4 text-center font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700"
+        className="mt-2 w-full rounded-md bg-rust-500 py-4 text-center font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream transition-all hover:bg-rust-700"
       >
         Sign In
       </button>
