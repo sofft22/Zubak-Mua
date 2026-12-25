@@ -2,7 +2,6 @@
 
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
 const DATA: Record<string, any> = {
@@ -10,21 +9,22 @@ const DATA: Record<string, any> = {
     title: "Studio Session Makeup",
     eyebrow: "Studio Sessions",
     subtitle: "Makeup looks tailored to suit you — choose your artist.",
-    image: "/gallery-1.jpg",
     note: "Optional add-on: Gele Tying (+₦10,000) can be added at booking.",
     items: [
       {
         id: "studio-head",
         name: "Studio Session Makeup — Head Artist",
         price: "₦30,000",
-        description: "Makeup look tailored to suit you, applied by the head artist.",
+        description:
+          "Makeup look tailored to suit you, applied by the head artist.",
         features: ["Skin prep & priming", "Tailored glam look", "Lashes included", "Head artist application"],
       },
       {
         id: "studio-artist",
         name: "Studio Session Makeup — Studio Artist",
         price: "₦20,000",
-        description: "Makeup look tailored to suit you, applied by our studio artist.",
+        description:
+          "Makeup look tailored to suit you, applied by our studio artist.",
         features: ["Skin prep & priming", "Tailored glam look", "Lashes included", "Studio artist application"],
       },
     ],
@@ -33,7 +33,6 @@ const DATA: Record<string, any> = {
     title: "Home Service",
     eyebrow: "On-Location",
     subtitle: "We bring the full glam experience to your door.",
-    image: "/gallery-2.jpg",
     note: "Travel fee applies depending on your location.",
     items: [
       {
@@ -50,7 +49,6 @@ const DATA: Record<string, any> = {
     title: "Bridal Makeup",
     eyebrow: "Bridal Artistry",
     subtitle: "Your wedding day, perfected.",
-    image: "/gallery-3.jpg",
     note: "Touch-up and gele can be added separately at booking.",
     items: [
       {
@@ -99,7 +97,6 @@ const DATA: Record<string, any> = {
     title: "Training",
     eyebrow: "Academy",
     subtitle: "Learn the artistry — from beginner to pro.",
-    image: "/gallery-4.jpg",
     note: "Personal classes: 2 to 3 sessions recommended.",
     items: [
       {
@@ -115,7 +112,7 @@ const DATA: Record<string, any> = {
         name: "Upgrade Class",
         price: "₦100,000",
         description:
-          "For professionals already in the makeup industry looking to refine their skill.",
+          "2-week intensive for professionals already in the makeup industry looking to refine their skill.",
         features: ["2 weeks intensive", "Advanced refinement", "Industry finishing", "Certificate"],
       },
       {
@@ -123,7 +120,7 @@ const DATA: Record<string, any> = {
         name: "Personal Makeup Class",
         price: "₦30,000 / session",
         description:
-          "If you are looking to create flawless makeup looks on yourself, this is for you. Charged per session — 2 to 3 sessions recommended.",
+          "Create flawless makeup looks on yourself. Charged per session — 2 to 3 sessions recommended.",
         features: ["1 Session — ₦30,000", "Add 2, 3 or 4+ sessions", "Personalized to your face", "Product guidance"],
       },
     ],
@@ -152,57 +149,44 @@ export default function ServiceSubcategoryPage() {
   return (
     <main className="w-full bg-background text-maple-900 min-h-screen">
 
-      {/* SPLIT VISUAL HERO */}
-      <section className="pt-28 pb-16 md:pt-36 md:pb-20 px-6 md:px-10 border-b border-maple-900/10">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-          
-          <div className="md:col-span-6">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.22em] text-maple-900/60 hover:text-rust-500 transition-colors mb-6"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              All Services
-            </Link>
+      {/* EDITORIAL HEADER */}
+      <section className="pt-32 pb-16 md:pt-40 md:pb-20 px-6 md:px-10 border-b border-maple-900/10">
+        <div className="mx-auto max-w-5xl">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 font-brand text-[10px] font-bold uppercase tracking-[0.22em] text-maple-900/60 hover:text-rust-500 transition-colors mb-8"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            All Services
+          </Link>
 
-            <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-3 font-semibold">
-              {category.eyebrow}
-            </p>
-            <h1 className="font-serif text-[44px] sm:text-[56px] md:text-[64px] leading-[1.02] font-medium">
-              {category.title}
-            </h1>
-            <p className="font-sans mt-5 max-w-md text-[15px] md:text-[16px] text-maple-900/75 leading-[1.8]">
-              {category.subtitle}
-            </p>
-          </div>
-
-          <div className="md:col-span-6 relative h-[320px] sm:h-[420px] md:h-[460px] overflow-hidden rounded-lg bg-maple-900">
-            <Image
-              src={category.image}
-              alt={category.title}
-              fill
-              unoptimized
-              className="object-cover object-[center_25%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-maple-900/50 via-transparent to-transparent" />
-          </div>
-
+          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
+            {category.eyebrow}
+          </p>
+          <h1 className="font-serif text-[44px] sm:text-[58px] md:text-[68px] leading-[1.02] font-medium">
+            {category.title}
+          </h1>
+          <p className="font-sans mt-5 max-w-xl text-[15px] md:text-[16px] text-maple-900/75 leading-[1.8]">
+            {category.subtitle}
+          </p>
         </div>
       </section>
 
-      {/* SERVICE OPTIONS */}
-      <section className="py-16 md:py-24 px-5 md:px-10">
-        <div className="mx-auto max-w-5xl flex flex-col gap-6">
+      {/* EDITORIAL SERVICE LIST */}
+      <section className="py-16 md:py-24 px-6 md:px-10">
+        <div className="mx-auto max-w-5xl flex flex-col border-t border-maple-900/15">
+
           {category.items.map((item: any) => (
             <article
               key={item.id}
-              className="bg-cream border border-maple-900/10 p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+              className="border-b border-maple-900/15 py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start"
             >
+              {/* TITLE + DESCRIPTION */}
               <div className="md:col-span-7">
-                <h2 className="font-serif text-[26px] md:text-[32px] text-maple-900 leading-tight font-medium mb-3">
+                <h2 className="font-serif text-[26px] md:text-[34px] text-maple-900 leading-[1.1] font-medium mb-3">
                   {item.name}
                 </h2>
-                <p className="font-sans text-[14px] md:text-[15px] text-maple-900/75 leading-[1.8] mb-5">
+                <p className="font-sans text-[14px] md:text-[15px] text-maple-900/75 leading-[1.8] mb-4">
                   {item.description}
                 </p>
                 {item.features && (
@@ -220,7 +204,8 @@ export default function ServiceSubcategoryPage() {
                 )}
               </div>
 
-              <div className="md:col-span-5 flex md:flex-col md:items-end justify-between items-center gap-4 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-maple-900/10 md:pl-8">
+              {/* PRICE + BOOK CTA */}
+              <div className="md:col-span-5 flex md:flex-col md:items-end items-center justify-between gap-4 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-maple-900/10 md:pl-8">
                 <span className="font-brand text-[20px] md:text-[22px] font-bold text-rust-500 text-right">
                   {item.price}
                 </span>
@@ -234,6 +219,7 @@ export default function ServiceSubcategoryPage() {
               </div>
             </article>
           ))}
+
         </div>
 
         {/* EDITORIAL NOTE */}
@@ -245,6 +231,17 @@ export default function ServiceSubcategoryPage() {
             </p>
           </div>
         )}
+
+        {/* BOTTOM CTA */}
+        <div className="mt-16 md:mt-20 text-center">
+          <Link
+            href="/book"
+            className="inline-flex items-center justify-center bg-maple-900 px-10 md:px-14 py-4 font-brand text-[11px] font-bold uppercase tracking-[0.2em] text-cream hover:bg-rust-500 transition-colors"
+          >
+            Book Your Experience
+          </Link>
+        </div>
+
       </section>
 
     </main>
