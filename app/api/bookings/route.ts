@@ -40,31 +40,33 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    console.log("BOOKING POST BODY:", body);
     const db = getDb();
 
     await db.insert(bookings).values({
       id: `bkg-${Date.now()}`,
-      serviceId: body.serviceId || "",
-      serviceName: body.serviceName || "",
-      variant: body.variant || "",
+      serviceId: String(body.serviceId || ""),
+      serviceName: String(body.serviceName || ""),
+      variant: String(body.variant || ""),
       addOns:
         typeof body.addOns === "string"
           ? body.addOns
           : JSON.stringify(body.addOns || []),
       total: Number(body.total) || 0,
       deposit: Number(body.deposit) || 0,
-      customerName: body.customerName || body.name || "",
-      phone: body.phone || "",
-      email: body.email || "",
-      date: body.date || "",
-      startTime: body.startTime || body.time || "",
-      endTime: body.endTime || "",
-      location: body.location || "",
-      notes: body.notes || "",
+      customerName: String(body.customerName || body.name || ""),
+      phone: String(body.phone || ""),
+      email: String(body.email || ""),
+      date: String(body.date || ""),
+      startTime: String(body.startTime || body.time || ""),
+      endTime: String(body.endTime || ""),
+      location: String(body.location || ""),
+      notes: String(body.notes || ""),
       status: "Pending",
       createdAt: new Date().toISOString(),
     });
 
+    console.log("BOOKING SAVED SUCCESSFULLY");
     return NextResponse.json({ success: true });
   } catch (error: any) {
     console.error("DATABASE SAVE ERROR:", error);
