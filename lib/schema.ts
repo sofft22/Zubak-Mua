@@ -7,10 +7,12 @@ export const services = sqliteTable("services", {
   basePrice: integer("base_price").notNull().default(0),
   priceLabel: text("price_label").notNull().default(""),
   note: text("note").default(""),
-  options: text("options").default("[]"),   // JSON: [{ id, label, price }]
-  addOns: text("add_ons").default("[]"),    // JSON: [{ id, label, price }]
+  options: text("options").default("[]"),
+  addOns: text("add_ons").default("[]"),
   inStock: integer("in_stock").notNull().default(1),
   sortOrder: integer("sort_order").notNull().default(0),
+  duration: integer("duration").notNull().default(120),
+  blocksSlot: integer("blocks_slot").notNull().default(1),
 });
 
 export const bookings = sqliteTable("bookings", {
