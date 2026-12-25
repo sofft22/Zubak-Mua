@@ -2,17 +2,17 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { services } from "@/lib/schema";
 import { eq } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     const db = getDb();
-    const allServices = await db.select().from(services);
-    return NextResponse.json(allServices);
-  } catch (error: any) {
-    return NextResponse.json([]); 
+    const rows = await db.select().from(services);
+    return NextResponse.json(rows || []);
+  } catch (err: any) {
+    console.error("GET SERVICES ERROR:", err.message);
+    return NextResponse.json([]);
   }
 }
 
@@ -20,50 +20,33 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const db = getDb();
-    
-    await db.insert(services).values({
-      id: `srv-${Date.now()}`,
+
+    const id = body.id || `svc-${Date.now()}`;
+    const payload = {
+      id,
       title: body.title,
       category: body.category,
-      description: body.description || "",
-      options: JSON.stringify(body.options || []),
-      extras: JSON.stringify(body.extras || []), 
-      image: body.image || "",
-      inStock: body.inStock ? 1 : 0,
-    });
+      basePrice: Number(body.basePrice) || 0,
+      priceLabel: body.priceLabel || `₦${(Number(body.basePrice) || 0).toLocaleString()}`,
+      note: body.note || "",
+      options: typeof body.options === "string" ? body.options : JSON.stringify(body.options || []),
+      addOns: typeof body.addOns === "string" ? body.addOns : JSON.stringify(body.addOns || []),
+      inStock: body.inStock ?? 1,
+      sortOrder: Number(body.sortOrder) || 0,
+    };
 
-    revalidatePath("/", "layout");
-    revalidatePath("/services", "layout");
+    const existing = await db.select().from(services).where(eq(services.id, id));
 
-    return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-}
+    if (existing.length > 0) {
+      await db.update(services).set(payload).where(eq(services.id, id));
+    } else {
+      await db.insert(services).values(payload);
+    }
 
-export async function PUT(request: Request) {
-  try {
-    const body = await request.json();
-    const db = getDb();
-    
-    await db.update(services)
-      .set({
-        title: body.title,
-        category: body.category,
-        description: body.description || "",
-        options: JSON.stringify(body.options || []),
-        extras: JSON.stringify(body.extras || []), 
-        image: body.image || "",
-        inStock: body.inStock ? 1 : 0,
-      })
-      .where(eq(services.id, body.id));
-
-    revalidatePath("/", "layout");
-    revalidatePath("/services", "layout");
-
-    return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ success: true, id });
+  } catch (err: any) {
+    console.error("POST SERVICE ERROR:", err.message);
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
 
@@ -75,12 +58,9 @@ export async function DELETE(request: Request) {
 
     const db = getDb();
     await db.delete(services).where(eq(services.id, id));
-    
-    revalidatePath("/", "layout");
-    revalidatePath("/services", "layout");
-
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (err: any) {
+    console.error("DELETE SERVICE ERROR:", err.message);
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
