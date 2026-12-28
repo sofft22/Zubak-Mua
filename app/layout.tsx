@@ -1,37 +1,62 @@
-"use client";
-
-import { usePathname } from "next/navigation";
+import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { CartProvider } from "./CartContext";
-import { CartDrawer } from "@/components/CartDrawer";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname(); 
-  const isAdmin = pathname?.startsWith("/admin");
+export const metadata: Metadata = {
+  metadataBase: new URL("https://zabakmua.com"),
+  title: {
+    default: "Zabak Mua | Luxury Makeup Artistry",
+    template: "%s | Zabak Mua",
+  },
+  description:
+    "Zabak Mua — luxury makeup artistry for bridal, studio sessions, home service and editorial glam. Book your experience today.",
+  keywords: [
+    "Zabak Mua",
+    "makeup artist",
+    "bridal makeup",
+    "studio makeup",
+    "home service makeup",
+    "luxury makeup",
+  ],
+  openGraph: {
+    title: "Zabak Mua | Luxury Makeup Artistry",
+    description:
+      "Luxury makeup artistry for bridal, studio sessions, home service and editorial glam.",
+    url: "https://zabakmua.com",
+    siteName: "Zabak Mua",
+    locale: "en_NG",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zabak Mua | Luxury Makeup Artistry",
+    description:
+      "Luxury makeup artistry for bridal, studio sessions, home service and editorial glam.",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
 
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning className="light">
       <body>
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
-          <CartProvider>
-            
-            {/* Only show the global site Header and Cart on non-admin pages */}
-            {!isAdmin && (
-              <>
-                <Header />
-                <CartDrawer />
-              </>
-            )}
-            
-            {children}
-            
-            {/* Only render the Footer if we are on the exact homepage */}
-            {pathname === "/" && <Footer />}
-            
-          </CartProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          forcedTheme="light"
+          enableSystem={false}
+        >
+          <Header />
+          <main>{children}</main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
