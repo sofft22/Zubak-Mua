@@ -47,7 +47,7 @@ export function AdminNav() {
   return (
     <>
       {/* DESKTOP SIDEBAR */}
-      <aside className="hidden lg:flex w-64 flex-col bg-cream h-screen sticky top-0">
+      <aside className="hidden lg:flex w-64 flex-col bg-cream h-screen sticky top-0 fixed inset-y-0 left-0 z-50 border-r border-maple-900/10">
         <div className="flex h-[72px] items-center px-8 border-b border-maple-900/10">
           <span
             className="text-[20px] font-semibold uppercase tracking-[0.15em] text-rust-500"
