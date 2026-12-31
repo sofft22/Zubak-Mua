@@ -3,7 +3,11 @@
 import { usePathname } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const isLoginPage = pathname === "/admin/login";
 
@@ -32,8 +36,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </span>
         </header>
 
-        {/* PAGE CONTENT */}
-        <main className="flex-1 pb-[90px] lg:pb-0">
+        {/* PAGE CONTENT — bottom padding for mobile nav */}
+        <main className="flex-1 pb-[96px] lg:pb-0">
           {children}
         </main>
       </div>
