@@ -1,142 +1,154 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ServiceFormModal } from "@/components/admin/ServiceFormModal";
 
-const CATEGORIES = [
-  {
-    number: "01",
-    slug: "studio",
-    name: "Studio Session Makeup",
-    priceHint: "From ₦20,000",
-    description:
-      "A full luxury glam session at the studio — skin prep, tailored base, lashes, and a long-lasting finish ready for photos and events.",
-  },
-  {
-    number: "02",
-    slug: "home-service",
-    name: "Home Service",
-    priceHint: "On request",
-    description:
-      "Full makeup artistry at your home, hotel, or venue. Ideal for birthdays, dinners, bridal parties, and busy schedules.",
-  },
-  {
-    number: "03",
-    slug: "bridal",
-    name: "Bridal Makeup",
-    priceHint: "From ₦130,000",
-    description:
-      "Luxury bridal artistry for white weddings, traditional ceremonies, and all-inclusive full-day bridal coverage.",
-  },
-  {
-    number: "04",
-    slug: "training",
-    name: "Training",
-    priceHint: "From ₦30,000",
-    description:
-      "Professional, upgrade, and personal makeup classes designed to build technical skill, confidence, and industry-ready finishing.",
-  },
-];
+export default function AdminServicesPage() {
+  const router = useRouter();
+  const [services, setServices] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingService, setEditingService] = useState<any | null>(null);
 
-export default function ServicesPage() {
+  const loadServices = async () => {
+    if (localStorage.getItem("ma_admin_logged_in") !== "true") {
+      router.push("/admin/login");
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/services");
+      const data = await res.json();
+      setServices(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error(error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadServices();
+  }, []);
+
+  const handleDelete = async (
+    e: React.MouseEvent,
+    id: string,
+    title: string
+  ) => {
+    e.stopPropagation();
+    if (confirm(`Delete "${title}"?`)) {
+      setServices(services.filter((s) => s.id !== id));
+      await fetch(`/api/services?id=${id}`, { method: "DELETE" });
+    }
+  };
+
   return (
-    <main className="w-full bg-background text-maple-900 min-h-screen">
+    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-10 min-h-screen bg-background">
 
-      <section
-        id="services-hero"
-        className="relative w-full h-[52vh] md:h-[64vh] min-h-[400px] bg-maple-900 overflow-hidden"
-      >
-        <Image
-          src="/hero.jpeg"
-          alt="Zabak Mua Services"
-          fill
-          priority
-          className="object-cover object-[center_20%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-maple-900/90 via-maple-900/40 to-maple-900/20" />
-        <div className="relative z-10 flex h-full items-center justify-center px-6 md:px-10">
-          <h1 className="font-serif text-[46px] sm:text-[64px] md:text-[80px] text-cream leading-[1.02] font-medium tracking-tight text-center drop-shadow-[0_2px_20px_rgba(58,34,20,0.55)]">
-            The Glam <span className="italic text-rust-500">Menu</span>
-          </h1>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24 px-6 md:px-10">
-        <div className="mx-auto max-w-5xl flex flex-col border-t border-maple-900/15">
-          {CATEGORIES.map((cat) => (
-            <div key={cat.slug} className="border-b border-maple-900/15">
-              <Link
-                href={`/book?category=${cat.slug}`}
-                className="group py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start transition-colors hover:bg-cream/50 rounded-md px-3 md:px-5 -mx-3 md:-mx-5"
-              >
-                <div className="md:col-span-1 flex items-center md:items-start justify-between md:justify-start">
-                  <span className="font-brand text-[11px] tracking-[0.22em] text-rust-500 font-semibold">
-                    {cat.number}
-                  </span>
-                  <span className="md:hidden font-brand text-[10px] font-bold uppercase tracking-[0.15em] text-maple-900/60">
-                    {cat.priceHint}
-                  </span>
-                </div>
-
-                <div className="md:col-span-5">
-                  <h2 className="font-serif text-[30px] sm:text-[38px] md:text-[44px] text-maple-900 leading-[1.06] font-medium">
-                    {cat.name}
-                  </h2>
-                </div>
-
-                <div className="md:col-span-4">
-                  <p className="font-sans text-[14px] text-maple-900/75 leading-[1.8]">
-                    {cat.description}
-                  </p>
-                </div>
-
-                <div className="md:col-span-2 flex md:flex-col md:items-end items-center justify-between gap-3 pt-2 md:pt-0">
-                  <span className="hidden md:inline-block font-brand text-[10px] font-bold uppercase tracking-[0.15em] text-maple-900/60 text-right">
-                    {cat.priceHint}
-                  </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-maple-900/20 text-maple-900 transition-all group-hover:bg-rust-500 group-hover:border-rust-500 group-hover:text-cream shrink-0">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
-
-              {cat.slug === "bridal" && (
-                <div className="pb-6 px-3 md:px-5 -mt-4">
-                  <a
-                    href="https://wa.me/2349050259268?text=Hi%20Zabak%20Mua!%20I%20have%20a%20question%20about%20bridal%20makeup%20before%20booking."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-rust-500 hover:text-maple-900 transition-colors"
-                  >
-                    Bridal Enquiry → Ask questions before booking
-                  </a>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="w-full bg-maple-900 pt-20 pb-16 md:pt-24 md:pb-20 px-6 md:px-12 border-t border-khaki-500/20 text-cream">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="font-brand text-[10px] md:text-[11px] uppercase tracking-[0.4em] text-rust-500 mb-4 font-semibold">
-            Reserve Your Date
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-maple-900/10 pb-6">
+        <div>
+          <p className="font-brand text-[10px] font-bold uppercase tracking-[0.25em] text-rust-500">
+            Service Menu
           </p>
-          <h2 className="font-serif text-[38px] sm:text-[52px] md:text-[64px] leading-[1.04] font-medium mb-9">
-            Ready for Your <span className="italic text-rust-500">Glam?</span>
-          </h2>
-          <div className="flex justify-center">
-            <Link
-              href="/book"
-              className="inline-flex items-center justify-center rounded-md bg-rust-500 px-12 md:px-16 py-4 font-brand text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em] text-cream transition-all duration-300 hover:bg-rust-700 hover:scale-[1.02]"
-            >
-              Book Your Experience
-            </Link>
-          </div>
+          <h1 className="mt-1 font-serif text-[32px] text-maple-900 font-medium">
+            Manage Services
+          </h1>
+          <p className="mt-2 font-sans text-[13px] text-maple-900/60">
+            {services.length} services available for booking
+          </p>
         </div>
-      </section>
 
-    </main>
+        <button
+          onClick={() => {
+            setEditingService(null);
+            setIsModalOpen(true);
+          }}
+          className="inline-flex items-center gap-2 rounded-md bg-rust-500 px-6 py-3 font-brand text-[10px] font-bold uppercase tracking-[0.18em] text-cream transition-colors hover:bg-rust-700"
+        >
+          + Add Service
+        </button>
+      </div>
+
+      {loading ? (
+        <div className="flex justify-center py-24">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-khaki-500 border-t-rust-500" />
+        </div>
+      ) : services.length === 0 ? (
+        <div className="py-24 text-center font-sans text-[14px] text-maple-900/60">
+          No services yet. Click "Add Service" to create one.
+        </div>
+      ) : (
+        <div className="rounded-md bg-cream border border-maple-900/10 overflow-hidden">
+          <ul className="flex flex-col">
+            {services.map((s) => {
+              let minPrice = Number(s.basePrice || 0);
+              try {
+                const parsed =
+                  typeof s.options === "string"
+                    ? JSON.parse(s.options || "[]")
+                    : s.options;
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                  const optionMin = Math.min(
+                    ...parsed.map((o: any) => Number(o.price) || 0)
+                  );
+                  if (minPrice === 0 || optionMin < minPrice) {
+                    minPrice = optionMin;
+                  }
+                }
+              } catch {}
+
+              return (
+                <li
+                  key={s.id}
+                  onClick={() => {
+                    setEditingService(s);
+                    setIsModalOpen(true);
+                  }}
+                  className="group flex items-center justify-between border-b border-maple-900/10 last:border-0 py-5 px-6 hover:bg-khaki-100/60 cursor-pointer transition-colors"
+                >
+                  <div>
+                    <p className="font-serif text-[20px] text-maple-900 font-medium">
+                      {s.title}
+                    </p>
+                    <span className="inline-block mt-1 rounded-md font-brand text-[9px] font-bold uppercase tracking-wider bg-khaki-100 text-maple-900/70 px-2 py-0.5">
+                      {s.category}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-6">
+                    <div className="text-right hidden sm:block">
+                      <p className="font-brand text-[9px] font-bold uppercase tracking-widest text-maple-900/50">
+                        From
+                      </p>
+                      <p className="font-serif text-[16px] text-rust-500 font-medium">
+                        {minPrice > 0
+                          ? `₦${minPrice.toLocaleString()}`
+                          : "On request"}
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={(e) => handleDelete(e, s.id, s.title)}
+                      className="opacity-0 group-hover:opacity-100 text-maple-900/30 hover:text-red-600 transition-all p-2"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      {isModalOpen && (
+        <ServiceFormModal
+          service={editingService}
+          onClose={() => setIsModalOpen(false)}
+          onSave={loadServices}
+        />
+      )}
+    </div>
   );
 }
