@@ -311,3 +311,5 @@ export function ServiceFormModal({
     </div>
   );
 }
+
+export default ServiceFormModal;
