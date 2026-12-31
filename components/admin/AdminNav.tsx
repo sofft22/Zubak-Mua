@@ -113,3 +113,5 @@ export function AdminNav() {
     </>
   );
 }
+
+export default AdminNav;
