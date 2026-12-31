@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zabakmua.com"),
@@ -54,9 +53,7 @@ export default function RootLayout({
           forcedTheme="light"
           enableSystem={false}
         >
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
     </html>
